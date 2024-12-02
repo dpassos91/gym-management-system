@@ -1,8 +1,6 @@
 package Os.Maiores;
 
-import java.util.Scanner;
-
-public class Main {
+public class Ginasio {
     public static void main(String[] args) {
 
 
