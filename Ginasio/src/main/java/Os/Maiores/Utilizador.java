@@ -8,6 +8,10 @@ public class Utilizador {
     private String codigoUtilizador;
     private static int numUtilizador = 0;
 
+    public Utilizador(){
+
+    }
+
     public Utilizador(String username, String password, String nome, String NIF) {
         this.username = username;
         this.password = password;
