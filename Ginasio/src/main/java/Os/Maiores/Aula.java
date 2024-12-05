@@ -13,6 +13,9 @@ public class Aula {
 
 
     // Construtores
+    public void Aula(){
+
+    }
 
     // Métodos
     public void criarAulas(){
