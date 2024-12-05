@@ -1,0 +1,14 @@
+2024-12-05 14:07:06,041 INFO testLogger [main] Starting Main
+2024-12-05 14:09:22,337 INFO testLogger [main] Starting Main
+2024-12-05 14:09:30,532 INFO testLogger [main] Login username: diogoefetuado com sucesso
+2024-12-05 14:10:03,726 INFO testLogger [main] Starting Main
+2024-12-05 14:10:21,928 INFO testLogger [main] Login username: filipe efetuado com sucesso
+2024-12-05 14:12:51,049 INFO LoggerGinasio [main] Starting Main
+2024-12-05 14:12:56,918 INFO LoggerGinasio [main] Login username: filipe efetuado com sucesso
+2024-12-05 14:15:06 INFO LoggerGinasio [main] Starting Main
+2024-12-05 14:15:13 INFO LoggerGinasio [main] Login username: filipe efetuado com sucesso
+2024-12-05 14:15:35 INFO LoggerGinasio [main] Starting Main
+2024-12-05 14:15:42 INFO LoggerGinasio [main] Login username: diogo efetuado com sucesso
+2024-12-05 14:30:47 INFO LoggerGinasio [main] Starting Main
+2024-12-05 14:31:35 INFO LoggerGinasio [main] Starting Main
+2024-12-05 14:31:46 INFO LoggerGinasio [main] Login username: filipe efetuado com sucesso

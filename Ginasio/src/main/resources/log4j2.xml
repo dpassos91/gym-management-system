@@ -9,12 +9,12 @@
         </Console>
         <File name="LogFile" fileName="app.log">
             <PatternLayout>
-                <Pattern>%d %p %c{1.} [%t] %m%n</Pattern>
+                <Pattern>%d{yyyy-MM-dd HH:mm:ss} %p %c{1.} [%t] %m%n</Pattern>
             </PatternLayout>
         </File>
     </Appenders>
     <Loggers>
-        <Logger name="testLogger" level="info" additivity="false">
+        <Logger name="LoggerGinasio" level="info" additivity="false">
             <AppenderRef ref="LogFile" />
             <AppenderRef ref="Console" />
         </Logger>
