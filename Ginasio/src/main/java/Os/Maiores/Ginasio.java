@@ -14,6 +14,6 @@ public class Ginasio {
         Scanner sc = new Scanner(System.in);
         GestaoGinasio ginasio = new GestaoGinasio(sc);
         ginasio.exibirLogin();
-
+        ginasio.logout();
     }
 }
