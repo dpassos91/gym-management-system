@@ -15,6 +15,10 @@ public class GestaoGinasio {
         inicializarUtilizadores();
     }
 
+    public Utilizador getUtilizadorActual() {
+        return utilizadorActual;
+    }
+
     private void inicializarUtilizadores() {
         //utilizadores.put("Filipe", "12345");
         //utilizadores.put("Diogo", "12345");
@@ -40,31 +44,39 @@ public class GestaoGinasio {
             utilizadorActual = utilizador;
             if (utilizadorActual instanceof Recepcionista) {
                 clearScreen();
-                ((Recepcionista) utilizadorActual).menuRecepcionista();
+                ((Recepcionista) utilizadorActual).menuRecepcionista(this);
             } if (utilizadorActual instanceof Professor) {
                 clearScreen();
-                ((Professor) utilizadorActual).menuProfessor();
+                ((Professor) utilizadorActual).menuProfessor(this);
             } if (utilizadorActual instanceof Aluno) {
                 clearScreen();
-                ((Aluno) utilizadorActual).menuAluno();
+                ((Aluno) utilizadorActual).menuAluno(this);
             }
         } else {
-            System.out.println("Credenciais inválidas, tente novamente:");
-        }
+            System.out.print("Credenciais inválidas. Deseja tentar novamente? (sim/não): ");
+            String resposta = sc.nextLine().toLowerCase();
 
-        //if(utilizadores.containsKey(username) && utilizadores.get(username).equals(password)) {
-          //  System.out.println("Login efetuado com sucesso, a redirecionar:");
-        //} else {
-          //  System.out.println("Credenciais inválidas, tente novamente:");
-        //}
+            while (!resposta.equals("não") && !resposta.equals("sim")) {
+                System.out.print("Resposta inválida. Por favor, responda com 'sim' ou 'não': ");
+                resposta = sc.nextLine().toLowerCase();
+            }
+            if (resposta.equals("sim")) {
+                clearScreen();
+                exibirLogin();
+            }
+
+            if (resposta.equals("não")) {
+                GestaoGinasio.clearScreen();
+                System.out.println("Obrigado por utilizar os nossos serviços :)");
+                logout();
+            }
+        }
     }
 
     public void logout() {
         if (utilizadorActual != null) {
             System.out.println("Logout efetuado com sucesso. Até breve, " + utilizadorActual.getNome() + "!");
             utilizadorActual = null;
-        } else {
-            System.out.println("Nenhum usuário está logado no momento.");
         }
     }
 
