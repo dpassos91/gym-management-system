@@ -45,6 +45,18 @@ public class GestaoGinasio {
         System.out.println("Bem vindo ao menu de utilizador:");
         scanner.nextLine();
 
+        System.out.println("a testar erro...");
+
+        Utilizador utilizador = new Utilizador("Carlos","senha","nomedele","216656427");
+        logger.info(utilizador.getNIF());
+        try {
+            System.out.println(5 / 0);
+        } catch (ArithmeticException e) {
+            logger.error("Mensagem de erro: BURACO NEGRO, impossível continuar por divisão por zero...{}", e.getMessage(), e);
+            System.out.println("Mensagem de erro, divisão por zero println");
+        }
+
+
     }
 
     public static void clearScreen() {
