@@ -61,6 +61,7 @@ public class Recepcionista extends Utilizador {
             }
 
             // Condição para voltar ao início do menu ou para sair do programa
+            System.out.println();
             System.out.print(ginasio.utilizadorActual.getNome() +
                     ", deeseja fazer mais alguma operação? (sim/não): ");
             String resposta = sc.nextLine().toLowerCase();

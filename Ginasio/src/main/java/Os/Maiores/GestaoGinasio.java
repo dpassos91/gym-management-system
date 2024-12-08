@@ -28,6 +28,7 @@ public class GestaoGinasio {
     }
 
     public void exibirLogin() {
+        Scanner sc = new Scanner(System.in);
         System.out.println("Bem-vindo ao Ginásio");
         System.out.print("Credenciais existentes:" + utilizadores + "\n");
         System.out.println("Introduza as suas credenciais");

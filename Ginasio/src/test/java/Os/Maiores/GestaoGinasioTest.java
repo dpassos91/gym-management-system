@@ -32,10 +32,11 @@ public class GestaoGinasioTest {
     public void testLoginSuccess() {
         // Inclui dados suficientes para todas as leituras esperadas, incluindo 'nextInt()' e respostas do menu
         String data = "baratheon\n123\n1\nsim\nnão\n2\nsim\nnão\n3\nsim\nnão\n4\nsim\nnão\n5\n"; // Entradas correspondentes às opções do menu, incluindo respostas "sim" e "não"
+        Scanner sc = new Scanner(new ByteArrayInputStream(data.getBytes()));
         inContent = new ByteArrayInputStream(data.getBytes());
         System.setIn(inContent); // Configura a entrada simulada
 
-        gestaoGinasio = new GestaoGinasio(new Scanner(System.in));
+        gestaoGinasio = new GestaoGinasio(sc);
         gestaoGinasio.exibirLogin();
 
         assertTrue(outContent.toString().contains("Login efetuado com sucesso, a redirecionar:"));
@@ -45,10 +46,11 @@ public class GestaoGinasioTest {
     @Test
     public void testLoginFailure() {
         String data = "baratheon\nsenhaErrada\nnão\n"; // Certifique-se de fornecer entrada para todas as perguntas
+        Scanner sc = new Scanner(new ByteArrayInputStream(data.getBytes()));
         inContent = new ByteArrayInputStream(data.getBytes());
         System.setIn(inContent);
 
-        gestaoGinasio = new GestaoGinasio(new Scanner(System.in));
+        gestaoGinasio = new GestaoGinasio(sc);
         gestaoGinasio.exibirLogin();
 
         assertTrue(outContent.toString().contains("Credenciais inválidas"));

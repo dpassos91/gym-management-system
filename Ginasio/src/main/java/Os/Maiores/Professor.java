@@ -59,6 +59,7 @@ public class Professor extends Utilizador {
             }
 
             // Condição para voltar ao início do menu ou para sair do programa
+            System.out.println();
             System.out.print(ginasio.utilizadorActual.getNome() +
                     ", deseja fazer mais alguma operação? (sim/não): ");
             String resposta = sc.nextLine().toLowerCase();
