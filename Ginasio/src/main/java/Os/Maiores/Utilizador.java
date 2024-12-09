@@ -1,5 +1,6 @@
 package Os.Maiores;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Utilizador {
@@ -41,6 +42,25 @@ public class Utilizador {
 
     public String getNIF() {
         return NIF;
+    }
+
+    // Mét0do para ler e validar a opção escolhida
+    public int leOpcao(Scanner sc, int maxOpcao) {
+        int opcao = 0;
+        while (true) {
+            try {
+                opcao = sc.nextInt();
+                sc.nextLine();  // Limpa buffer de entrada após ler o número
+                if (opcao >= 1 && opcao <= maxOpcao) {
+                    return opcao;
+                } else {
+                    System.out.println("Opção inválida. Por favor, escolha uma opção entre 1 e " + maxOpcao + ".");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Entrada inválida. Por favor, escolha uma opção entre 1 e " + maxOpcao + ".");
+                sc.nextLine();  // Descarta a entrada incorreta
+            }
+        }
     }
 }
 

@@ -23,14 +23,7 @@ public class Aluno extends Utilizador {
             System.out.println("4. Logout");
             System.out.print("Escolha uma opção: ");
 
-            int opcao = sc.nextInt();
-            sc.nextLine(); // Limpa buffer de entrada após ler o número
-
-            while (opcao < 1 || opcao > 4) {
-                System.out.println("Opção inválida. Por favor, escolha uma opção entre 1 e 4.");
-                opcao = sc.nextInt();
-                sc.nextLine();
-            }
+            int opcao = leOpcao(sc,4);
 
             switch (opcao) {
                 case 1:
