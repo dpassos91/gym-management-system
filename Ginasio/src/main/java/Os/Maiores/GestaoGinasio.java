@@ -22,13 +22,12 @@ public class GestaoGinasio {
     private void inicializarUtilizadores() {
         //utilizadores.put("Filipe", "12345");
         //utilizadores.put("Diogo", "12345");
-        utilizadores.put("baratheon", new Recepcionista("baratheon", "123", "recep", "Diogo", "09876"));
-        utilizadores.put("anocas", new Professor("anocas", "456", "prof", "Ana", "12345"));
-        utilizadores.put("camilo", new Aluno("camilo", "789", "aluno", "Camilo", "23456"));
+        utilizadores.put("baratheon", new Recepcionista("baratheon", "123", "recep", "Diogo", "09876", sc));
+        utilizadores.put("anocas", new Professor("anocas", "456", "prof", "Ana", "12345", sc));
+        utilizadores.put("camilo", new Aluno("camilo", "789", "aluno", "Camilo", "23456", sc));
     }
 
     public void exibirLogin() {
-        Scanner sc = new Scanner(System.in);
         System.out.println("Bem-vindo ao Ginásio");
         System.out.print("Credenciais existentes:" + utilizadores + "\n");
         System.out.println("Introduza as suas credenciais");

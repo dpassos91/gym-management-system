@@ -4,12 +4,12 @@ import java.util.Scanner;
 
 public class Recepcionista extends Utilizador {
 
-    public Recepcionista(String username, String password, String tipo, String nome, String NIF) {
-        super(username, password, tipo, nome, NIF);
+    public Recepcionista(String username, String password, String tipo, String nome, String NIF, Scanner sc) {
+        super(username, password, tipo, nome, NIF, sc);
     }
 
+    // Mét0do de Menu de Recepcionista
     public void menuRecepcionista(GestaoGinasio ginasio) {
-        Scanner sc = new Scanner(System.in);
         boolean continua = true;
 
         System.out.println("Bem-vindo(a) " + ginasio.utilizadorActual.getNome() + "!");

@@ -4,12 +4,11 @@ import java.util.Scanner;
 
 public class Professor extends Utilizador {
 
-    public Professor(String username, String password, String tipo, String nome, String NIF) {
-        super(username, password, tipo, nome, NIF);
+    public Professor(String username, String password, String tipo, String nome, String NIF, Scanner sc) {
+        super(username, password, tipo, nome, NIF, sc);
     }
 
     protected void menuProfessor(GestaoGinasio ginasio) {
-        Scanner sc = new Scanner(System.in);
         boolean continua = true;
 
         System.out.println("Bem-vindo(a) " + ginasio.utilizadorActual.getNome() + "!");

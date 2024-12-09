@@ -4,10 +4,11 @@ import java.util.Scanner;
 
 public class Aluno extends Utilizador {
 
-    public Aluno(String username, String password, String tipo, String nome, String NIF) {
-        super(username, password, tipo, nome, NIF);
+    public Aluno(String username, String password, String tipo, String nome, String NIF, Scanner sc) {
+        super(username, password, tipo, nome, NIF, sc);
     }
 
+    // Mét0do de Menu de Aluno
     protected void menuAluno(GestaoGinasio ginasio) {
         Scanner sc = new Scanner(System.in);
         boolean continua = true;
@@ -52,7 +53,7 @@ public class Aluno extends Utilizador {
             }
 
             if (!continua) {
-                break; // Se já decidido para sair, saia do loop
+                break;
             }
 
             // Condição para voltar ao início do menu ou para sair do programa
