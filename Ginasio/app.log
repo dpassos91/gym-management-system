@@ -134,3 +134,5 @@ java.lang.ArithmeticException: / by zero
 2024-12-09 17:05:02 INFO LoggerGinasio [main] Ginásio aberto
 2024-12-09 17:05:18 INFO LoggerGinasio [main] Login de Professor efetuado --> User: anocas
 2024-12-09 17:05:32 INFO LoggerGinasio [main] Ginásio aberto
+2024-12-09 17:21:13 ERROR LoggerGinasio [main] Credenciais inválidas --> User: anocas
+2024-12-09 17:21:33 ERROR LoggerGinasio [main] Credenciais inválidas --> User: anocas

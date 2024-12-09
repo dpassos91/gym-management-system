@@ -12,7 +12,7 @@ public class GestaoGinasioTest {
 
     @BeforeEach
     public void setUp() {
-        String input = "anocas\n456\nnão\n";
+        String input = "anocas\n 456\n não\n";
         scanner = new Scanner(new StringReader(input));
         ginasio = new GestaoGinasio(scanner);
     }
@@ -27,7 +27,7 @@ public class GestaoGinasioTest {
 
     @Test
     public void testLoginFalha() {
-        String input = "anocas\nincorrecta\nnão\n";  // Entrada com senha incorreta e depois não tentar novamente
+        String input = "anocas\n incorrecta\n não\n";  // Entrada com senha incorrecta e depois não tentar novamente
         scanner = new Scanner(new StringReader(input));
         ginasio = new GestaoGinasio(scanner);
 
@@ -45,5 +45,3 @@ public class GestaoGinasioTest {
         assertNull(ginasio.getUtilizadorActual());
     }
 }
-
-
