@@ -21,14 +21,8 @@ public class Professor extends Utilizador {
             System.out.println("4. Logout");
             System.out.print("Escolha uma opção: ");
 
-            int opcao = sc.nextInt();
-            sc.nextLine(); // Limpa buffer de entrada após ler o número
+            int opcao = leOpcao(sc,4);
 
-            while (opcao < 1 || opcao > 4) {
-                System.out.println("Opção inválida. Por favor, escolha uma opção entre 1 e 4.");
-                opcao = sc.nextInt();
-                sc.nextLine();
-            }
 
             switch (opcao) {
                 case 1:
@@ -64,6 +58,8 @@ public class Professor extends Utilizador {
                 System.out.print("Resposta inválida. Por favor, responda com 'sim' ou 'não': ");
                 resposta = sc.nextLine().toLowerCase();
             }
+
+            GestaoGinasio.clearScreen();
 
             if (resposta.equals("não")) {
                 continua = false;
