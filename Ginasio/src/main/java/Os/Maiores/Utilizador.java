@@ -12,7 +12,6 @@ public class Utilizador {
     protected Scanner sc;
 
     public Utilizador(){
-
     }
 
     public Utilizador(String username, String password, String tipo, String nome, String NIF, Scanner sc) {
