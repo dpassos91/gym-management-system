@@ -20,7 +20,7 @@ public class Aluno extends Utilizador {
             System.out.println("1. Gestão de Conta");
             System.out.println("2. Gestão Aulas");
             System.out.println("3. Gestão Financeira");
-            System.out.println("4. Logout");
+            System.out.println("4. Logout\n");
             System.out.print("Escolha uma opção: ");
 
             int opcao = leOpcao(sc,4);

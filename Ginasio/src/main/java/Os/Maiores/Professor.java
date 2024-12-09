@@ -21,7 +21,7 @@ public class Professor extends Utilizador {
             System.out.println("4. Logout");
             System.out.print("Escolha uma opção: ");
 
-            int opcao = leOpcao(sc,4);
+            int opcao = leOpcao(sc, 4);
 
 
             switch (opcao) {
