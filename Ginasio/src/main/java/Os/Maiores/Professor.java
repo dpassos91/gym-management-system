@@ -24,9 +24,9 @@ public class Professor extends Utilizador {
             int opcao = sc.nextInt();
             sc.nextLine(); // Limpa buffer de entrada após ler o número
 
-            while (opcao1 < 1 || opcao1 > 4) {
+            while (opcao < 1 || opcao > 4) {
                 System.out.println("Opção inválida. Por favor, escolha uma opção entre 1 e 4.");
-                opcao1 = sc.nextInt();
+                opcao = sc.nextInt();
                 sc.nextLine();
             }
 
