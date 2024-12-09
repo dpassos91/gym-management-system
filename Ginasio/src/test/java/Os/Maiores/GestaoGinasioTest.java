@@ -1,60 +1,48 @@
 package Os.Maiores;
 
-import org.junit.jupiter.api.AfterEach;
+import static org.junit.jupiter.api.Assertions.*;
+import java.util.Scanner;
+import java.io.StringReader;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
-import java.util.Scanner;
-
-import static org.junit.jupiter.api.Assertions.*;
-
 public class GestaoGinasioTest {
-
-    private final ByteArrayOutputStream outContent = new ByteArrayOutputStream();
-    private final PrintStream originalOut = System.out;
-    private ByteArrayInputStream inContent;
-    private GestaoGinasio gestaoGinasio;
+    private GestaoGinasio ginasio;
+    private Scanner scanner;
 
     @BeforeEach
     public void setUp() {
-        System.setOut(new PrintStream(outContent)); // Redireciona a saída do sistema para capturar mensagens.
-    }
-
-    @AfterEach
-    public void tearDown() {
-        System.setOut(originalOut); // Restaura a saída do sistema.
+        String input = "anocas\n456\nnão\n";
+        scanner = new Scanner(new StringReader(input));
+        ginasio = new GestaoGinasio(scanner);
     }
 
     @Test
-    public void testLoginSuccess() {
-        // Inclui dados suficientes para todas as leituras esperadas, incluindo 'nextInt()' e respostas do menu
-        String data = "baratheon\n123\n1\nsim\nnão\n2\nsim\nnão\n3\nsim\nnão\n4\nsim\nnão\n5\n"; // Entradas correspondentes às opções do menu, incluindo respostas "sim" e "não"
-        Scanner sc = new Scanner(new ByteArrayInputStream(data.getBytes()));
-        inContent = new ByteArrayInputStream(data.getBytes());
-        System.setIn(inContent); // Configura a entrada simulada
-
-        gestaoGinasio = new GestaoGinasio(sc);
-        gestaoGinasio.exibirLogin();
-
-        assertTrue(outContent.toString().contains("Login efetuado com sucesso, a redirecionar:"));
-        assertNotNull(gestaoGinasio.getUtilizadorActual()); // Verifica se o utilizador está realmente logado
+    public void testLoginSucesso() {
+        ginasio.exibirLogin();
+        assertNotNull(ginasio.getUtilizadorActual());
+        assertTrue(ginasio.getUtilizadorActual() instanceof Professor);
+        assertEquals("Ana", ginasio.getUtilizadorActual().getNome());
     }
 
     @Test
-    public void testLoginFailure() {
-        String data = "baratheon\nsenhaErrada\nnão\n"; // Certifique-se de fornecer entrada para todas as perguntas
-        Scanner sc = new Scanner(new ByteArrayInputStream(data.getBytes()));
-        inContent = new ByteArrayInputStream(data.getBytes());
-        System.setIn(inContent);
+    public void testLoginFalha() {
+        String input = "anocas\nincorrecta\nnão\n";  // Entrada com senha incorreta e depois não tentar novamente
+        scanner = new Scanner(new StringReader(input));
+        ginasio = new GestaoGinasio(scanner);
 
-        gestaoGinasio = new GestaoGinasio(sc);
-        gestaoGinasio.exibirLogin();
+        ginasio.exibirLogin();
+        assertNull(ginasio.getUtilizadorActual());
+    }
 
-        assertTrue(outContent.toString().contains("Credenciais inválidas"));
-        assertNull(gestaoGinasio.getUtilizadorActual());
+    @Test
+    public void testLogout() {
+        // Testa se o logout é efetuado corretamente após um login bem-sucedido
+        ginasio.exibirLogin();  // Primeiro realiza o login
+        assertNotNull(ginasio.getUtilizadorActual());
+
+        ginasio.logout();
+        assertNull(ginasio.getUtilizadorActual());
     }
 }
 
