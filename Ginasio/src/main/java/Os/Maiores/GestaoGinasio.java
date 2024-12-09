@@ -1,4 +1,5 @@
 package Os.Maiores;
+
 import java.util.HashMap;
 import java.util.Scanner;
 
@@ -20,8 +21,7 @@ public class GestaoGinasio {
     }
 
     private void inicializarUtilizadores() {
-        //utilizadores.put("Filipe", "12345");
-        //utilizadores.put("Diogo", "12345");
+
         utilizadores.put("baratheon", new Recepcionista("baratheon", "123", "recep", "Diogo", "09876", sc));
         utilizadores.put("anocas", new Professor("anocas", "456", "prof", "Ana", "12345", sc));
         utilizadores.put("camilo", new Aluno("camilo", "789", "aluno", "Camilo", "23456", sc));
@@ -45,10 +45,12 @@ public class GestaoGinasio {
             if (utilizadorActual instanceof Recepcionista) {
                 clearScreen();
                 ((Recepcionista) utilizadorActual).menuRecepcionista(this);
-            } if (utilizadorActual instanceof Professor) {
+            }
+            if (utilizadorActual instanceof Professor) {
                 clearScreen();
                 ((Professor) utilizadorActual).menuProfessor(this);
-            } if (utilizadorActual instanceof Aluno) {
+            }
+            if (utilizadorActual instanceof Aluno) {
                 clearScreen();
                 ((Aluno) utilizadorActual).menuAluno(this);
             }
