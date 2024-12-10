@@ -21,14 +21,13 @@ public class GestaoGinasio {
         this.utilizadores = new HashMap<>();
         inicializarUtilizadores();
     }
-
     public Utilizador getUtilizadorActual() {
         return utilizadorActual;
     }
 
     private void inicializarUtilizadores() {
 
-        utilizadores.put("baratheonnnnnn", new Recepcionista("baratheon", "123", "recep", "Diogo", "09876", sc));
+        utilizadores.put("baratheon", new Recepcionista("baratheon", "123", "recep", "Diogo", "09876", sc));
         utilizadores.put("anocas", new Professor("anocas", "456", "prof", "Ana", "12345", sc));
         utilizadores.put("camilo", new Aluno("camilo", "789", "aluno", "Camilo", "23456", sc));
     }
