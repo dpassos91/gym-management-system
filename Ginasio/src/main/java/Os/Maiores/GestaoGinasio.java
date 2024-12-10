@@ -1,7 +1,10 @@
 package Os.Maiores;
 
+import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.Scanner;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -15,12 +18,16 @@ public class GestaoGinasio {
     private Scanner sc; // Dependência injetada
     private HashMap<String, Utilizador> utilizadores;
     Utilizador utilizadorActual = null;
+    private LocalTime horas = LocalTime.now().truncatedTo(ChronoUnit.SECONDS);
+    SubOffPeak subscricao = new SubOffPeak("Off-Peak", 49,2,false);
+
 
     public GestaoGinasio(Scanner sc) {
         this.sc = sc;
         this.utilizadores = new HashMap<>();
         inicializarUtilizadores();
     }
+
     public Utilizador getUtilizadorActual() {
         return utilizadorActual;
     }
@@ -35,6 +42,7 @@ public class GestaoGinasio {
     public void exibirLogin() {
 
         System.out.println("Bem-vindo ao Ginásio");
+        subscricao.verificaHorarioPonta();
         System.out.print("Credenciais existentes:" + utilizadores + "\n");
         System.out.println("Introduza as suas credenciais");
 
