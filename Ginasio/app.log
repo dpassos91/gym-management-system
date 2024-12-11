@@ -136,19 +136,3 @@ java.lang.ArithmeticException: / by zero
 2024-12-09 17:05:32 INFO LoggerGinasio [main] Ginásio aberto
 2024-12-09 17:21:13 ERROR LoggerGinasio [main] Credenciais inválidas --> User: anocas
 2024-12-09 17:21:33 ERROR LoggerGinasio [main] Credenciais inválidas --> User: anocas
-2024-12-10 11:29:22 ERROR LoggerGinasio [main] Credenciais inválidas --> User: anocas
-2024-12-10 11:29:32 INFO LoggerGinasio [main] Ginásio aberto
-2024-12-10 11:29:36 ERROR LoggerGinasio [main] Credenciais inválidas --> User: anocas
-2024-12-10 11:29:43 ERROR LoggerGinasio [main] Credenciais inválidas --> User: 456
-2024-12-10 11:29:56 INFO LoggerGinasio [main] Login de Professor efetuado --> User: anocas
-2024-12-10 11:35:51 INFO LoggerGinasio [main] Ginásio aberto
-2024-12-10 11:37:03 INFO LoggerGinasio [main] Ginásio aberto
-2024-12-10 11:59:00 INFO LoggerGinasio [main] Ginásio aberto
-2024-12-10 12:08:37 INFO LoggerGinasio [main] Ginásio aberto
-2024-12-10 12:09:59 INFO LoggerGinasio [main] Ginásio aberto
-2024-12-10 12:10:51 INFO LoggerGinasio [main] Ginásio aberto
-2024-12-10 14:10:58 INFO LoggerGinasio [main] Ginásio aberto
-2024-12-10 14:18:53 ERROR LoggerGinasio [main] Credenciais inválidas --> User: anocas
-2024-12-10 14:19:10 INFO LoggerGinasio [main] Login de Professor efetuado --> User: anocas
-2024-12-11 14:40:46 INFO LoggerGinasio [main] Ginásio aberto
-2024-12-11 14:41:10 INFO LoggerGinasio [main] Login de Aluno efetuado --> User: camilo
