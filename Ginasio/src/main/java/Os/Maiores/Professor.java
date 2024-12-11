@@ -28,6 +28,7 @@ public class Professor extends Utilizador {
                 case 1:
                     System.out.println();
                     System.out.println("Gestão de Conta em manutenção. Boas festas!");
+                    System.out.println(ginasio.utilizadorActual.getID());
                     break;
                 case 2:
                     System.out.println();

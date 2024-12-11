@@ -1,5 +1,9 @@
 package Os.Maiores;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 import org.apache.logging.log4j.LogManager;
@@ -13,13 +17,16 @@ public class GestaoGinasio {
     private String username;
     private String password;
     private Scanner sc; // Dependência injetada
-    private HashMap<String, Utilizador> utilizadores;
+    protected HashMap<String, Utilizador> utilizadores;
+    public ArrayList<Aula> aulas;
     Utilizador utilizadorActual = null;
 
     public GestaoGinasio(Scanner sc) {
         this.sc = sc;
         this.utilizadores = new HashMap<>();
+        this.aulas = new ArrayList<>();
         inicializarUtilizadores();
+        inicializarAulas();
     }
 
     public Utilizador getUtilizadorActual() {
@@ -27,11 +34,17 @@ public class GestaoGinasio {
     }
 
     private void inicializarUtilizadores() {
-
         utilizadores.put("baratheon", new Recepcionista("baratheon", "123", "recep", "Diogo", "09876", sc));
         utilizadores.put("anocas", new Professor("anocas", "456", "prof", "Ana", "12345", sc));
         utilizadores.put("camilo", new Aluno("camilo", "789", "aluno", "Camilo", "23456", sc));
     }
+
+    public void inicializarAulas() {
+        Horario horario = new Horario(DayOfWeek.MONDAY, LocalTime.of(17, 0), LocalTime.of(18,0),LocalDate.of(2024, 1, 1),
+                LocalDate.of(2024, 2, 1));
+        aulas.add(new Aula(this, horario, "P001", "yoga", "aula yoga", "baixa", 10));
+    }
+
 
     public void exibirLogin() {
 
@@ -101,4 +114,14 @@ public class GestaoGinasio {
             System.out.println();
         }
     }
+
+    public Utilizador encontrarUtilizadorPorID(String ID) {
+        for (Utilizador u : utilizadores.values()) {
+            if (u.getID().equals(ID)) {
+                return u;
+            }
+        }
+        return null; // Retorna null se nenhum usuário com esse ID foi encontrado
+    }
+
 }
