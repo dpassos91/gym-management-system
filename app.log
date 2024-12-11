@@ -3,3 +3,12 @@
 2024-12-06 09:21:20 INFO LoggerGinasio [main] Starting Main
 2024-12-06 10:19:23 INFO LoggerGinasio [main] Starting Main
 2024-12-06 10:19:34 INFO LoggerGinasio [main] Login username: Diogo efetuado com sucesso
+2024-12-10 11:05:11 INFO LoggerGinasio [main] Ginásio aberto
+2024-12-10 11:05:25 ERROR LoggerGinasio [main] Credenciais inválidas --> User: baratheon
+2024-12-10 11:06:23 INFO LoggerGinasio [main] Ginásio aberto
+2024-12-10 16:13:14 INFO LoggerGinasio [main] Ginásio aberto
+2024-12-10 16:13:49 INFO LoggerGinasio [main] Ginásio aberto
+2024-12-10 16:38:04 INFO LoggerGinasio [main] Ginásio aberto
+2024-12-10 16:39:09 INFO LoggerGinasio [main] Ginásio aberto
+2024-12-10 17:00:39 INFO LoggerGinasio [main] Ginásio aberto
+2024-12-10 17:01:22 INFO LoggerGinasio [main] Ginásio aberto

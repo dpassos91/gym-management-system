@@ -1,18 +1,20 @@
 package Os.Maiores;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-public class Utilizador {
+public abstract class Utilizador {
+    private static final Map<String, Integer> contadorIDPorClasse = new HashMap<>();
+    private String id;
     private String username;
     private String password;
     private String tipo;
     private String nome;
     private String NIF;
     protected Scanner sc;
-
-    public Utilizador(){
-    }
+    //private static int contadorID = 0;
 
     public Utilizador(String username, String password, String tipo, String nome, String NIF, Scanner sc) {
         this.username = username;
@@ -21,6 +23,26 @@ public class Utilizador {
         this.nome = nome;
         this.NIF = NIF;
         this.sc = sc;
+        this.id = gerarID();
+    }
+
+    protected synchronized String gerarID() {
+        String className = getClass().getSimpleName();
+        // Incrementa o contador para a classe
+        int novoId = contadorIDPorClasse.getOrDefault(className, 0) + 1;
+        contadorIDPorClasse.put(className, novoId);
+
+        String prefix = className.substring(0, 1).toUpperCase();
+        return prefix + String.format("%03d", novoId);
+    }
+    //protected String generateID() {
+      //  String className = getClass().getSimpleName();  // Obtém o nome da classe
+        //String prefix = className.substring(0, 1).toUpperCase();  // Usa a primeira letra do nome da classe
+        //return prefix + String.format("%03d", ++contadorID);  // Combina com o contador para formar o ID
+    //}
+
+    public String getID() {
+        return id;
     }
 
     public String getUsername() {

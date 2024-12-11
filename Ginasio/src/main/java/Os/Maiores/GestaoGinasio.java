@@ -1,5 +1,9 @@
 package Os.Maiores;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 import org.apache.logging.log4j.LogManager;
@@ -14,12 +18,15 @@ public class GestaoGinasio {
     private String password;
     private Scanner sc; // Dependência injetada
     private HashMap<String, Utilizador> utilizadores;
+    public ArrayList<Aula> aulas;
     Utilizador utilizadorActual = null;
 
     public GestaoGinasio(Scanner sc) {
         this.sc = sc;
         this.utilizadores = new HashMap<>();
+        this.aulas = new ArrayList<>();
         inicializarUtilizadores();
+        //inicializarAulas();
     }
 
     public Utilizador getUtilizadorActual() {
@@ -27,11 +34,14 @@ public class GestaoGinasio {
     }
 
     private void inicializarUtilizadores() {
-
         utilizadores.put("baratheon", new Recepcionista("baratheon", "123", "recep", "Diogo", "09876", sc));
         utilizadores.put("anocas", new Professor("anocas", "456", "prof", "Ana", "12345", sc));
         utilizadores.put("camilo", new Aluno("camilo", "789", "aluno", "Camilo", "23456", sc));
     }
+
+    //public void inicializarAulas() {
+    //}
+
 
     public void exibirLogin() {
 
