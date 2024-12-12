@@ -20,30 +20,84 @@ public class Recepcionista extends Utilizador {
             System.out.println("2. Gestão Aulas");
             System.out.println("3. Gestão Financeira");
             System.out.println("4. Consultar Estatísticas");
-            System.out.println("5. Logout");
+            System.out.println("5. Alterar Password");
+            System.out.println("6. Logout");
             System.out.print("Escolha uma opção: ");
 
-            int opcao = leOpcao(sc,5);
+            int opcao = leOpcao(sc,6);
 
             switch (opcao) {
                 case 1:
+                    System.out.println();
+                    //menuGestaoAlunos();
+                    System.out.println("O que deseja fazer?");
+                    System.out.println("1. Listar Alunos"); // Mét0do para percorrer lista de utilizadores e retornar só alunos e infos sobre o aluno
+                    System.out.println("2. Pesquisar Alunos"); // Menu
+                    // Mét0do para pesquisar alunos por nome - percorrer utilizadores, retornar alunos
+                    // Mét0do para pesquisar alunos por NIF - percorrer utilizadores, retornar alunos
+                    System.out.println("3. Gerir Alunos"); // Menu
+                    // Mét0do para mudança de subscricao
+                    // Mét0do para mudar username?
+                    // Mét0do para cancelar conta do aluno/rescindir contrato
+                    System.out.println("4. Registo de Novos Utilizadores"); // Menu
+                    // Mét0do para criar Professor
+                    // Mét0do para criar Aluno
+                    // Mét0do para criar Recepcionista
+                    System.out.println("5. Listar Professores"); // Mét0do para percorrer lista de utilizadores e retornar só Profs e infos sobre Profs
+                    System.out.println("6. Actualizar Password Utilizadores"); // Mét0do para percorrer lista de utilizadores (Profs + Alunos) e actualizar a password
                     System.out.println();
                     System.out.println("Gestão de Utilizadores em manutenção. Boas festas!");
                     //System.out.println(ginasio.utilizadorActual.getID());
                     break;
                 case 2:
                     System.out.println();
+                    //menuGestaoAluno();
+                    System.out.println("O que deseja fazer?");
+                    System.out.println("1. Gerir Aulas"); // Menu
+                    // Mét0do para criar aulas
+                    // Mét0do para cancelar aulas
+                    System.out.println("2. Gerir Presenças"); // Mét0do para marcar presenças, tem que aceder aos arrays de alunos inscritos em cada aulas
+                    System.out.println("3. Consulta Geral de Aulas"); // Mét0do para consultar todas as aulas, professores associados e alunos inscritos
+                    System.out.println("4. Agendar Sessões de Aulas"); // Mét0do para agendar aulas para alunos, tem que saber qual o aluno (talvez pesquisar pelo nome
+                    // exibir ID e usar o ID para marcar a aula
+                    System.out.println();
                     System.out.println("Gestão de Aulas em manutenção. Boas festas!");
                     break;
                 case 3:
+                    System.out.println();
+                    //menuGestaoFinanceira();
+                    System.out.println("O que deseja fazer?");
+                    System.out.println("1. Receber Pagamentos"); // Mét0do para receber pagamentos
+                    System.out.println("2. Consultar Salário"); // Mét0do com o valor base + 0.5€ p/ Aluno, se existirem mais de 50 alunos. Contar alunos e quando eles
+                    // atingirem o valor actualizar o salário
                     System.out.println();
                     System.out.println("Gestão Financeira em manutenção. Boas festas!");
                     break;
                 case 4:
                     System.out.println();
+                    //menuEstatísticas
+                    System.out.println("Que estatísticas deseja consultar?");
+                    System.out.println("1. Top5 Aulas com mais presenças"); // Mét0do para aferir as aulas com maior presença: percorrer a lista de aulas,
+                    // comparar número de presenças e contabilizar as 5 aulas com mais presenças
+                    System.out.println("2. Top5 Aulas com menor presenças"); // Mét0do para aferir as aulas com menor presença: percorrer a lista de aulas,
+                    // comparar número de presenças e contabilizar as 5 aulas com menos presenças
+                    System.out.println("3. Lista Alunos que nunca participaram em Aulas"); // Mét0do para aferir alunos que nunca participaram em aulas:
+                    // percorrer lista de alunos e listar quem nunca participou
+                    System.out.println("4. Lista Alunos com mais presenças em Aulas"); // Mét0do para aferir alunos que participaram mais em aulas:
+                    // percorrer lista de alunos e listar quem participou mais
+                    System.out.println("5. Top5 Alunos com maior saldo em dívida"); // Mét0do para aferir alunos que participaram mais em aulas:
+                    // percorrer lista de alunos e listar quem participou mais
+                    System.out.println("6. Top5 Professores com mais horas de Aulas lecionadas"); // Mét0do para aferir professores com mais aulas lecionadas:
+                    // percorrer lista de professores e listar quem deu mais aulas
+                    System.out.println("7. Top5 Professores com menos horas de Aulas lecionadas"); // Mét0do para aferir professores com menos aulas lecionadas:
+                    // percorrer lista de professores e listar quem deu menos aulas
+                    System.out.println();
                     System.out.println("Consulta de Estatísticas em manutenção. Boas festas!");
                     break;
                 case 5:
+                    System.out.println();
+                    System.out.println("Alterar Password em manutenção. Boas festas!"); // Mét0do para actualizar a própria password
+                case 6:
                     GestaoGinasio.clearScreen();
                     ginasio.logout();
                     continua = false; // Encerra o loop
