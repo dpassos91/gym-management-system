@@ -27,12 +27,11 @@ public class Professor extends Utilizador {
             switch (opcao) {
                 case 1:
                     System.out.println();
-                    System.out.println("Gestão de Conta em manutenção. Boas festas!");
-                    System.out.println(ginasio.utilizadorActual.getID());
+                    menuProfessorGestaoConta(ginasio);
                     break;
                 case 2:
                     System.out.println();
-                    System.out.println("Gestão de Aulas em manutenção. Boas festas!");
+                    menuProfessorGestaoAulas(ginasio);
                     break;
                 case 3:
                     System.out.println();
@@ -85,6 +84,61 @@ public class Professor extends Utilizador {
             case 1:
                 GestaoGinasio.clearScreen();
                 System.out.println("Inserir método alterarPassword() da classe abstrata Utilizador");
+                break;
+            case 2:
+                System.out.println("A voltar atrás...");
+                GestaoGinasio.clearScreen();
+                menuProfessor(ginasio);
+                break;
+        }
+    }
+
+    protected void menuProfessorGestaoAulas(GestaoGinasio ginasio) {
+        System.out.println(" == GESTÃO DE AULAS == ");
+        System.out.println();
+        System.out.println("1. Marcar presenças em Aulas");
+        System.out.println("2. Consulta Geral de Aulas");
+        System.out.println("3. Voltar atras");
+        System.out.println();
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(sc, 4);
+
+        switch (opcao) {
+            case 1:
+                GestaoGinasio.clearScreen();
+                System.out.println(); // Mét0do para marcar presenças
+                break;
+
+            case 2:
+                GestaoGinasio.clearScreen();
+                System.out.println("Consulta Geral de Aulas");
+                System.out.println(); // Met0do que lista todas as aulas no sistema (Ponderar se mostra a disponibilidade de vagas à frente)
+                System.out.println(); // (Implementar?) Questionar se deseja inscrever em alguma aula livre
+                break;
+
+            case 3:
+                GestaoGinasio.clearScreen();
+                System.out.println("A voltar atrás...");
+                break;
+
+        }
+    }
+
+    protected void menuProfessorGestaoFinanceira(GestaoGinasio ginasio) {
+        System.out.println(" == GESTÃO FINANCEIRA == ");
+        System.out.println();
+        System.out.println("1. Consultar salário");
+        System.out.println("2. Voltar atrás");
+        System.out.println();
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(sc, 2);
+
+        switch (opcao) {
+            case 1:
+                GestaoGinasio.clearScreen();
+                System.out.println(); // Met0do de consulta de salário
                 break;
             case 2:
                 System.out.println("A voltar atrás...");
