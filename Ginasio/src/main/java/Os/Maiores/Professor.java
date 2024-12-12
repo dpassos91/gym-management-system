@@ -70,4 +70,27 @@ public class Professor extends Utilizador {
             }
         }
     }
+
+    protected void menuProfessorGestaoConta(GestaoGinasio ginasio) {
+        System.out.println(" == GESTÃO DE CONTA == ");
+        System.out.println();
+        System.out.println("1. Alterar Password");
+        System.out.println("2. Voltar atrás");
+        System.out.println();
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(sc, 2);
+
+        switch (opcao) {
+            case 1:
+                GestaoGinasio.clearScreen();
+                System.out.println("Inserir método alterarPassword() da classe abstrata Utilizador");
+                break;
+            case 2:
+                System.out.println("A voltar atrás...");
+                GestaoGinasio.clearScreen();
+                menuProfessor(ginasio);
+                break;
+        }
+    }
 }
