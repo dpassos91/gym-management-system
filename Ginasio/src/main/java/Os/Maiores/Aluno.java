@@ -133,7 +133,6 @@ public class Aluno extends Utilizador {
                 break;
 
             case 4:
-                GestaoGinasio.clearScreen();
                 System.out.println("A voltar atrás...");
                 GestaoGinasio.clearScreen();
                 menuAluno(ginasio);
