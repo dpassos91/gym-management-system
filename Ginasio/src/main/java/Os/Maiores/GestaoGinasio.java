@@ -42,7 +42,8 @@ public class GestaoGinasio {
     public void inicializarAulas() {
         Horario horario = new Horario(DayOfWeek.MONDAY, LocalTime.of(17, 0), LocalTime.of(18,0),LocalDate.of(2024, 1, 1),
                 LocalDate.of(2024, 2, 1));
-        aulas.add(new Aula(this, horario, "P001", "yoga", "aula yoga", "baixa", 10));
+        TipoAula tipoAula = new TipoAula("Yoga", "Yoga para iniciantes", "Acessível");
+        aulas.add(new Aula(this, horario, "P001", "));
     }
 
 

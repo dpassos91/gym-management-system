@@ -7,14 +7,12 @@ public class Aula {
     private int idAula; // ID único para cada aula
     public Horario horario;
     public Professor professor;
-    private String nome;
-    private String descricao;
-    private String intensidade;
+    public TipoAula tipoAula;
     private int limiteParticipantes;
     private ArrayList<Aluno> alunosInscritos;
     private GestaoGinasio gestaoGinasio;
 
-    public Aula(GestaoGinasio gestaoGinasio, Horario horario, String ID, String nome, String descricao, String intensidade, int limiteParticipantes) {
+    public Aula(GestaoGinasio gestaoGinasio, Horario horario, String ID, TipoAula tipoAula, int limiteParticipantes) {
         this.idAula = ++contadorID; // Incrementa o contador e atribui o novo ID
         this.horario = horario;
         Utilizador utilizador = gestaoGinasio.encontrarUtilizadorPorID(ID);
@@ -24,9 +22,7 @@ public class Aula {
             throw new IllegalArgumentException("Nenhum professor encontrado com o ID fornecido ou o utilizador não é um professor");
         }
 
-        this.nome = nome;
-        this.descricao = descricao;
-        this.intensidade = intensidade;
+        this.tipoAula = tipoAula;
         this.limiteParticipantes = limiteParticipantes;
         this.alunosInscritos = new ArrayList<>();
         this.gestaoGinasio = gestaoGinasio;
