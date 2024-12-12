@@ -27,13 +27,13 @@ public class Aluno extends Utilizador {
 
             switch (opcao) {
                 case 1:
-                    System.out.println();
-                    System.out.println("Gestão de Conta em manutenção. Boas festas!");
+                    GestaoGinasio.clearScreen();
+                    menuAlunoGestaoConta(ginasio);
                     System.out.println(ginasio.utilizadorActual.getID());
                     break;
                 case 2:
-                    System.out.println();
-                    System.out.println("Gestão de Aulas em manutenção. Boas festas!");
+                    GestaoGinasio.clearScreen();
+                    menuAlunoGestaoAulas(ginasio);
                     break;
                 case 3:
                     System.out.println();
@@ -73,11 +73,13 @@ public class Aluno extends Utilizador {
         }
     }
 
-    private void menuAlunoGestaoConta() {
+    protected void menuAlunoGestaoConta(GestaoGinasio ginasio) {
         System.out.println(" == GESTÃO DE CONTA == ");
         System.out.println();
         System.out.println("1. Alterar Password");
         System.out.println("2. Voltar atrás");
+        System.out.println();
+        System.out.print("Escolha uma opção: ");
 
         int opcao = leOpcao(sc, 2);
 
@@ -88,6 +90,53 @@ public class Aluno extends Utilizador {
                 break;
             case 2:
                 System.out.println("A voltar atrás...");
+                GestaoGinasio.clearScreen();
+                menuAluno(ginasio);
+                break;
+        }
+    }
+
+    protected void menuAlunoGestaoAulas(GestaoGinasio ginasio) {
+        System.out.println(" == GESTÃO DE AULAS == ");
+        System.out.println();
+        System.out.println("1. Agender sessões de Aulas");
+        System.out.println("2. Visualizar Aulas em que está inscrito");
+        System.out.println("3. Consulta Geral de Aulas");
+        System.out.println("4. Voltar atrás");
+        System.out.println();
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(sc, 4);
+
+        switch (opcao) {
+            case 1:
+                GestaoGinasio.clearScreen();
+                System.out.println("== Agendar Sessões de Aulas ==");
+                System.out.println(); // Verificar subscrição do aluno para saber se pode inscrever-se em aulas
+                System.out.println(); // Inserir mét0do para ver aulas com vagas disponíveis
+                System.out.println(); // Pedir escolha da aula em que se quer inscrever
+                System.out.println(); // Caso não tenha atingido o limite da aulas inscrito, prosseguir com a inscrição
+                break;
+
+            case 2:
+                GestaoGinasio.clearScreen();
+                System.out.println("Aulas em que está inscrito");
+                System.out.println(); // Mét0d0 que lista aulas em que o aluno está inscrito
+                System.out.println(); // Met0do Perguntar se quer cancelar alguma inscrição
+                break;
+
+            case 3:
+                GestaoGinasio.clearScreen();
+                System.out.println("Consulta Geral de Aulas");
+                System.out.println(); // Met0do que lista todas as aulas no sistema (Ponderar se mostra a disponibilidade de vagas à frente)
+                System.out.println(); // (Implementar?) Questionar se deseja inscrever em alguma aula livre
+                break;
+
+            case 4:
+                GestaoGinasio.clearScreen();
+                System.out.println("A voltar atrás...");
+                GestaoGinasio.clearScreen();
+                menuAluno(ginasio);
                 break;
 
 
