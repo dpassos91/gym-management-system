@@ -12,10 +12,11 @@ public class Aula {
     private ArrayList<Aluno> alunosInscritos;
     private GestaoGinasio gestaoGinasio;
 
-    public Aula(GestaoGinasio gestaoGinasio, Horario horario, String ID, TipoAula tipoAula, int limiteParticipantes) {
+    public Aula(GestaoGinasio gestaoGinasio, Horario horario, TipoAula tipoAula, String IDProf, int limiteParticipantes) {
         this.idAula = ++contadorID; // Incrementa o contador e atribui o novo ID
         this.horario = horario;
-        Utilizador utilizador = gestaoGinasio.encontrarUtilizadorPorID(ID);
+
+        Utilizador utilizador = gestaoGinasio.encontrarUtilizadorPorID(IDProf);
         if (utilizador instanceof Professor) {
             this.professor = (Professor) utilizador;  // Cast seguro após a verificação
         } else {

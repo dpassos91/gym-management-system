@@ -37,13 +37,33 @@ public class GestaoGinasio {
         utilizadores.put("baratheon", new Recepcionista("baratheon", "123", "recep", "Diogo", "09876", sc));
         utilizadores.put("anocas", new Professor("anocas", "456", "prof", "Ana", "12345", sc));
         utilizadores.put("camilo", new Aluno("camilo", "789", "aluno", "Camilo", "23456", sc));
+        utilizadores.put("sousa", new Recepcionista("sousa", "432", "recep", "Sofia", "11111", sc));
+        utilizadores.put("matos", new Professor("matos", "321", "prof", "Miguel", "22222", sc));
+        utilizadores.put("freitas", new Aluno("freitas", "210", "aluno", "Felipe", "33333", sc));
+        utilizadores.put("dias", new Recepcionista("dias", "654", "recep", "Diana", "44444", sc));
+        utilizadores.put("silva", new Professor("silva", "987", "prof", "Simão", "55555", sc));
+        utilizadores.put("melo", new Aluno("melo", "876", "aluno", "Mariana", "66666", sc));
+        utilizadores.put("lima", new Recepcionista("lima", "765", "recep", "Luís", "77777", sc));
+        utilizadores.put("costa", new Professor("costa", "654", "prof", "Clara", "88888", sc));
+        utilizadores.put("pinto", new Aluno("pinto", "543", "aluno", "Paulo", "99999", sc));
+        utilizadores.put("nunes", new Recepcionista("nunes", "321", "recep", "Nuno", "10101", sc));
+        utilizadores.put("rocha", new Professor("rocha", "210", "prof", "Rita", "20202", sc));
+        utilizadores.put("correia", new Aluno("correia", "109", "aluno", "Carlos", "30303", sc));
+        utilizadores.put("luz", new Recepcionista("luz", "098", "recep", "Laura", "40404", sc));
+        utilizadores.put("mendes", new Professor("mendes", "987", "prof", "Marco", "50505", sc));
+        utilizadores.put("lopes", new Aluno("lopes", "876", "aluno", "Lara", "60606", sc));
+        utilizadores.put("santos", new Recepcionista("santos", "765", "recep", "Sérgio", "70707", sc));
+        utilizadores.put("ferreira", new Professor("ferreira", "654", "prof", "Fábio", "80808", sc));
+        utilizadores.put("oliveira", new Aluno("oliveira", "543", "aluno", "Olivia", "90909", sc));
+        utilizadores.put("ribeiro", new Recepcionista("ribeiro", "432", "recep", "Ricardo", "11211", sc));
+        utilizadores.put("cardoso", new Professor("cardoso", "321", "prof", "Carla", "21312", sc));
     }
 
     public void inicializarAulas() {
         Horario horario = new Horario(DayOfWeek.MONDAY, LocalTime.of(17, 0), LocalTime.of(18,0),LocalDate.of(2024, 1, 1),
                 LocalDate.of(2024, 2, 1));
         TipoAula tipoAula = new TipoAula("Yoga", "Yoga para iniciantes", "Acessível");
-        aulas.add(new Aula(this, horario, "P001", "));
+        aulas.add(new Aula(this, horario, tipoAula, "P001", 10));
     }
 
 
