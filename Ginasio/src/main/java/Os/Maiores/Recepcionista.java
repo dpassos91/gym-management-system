@@ -97,6 +97,7 @@ public class Recepcionista extends Utilizador {
                 case 5:
                     System.out.println();
                     System.out.println("Alterar Password em manutenção. Boas festas!"); // Mét0do para actualizar a própria password
+                    break;
                 case 6:
                     GestaoGinasio.clearScreen();
                     ginasio.logout();
