@@ -29,6 +29,7 @@ public class Recepcionista extends Utilizador {
                 case 1:
                     System.out.println();
                     System.out.println("Gestão de Utilizadores em manutenção. Boas festas!");
+                    //System.out.println(ginasio.utilizadorActual.getID());
                     break;
                 case 2:
                     System.out.println();
@@ -56,7 +57,7 @@ public class Recepcionista extends Utilizador {
             // Condição para voltar ao início do menu ou para sair do programa
             System.out.println();
             System.out.print(ginasio.utilizadorActual.getNome() +
-                    ", deseja fazer mais alguma operação? (sim/não): ");
+                    ", deseja fazer mais alguma operação? (sim/não): "); // Usar números em vez de sim ou não
             String resposta = sc.nextLine().toLowerCase();
 
             while (!resposta.equals("não") && !resposta.equals("sim")) {

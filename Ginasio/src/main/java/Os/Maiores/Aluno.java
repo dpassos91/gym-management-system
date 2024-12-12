@@ -23,12 +23,13 @@ public class Aluno extends Utilizador {
             System.out.println("4. Logout\n");
             System.out.print("Escolha uma opção: ");
 
-            int opcao = leOpcao(sc, 4);
+            int opcao = leOpcao(sc,4);
 
             switch (opcao) {
                 case 1:
-                    GestaoGinasio.clearScreen();
-                    menuAlunoGestaoConta();
+                    System.out.println();
+                    System.out.println("Gestão de Conta em manutenção. Boas festas!");
+                    System.out.println(ginasio.utilizadorActual.getID());
                     break;
                 case 2:
                     System.out.println();
@@ -70,27 +71,5 @@ public class Aluno extends Utilizador {
                 ginasio.logout();
             }
         }
-    }
-
-    private void menuAlunoGestaoConta() {
-        System.out.println(" == GESTÃO DE CONTA == ");
-        System.out.println();
-        System.out.println("1. Alterar Password");
-        System.out.println("2. Voltar atrás");
-
-        int opcao = leOpcao(sc, 2);
-
-        switch (opcao) {
-            case 1:
-                GestaoGinasio.clearScreen();
-                System.out.println("Inserir método alterarPassword() da classe abstrata Utilizador");
-                break;
-            case 2:
-                System.out.println("A voltar atrás...");
-                break;
-
-
-        }
-
     }
 }
