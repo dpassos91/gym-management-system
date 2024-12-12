@@ -2,6 +2,40 @@ package Os.Maiores;
 
 public class Subscricao {
 
+    private String nome;
+    private double custoMensal;
+    private int limiteAulas;
     protected double custo;
 
+    public Subscricao(String nome, double custoMensal, int limiteAulas) {
+        this.nome = nome;
+        this.custoMensal = custoMensal;
+        this.limiteAulas = limiteAulas;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public double getCustoMensal() {
+        return custoMensal;
+    }
+
+    public void setCustoMensal(double custoMensal) {
+        this.custoMensal = custoMensal;
+    }
+
+    public int getLimiteAulas() {
+        return limiteAulas;
+    }
+
+    public void setLimiteAulas(int limiteAulas) {
+        this.limiteAulas = limiteAulas;
+    }
+
 }
+
