@@ -53,10 +53,10 @@ public class Utilizador {
                 if (opcao >= 1 && opcao <= maxOpcao) {
                     return opcao;
                 } else {
-                    System.out.println("Opção inválida. Por favor, escolha uma opção entre 1 e " + maxOpcao + ".");
+                    System.out.println("Opção inválida. Por favor, escolha uma opção entre 1 e " + maxOpcao + ":");
                 }
             } catch (InputMismatchException e) {
-                System.out.println("Entrada inválida. Por favor, escolha uma opção entre 1 e " + maxOpcao + ".");
+                System.out.println("Entrada inválida. Por favor, escolha uma opção entre 1 e " + maxOpcao + ":");
                 sc.nextLine();  // Descarta a entrada incorreta
             }
         }

@@ -56,6 +56,7 @@ public class GestaoGinasio {
         if (utilizador != null && utilizador.getPassword().equals(password)) {
             System.out.println("Login efetuado com sucesso, a redirecionar:");
             utilizadorActual = utilizador;
+
             if (utilizadorActual instanceof Recepcionista) {
                 clearScreen();
                 ((Recepcionista) utilizadorActual).menuRecepcionista(this);

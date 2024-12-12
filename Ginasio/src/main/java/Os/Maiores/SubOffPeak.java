@@ -27,5 +27,4 @@ public class SubOffPeak extends Subscricao {
     public boolean isEstaHorarioPonta() {
         return estaHorarioPonta;
     }
-
 }
