@@ -54,18 +54,6 @@ public class Aula {
         return professor;
     }
 
-    public String getNome() {
-        return nome;
-    }
-
-    public String getDescricao() {
-        return descricao;
-    }
-
-    public String getIntensidade() {
-        return intensidade;
-    }
-
     public int getLimiteParticipantes() {
         return limiteParticipantes;
     }
