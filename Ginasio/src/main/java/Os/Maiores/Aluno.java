@@ -14,6 +14,7 @@ public class Aluno extends Utilizador {
         boolean continua = true;
 
         System.out.println("Bem-vindo(a) " + ginasio.utilizadorActual.getNome() + "!");
+        System.out.println(ginasio.utilizadorActual.getID());
 
         while (continua) {
             System.out.println("O que deseja fazer?");
@@ -29,7 +30,6 @@ public class Aluno extends Utilizador {
                 case 1:
                     GestaoGinasio.clearScreen();
                     menuAlunoGestaoConta(ginasio);
-                    System.out.println(ginasio.utilizadorActual.getID());
                     break;
                 case 2:
                     GestaoGinasio.clearScreen();

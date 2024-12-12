@@ -7,7 +7,7 @@ import java.util.Scanner;
 
 public abstract class Utilizador {
     private static final Map<String, Integer> contadorIDPorClasse = new HashMap<>();
-    private static String id;
+    private String id;
     private String username;
     private String password;
     private String tipo;
@@ -41,7 +41,7 @@ public abstract class Utilizador {
         //return prefix + String.format("%03d", ++contadorID);  // Combina com o contador para formar o ID
     //}
 
-    public static String getID() {
+    public String getID() {
         return id;
     }
 

@@ -13,6 +13,7 @@ public class Recepcionista extends Utilizador {
         boolean continua = true;
 
         System.out.println("Bem-vindo(a) " + ginasio.utilizadorActual.getNome() + "!");
+        System.out.println(ginasio.utilizadorActual.getID());
 
         while (continua) {
             System.out.println("O que deseja fazer?");
@@ -47,7 +48,6 @@ public class Recepcionista extends Utilizador {
                     System.out.println("6. Actualizar Password Utilizadores"); // Mét0do para percorrer lista de utilizadores (Profs + Alunos) e actualizar a password
                     System.out.println();
                     System.out.println("Gestão de Utilizadores em manutenção. Boas festas!");
-                    //System.out.println(ginasio.utilizadorActual.getID());
                     break;
                 case 2:
                     System.out.println();

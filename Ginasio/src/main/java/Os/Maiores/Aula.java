@@ -19,9 +19,9 @@ public class Aula {
         Utilizador utilizador = gestaoGinasio.encontrarUtilizadorPorID(IDProf);
         if (utilizador instanceof Professor) {
             this.professor = (Professor) utilizador;  // Cast seguro após a verificação
-        } else {
-            throw new IllegalArgumentException("Nenhum professor encontrado com o ID fornecido ou o utilizador não é um professor");
-        }
+        } //else {
+           // throw new IllegalArgumentException("Nenhum professor encontrado com o ID fornecido ou o utilizador não é um professor");
+        //}
 
         this.tipoAula = tipoAula;
         this.limiteParticipantes = limiteParticipantes;
