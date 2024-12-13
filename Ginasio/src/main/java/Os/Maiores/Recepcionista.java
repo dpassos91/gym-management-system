@@ -1,6 +1,11 @@
 package Os.Maiores;
 
-import java.util.Scanner;
+import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Recepcionista extends Utilizador {
 
@@ -30,24 +35,7 @@ public class Recepcionista extends Utilizador {
             switch (opcao) {
                 case 1:
                     System.out.println();
-                    //menuGestaoAlunos();
-                    System.out.println("O que deseja fazer?");
-                    System.out.println("1. Listar Alunos"); // Mét0do para percorrer lista de utilizadores e retornar só alunos e infos sobre o aluno
-                    System.out.println("2. Pesquisar Alunos"); // Menu
-                    // Mét0do para pesquisar alunos por nome - percorrer utilizadores, retornar alunos
-                    // Mét0do para pesquisar alunos por NIF - percorrer utilizadores, retornar alunos
-                    System.out.println("3. Gerir Alunos"); // Menu
-                    // Mét0do para mudança de subscricao
-                    // Mét0do para mudar username?
-                    // Mét0do para cancelar conta do aluno/rescindir contrato
-                    System.out.println("4. Registo de Novos Utilizadores"); // Menu
-                    // Mét0do para criar Professor
-                    // Mét0do para criar Aluno
-                    // Mét0do para criar Recepcionista
-                    System.out.println("5. Listar Professores"); // Mét0do para percorrer lista de utilizadores e retornar só Profs e infos sobre Profs
-                    System.out.println("6. Actualizar Password Utilizadores"); // Mét0do para percorrer lista de utilizadores (Profs + Alunos) e actualizar a password
-                    System.out.println();
-                    System.out.println("Gestão de Utilizadores em manutenção. Boas festas!");
+                    menuGestaoAlunos(ginasio);
                     break;
                 case 2:
                     System.out.println();
@@ -128,6 +116,93 @@ public class Recepcionista extends Utilizador {
                 System.out.println("Obrigado por utilizar os nossos serviços :)");
                 ginasio.logout();
             }
+        }
+    }
+
+    // Menu Gestão de Alunos
+    public void menuGestaoAlunos(GestaoGinasio ginasio) {
+        System.out.println();
+        System.out.println("O que deseja fazer?");
+        System.out.println("1. Listar Alunos");
+        System.out.println("2. Pesquisar Alunos"); // Menu
+        // Mét0do para pesquisar alunos por nome - percorrer utilizadores, retornar alunos
+        // Mét0do para pesquisar alunos por NIF - percorrer utilizadores, retornar alunos
+        System.out.println("3. Gerir Alunos"); // Menu
+        // Mét0do para mudança de subscricao
+        // Mét0do para mudar username?
+        // Mét0do para cancelar conta do aluno/rescindir contrato
+        System.out.println("4. Registo de Novos Utilizadores"); // Menu
+        // Mét0do para criar Professor
+        // Mét0do para criar Aluno
+        // Mét0do para criar Recepcionista
+        System.out.println("5. Listar Professores"); // Mét0do para percorrer lista de utilizadores e retornar só Profs e infos sobre Profs
+        System.out.println("6. Actualizar Password Utilizadores"); // Mét0do para percorrer lista de utilizadores (Profs + Alunos) e actualizar a password
+        System.out.print("Escolha uma opção: ");
+
+
+        int opcao = leOpcao(sc,6);
+
+        switch (opcao) {
+            case 1:
+                System.out.println();
+                listarAlunos(ginasio.getUtilizadores());
+                break;
+        }
+    }
+
+    public void listarAlunos(HashMap<String, Utilizador> utilizadores) {
+        // Cria uma lista para armazenar apenas os objetos Aluno
+        List<Aluno> alunosList = new ArrayList<>();
+
+        // Itera sobre todos os utilizadores e filtrar apenas os alunos
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Aluno) {
+                alunosList.add((Aluno) utilizador);
+            }
+        }
+
+        // Ordena a lista de alunos alfabeticamente
+        alunosList.sort(new Comparator<Aluno>() {
+            @Override
+            public int compare(Aluno a1, Aluno a2) {
+                return a1.getNome().compareToIgnoreCase(a2.getNome());
+            }
+        });
+
+        // Prepara as informações de cada aluno para serem exibidas em colunas
+        List<List<String>> alunosInfo = new ArrayList<>();
+        for (Aluno aluno : alunosList) {
+            List<String> info = new ArrayList<>();
+            info.add("Nome: " + aluno.getNome());
+            info.add("NIF: " + aluno.getNIF());
+            info.add("Username: " + aluno.getUsername());
+            info.add("Password: " + aluno.getPassword());
+            info.add("ID: " + aluno.getID());
+            alunosInfo.add(info);
+        }
+
+        // Contador para o número total de alunos
+        int totalAlunos = alunosList.size();
+
+        imprimirColunas(alunosInfo);
+
+        // Imprimir total de alunos
+        System.out.println();
+        System.out.println("Total de alunos: " + totalAlunos);
+    }
+
+    // Mét0do para imprimir as informações em colunas de 5 alunos
+    private void imprimirColunas(List<List<String>> alunosInfo) {
+        int coluna = 0;
+        while (coluna < alunosInfo.size()) {
+            for (int i = coluna; i < coluna + 5 && i < alunosInfo.size(); i++) {
+                for (String info : alunosInfo.get(i)) {
+                    System.out.printf("%-30s", info);
+                }
+                System.out.println();
+            }
+            coluna += 5;
+            System.out.println(); // Espaço extra entre grupos de alunos
         }
     }
 }

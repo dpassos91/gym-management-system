@@ -146,4 +146,7 @@ public class GestaoGinasio {
         return null; // Retorna null se nenhum usuário com esse ID foi encontrado
     }
 
+    public HashMap<String, Utilizador> getUtilizadores() {
+        return utilizadores;
+    }
 }
