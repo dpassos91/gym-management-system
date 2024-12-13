@@ -3,9 +3,13 @@ package Os.Maiores;
 import java.util.Scanner;
 
 public class Professor extends Utilizador {
+    double salarioBase;
+    //double premio = nº de alunos * 0.50;
 
     public Professor(String username, String password, String tipo, String nome, String NIF, Scanner sc) {
         super(username, password, tipo, nome, NIF, sc);
+        salarioBase = 2400.00;
+
     }
 
     protected void menuProfessor(GestaoGinasio ginasio) {
@@ -36,7 +40,7 @@ public class Professor extends Utilizador {
                     break;
                 case 3:
                     System.out.println();
-                    System.out.println("Gestão Financeira em manutenção. Boas festas!");
+                    consultaProfessorSalario(ginasio);
                     break;
                 case 4:
                     GestaoGinasio.clearScreen();
@@ -139,7 +143,7 @@ public class Professor extends Utilizador {
         switch (opcao) {
             case 1:
                 GestaoGinasio.clearScreen();
-                System.out.println(); // Met0do de consulta de salário
+
                 break;
             case 2:
                 System.out.println("A voltar atrás...");
@@ -147,5 +151,14 @@ public class Professor extends Utilizador {
                 menuProfessor(ginasio);
                 break;
         }
+    }
+
+    protected void consultaProfessorSalario(GestaoGinasio ginasio) {
+        double bonusSalarial = (double) ginasio.utilizadores.size() / 2; //Está a dividir por 2 por causa do par hashmap (String, Utilizador)
+        double salarioFinal = salarioBase + bonusSalarial;
+        System.out.println("Salário bruto: " + salarioBase+ "€ (base)");
+        System.out.println("Bonus Salarial: " + bonusSalarial +  "€");
+        System.out.println("Salário final: " + salarioFinal + "€"); // Met0do de consulta de salário
+        System.out.println();
     }
 }
