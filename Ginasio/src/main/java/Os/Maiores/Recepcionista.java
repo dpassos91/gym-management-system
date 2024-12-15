@@ -30,7 +30,7 @@ public class Recepcionista extends Utilizador {
             System.out.println("6. Logout");
             System.out.print("Escolha uma opção: ");
 
-            int opcao = leOpcao(sc,6);
+            int opcao = leOpcao(sc, 6);
 
             switch (opcao) {
                 case 1:
@@ -124,9 +124,7 @@ public class Recepcionista extends Utilizador {
         System.out.println();
         System.out.println("O que deseja fazer?");
         System.out.println("1. Listar Alunos");
-        System.out.println("2. Pesquisar Alunos"); // Menu
-        // Mét0do para pesquisar alunos por nome - percorrer utilizadores, retornar alunos
-        // Mét0do para pesquisar alunos por NIF - percorrer utilizadores, retornar alunos
+        System.out.println("2. Pesquisar Alunos");
         System.out.println("3. Gerir Alunos"); // Menu
         // Mét0do para mudança de subscricao
         // Mét0do para mudar username?
@@ -140,16 +138,19 @@ public class Recepcionista extends Utilizador {
         System.out.print("Escolha uma opção: ");
 
 
-        int opcao = leOpcao(sc,6);
+        int opcao = leOpcao(sc, 6);
 
         switch (opcao) {
             case 1:
-                System.out.println();
                 listarAlunos(ginasio.getUtilizadores());
+                break;
+            case 2:
+                menuPesquisaNomeNIF(ginasio.getUtilizadores());
                 break;
         }
     }
 
+    // Mét0do para listar todos os alunos
     public void listarAlunos(HashMap<String, Utilizador> utilizadores) {
         // Cria uma lista para armazenar apenas os objetos Aluno
         List<Aluno> alunosList = new ArrayList<>();
@@ -203,6 +204,79 @@ public class Recepcionista extends Utilizador {
             }
             coluna += 5;
             System.out.println(); // Espaço extra entre grupos de alunos
+        }
+    }
+
+    // Mét0do Menu de Pesquisa de Alunos por nome ou NIF
+    public void menuPesquisaNomeNIF(HashMap<String, Utilizador> utilizadores) {
+        System.out.println();
+        System.out.println("O que deseja fazer?");
+        System.out.println("1. Pesquisar aluno por nome");
+        System.out.println("2. Pesquisar aluno por NIF");
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(sc, 2);
+
+        switch (opcao) {
+            case 1:
+                listarAlunosNome(utilizadores);
+                break;
+            case 2:
+                listarAlunosNIF(utilizadores);
+                break;
+        }
+    }
+
+    // Mét0d0 para listar alunos por nome
+    public void listarAlunosNome(HashMap<String, Utilizador> utilizadores) {
+        System.out.print("Digite o nome do aluno: ");
+
+        String nome = sc.nextLine();
+        boolean encontrado = false;
+
+        System.out.println();
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Aluno && nome.equals(utilizador.getNome())) {
+                System.out.println("Nome: " + utilizador.getNome());
+                System.out.println("NIF: " + utilizador.getNIF());
+                System.out.println("Username: " + utilizador.getUsername());
+                System.out.println("Password: " + utilizador.getPassword());
+                System.out.println("ID: " + utilizador.getID());
+                encontrado = true;
+                break;
+            }
+        }
+
+        if (!encontrado) {
+            System.out.println("Não existe nenhum aluno inscrito com o nome indicado.");
+        }
+    }
+
+    // Mét0do para listar alunos por NIF
+    public void listarAlunosNIF(HashMap<String, Utilizador> utilizadores) {
+        System.out.println();
+        System.out.print("Digite o NIF do aluno: ");
+
+        String NIF = sc.nextLine();
+        boolean encontrado = false;
+
+        System.out.println();
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Aluno && NIF.equals(utilizador.getNIF())) {
+                if (NIF.equals(((Aluno) utilizador).getNIF())) {
+                    System.out.println("Nome: " + utilizador.getNome());
+                    System.out.println("NIF: " + utilizador.getNIF());
+                    System.out.println("Username: " + utilizador.getUsername());
+                    System.out.println("Password: " + utilizador.getPassword());
+                    System.out.println("ID: " + utilizador.getID());
+                    encontrado = true;
+                    break;
+                }
+            }
+        }
+
+        if (!encontrado) {
+            System.out.println("Não existe nenhum aluno inscrito com o NIF indicado.");
         }
     }
 }
