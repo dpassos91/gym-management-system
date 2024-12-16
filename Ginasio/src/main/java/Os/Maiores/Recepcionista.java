@@ -8,13 +8,15 @@ import java.util.List;
 import java.util.Map;
 
 public class Recepcionista extends Utilizador {
+    protected GestaoGinasio ginasio;
 
-    public Recepcionista(String username, String password, String tipo, String nome, String NIF, Scanner sc) {
+    public Recepcionista(String username, String password, String tipo, String nome, String NIF, GestaoGinasio ginasio, Scanner sc) {
         super(username, password, tipo, nome, NIF, sc);
+        this.ginasio = ginasio;
     }
 
     // Mét0do de Menu de Recepcionista
-    public void menuRecepcionista(GestaoGinasio ginasio) {
+    public void menuRecepcionista() {
         boolean continua = true;
 
         System.out.println("Bem-vindo(a) " + ginasio.utilizadorActual.getNome() + "!");
@@ -35,7 +37,7 @@ public class Recepcionista extends Utilizador {
             switch (opcao) {
                 case 1:
                     System.out.println();
-                    menuGestaoAlunos(ginasio);
+                    menuGestaoAlunos();
                     break;
                 case 2:
                     System.out.println();
@@ -120,7 +122,7 @@ public class Recepcionista extends Utilizador {
     }
 
     // Menu Gestão de Alunos
-    public void menuGestaoAlunos(GestaoGinasio ginasio) {
+    public void menuGestaoAlunos() {
         System.out.println();
         System.out.println("O que deseja fazer?");
         System.out.println("1. Listar Alunos");
@@ -142,18 +144,25 @@ public class Recepcionista extends Utilizador {
 
         switch (opcao) {
             case 1:
-                listarAlunos(ginasio.getUtilizadores());
+                listarAlunos();
                 break;
             case 2:
-                menuPesquisaNomeNIF(ginasio.getUtilizadores());
+                menuPesquisaNomeNIF();
+                break;
+            case 3:
+                menuGerirAlunos();
                 break;
         }
     }
 
     // Mét0do para listar todos os alunos
-    public void listarAlunos(HashMap<String, Utilizador> utilizadores) {
+    public void listarAlunos() {
+        System.out.println();
         // Cria uma lista para armazenar apenas os objetos Aluno
         List<Aluno> alunosList = new ArrayList<>();
+
+        // Acesso ao hashmap de utilizadores para encontrar o aluno
+        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
 
         // Itera sobre todos os utilizadores e filtrar apenas os alunos
         for (Utilizador utilizador : utilizadores.values()) {
@@ -178,6 +187,7 @@ public class Recepcionista extends Utilizador {
             info.add("NIF: " + aluno.getNIF());
             info.add("Username: " + aluno.getUsername());
             info.add("Password: " + aluno.getPassword());
+            info.add("Tipo de Subscrição: " + aluno.getSubscricao().getNome());
             info.add("ID: " + aluno.getID());
             alunosInfo.add(info);
         }
@@ -198,7 +208,7 @@ public class Recepcionista extends Utilizador {
         while (coluna < alunosInfo.size()) {
             for (int i = coluna; i < coluna + 5 && i < alunosInfo.size(); i++) {
                 for (String info : alunosInfo.get(i)) {
-                    System.out.printf("%-30s", info);
+                    System.out.printf("%-40s", info);
                 }
                 System.out.println();
             }
@@ -208,7 +218,7 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do Menu de Pesquisa de Alunos por nome ou NIF
-    public void menuPesquisaNomeNIF(HashMap<String, Utilizador> utilizadores) {
+    public void menuPesquisaNomeNIF() {
         System.out.println();
         System.out.println("O que deseja fazer?");
         System.out.println("1. Pesquisar aluno por nome");
@@ -219,20 +229,23 @@ public class Recepcionista extends Utilizador {
 
         switch (opcao) {
             case 1:
-                listarAlunosNome(utilizadores);
+                listarAlunosNome();
                 break;
             case 2:
-                listarAlunosNIF(utilizadores);
+                listarAlunosNIF();
                 break;
         }
     }
 
     // Mét0d0 para listar alunos por nome
-    public void listarAlunosNome(HashMap<String, Utilizador> utilizadores) {
+    public void listarAlunosNome() {
         System.out.print("Digite o nome do aluno: ");
 
         String nome = sc.nextLine();
         boolean encontrado = false;
+
+        // Acesso ao hashmap de utilizadores para encontrar o aluno
+        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
 
         System.out.println();
         for (Utilizador utilizador : utilizadores.values()) {
@@ -241,6 +254,7 @@ public class Recepcionista extends Utilizador {
                 System.out.println("NIF: " + utilizador.getNIF());
                 System.out.println("Username: " + utilizador.getUsername());
                 System.out.println("Password: " + utilizador.getPassword());
+                System.out.println("Tipo de Subscrição: " + ((Aluno) utilizador).getSubscricao().getNome());
                 System.out.println("ID: " + utilizador.getID());
                 encontrado = true;
                 break;
@@ -253,12 +267,15 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do para listar alunos por NIF
-    public void listarAlunosNIF(HashMap<String, Utilizador> utilizadores) {
+    public void listarAlunosNIF() {
         System.out.println();
         System.out.print("Digite o NIF do aluno: ");
 
         String NIF = sc.nextLine();
         boolean encontrado = false;
+
+        // Acesso ao hashmap de utilizadores para encontrar o aluno
+        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
 
         System.out.println();
         for (Utilizador utilizador : utilizadores.values()) {
@@ -268,6 +285,7 @@ public class Recepcionista extends Utilizador {
                     System.out.println("NIF: " + utilizador.getNIF());
                     System.out.println("Username: " + utilizador.getUsername());
                     System.out.println("Password: " + utilizador.getPassword());
+                    System.out.println("Tipo de Subscrição: " + ((Aluno) utilizador).getSubscricao().getNome());
                     System.out.println("ID: " + utilizador.getID());
                     encontrado = true;
                     break;
@@ -277,6 +295,73 @@ public class Recepcionista extends Utilizador {
 
         if (!encontrado) {
             System.out.println("Não existe nenhum aluno inscrito com o NIF indicado.");
+        }
+    }
+
+    // Mét0do Menu de Gestão de Alunos
+    public void menuGerirAlunos() {
+        System.out.println();
+        System.out.println("O que deseja fazer?");
+        System.out.println("1. Alterar subscrição de aluno");
+        System.out.println("2. Alterar username de aluno");
+        System.out.println("3. Cancelar conta de aluno");
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(sc, 3);
+
+        switch (opcao) {
+            case 1:
+                alterarSubscricao();
+                break;
+            case 2:
+                System.out.println("Em manutenção...");
+                //alterarUsernameAluno
+                break;
+            case 3:
+                System.out.println("Em manutenção...");
+                //cancelarContaAluno
+                break;
+        }
+    }
+
+    // Mét0do para alterar subscrição
+    public void alterarSubscricao() {
+        System.out.println();
+        System.out.print("Digite o ID do aluno cuja subscrição deseja alterar: ");
+        String alunoID = sc.nextLine();
+
+        // Acesso ao hashmap de utilizadores para encontrar o aluno
+        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+        Utilizador aluno = ginasio.encontrarUtilizadorPorID(alunoID);
+        System.out.println();
+        if (aluno != null && aluno instanceof Aluno) {
+            System.out.println("Nome: " + aluno.getNome());
+            System.out.println("NIF: " + aluno.getNIF());
+            System.out.println("Username: " + aluno.getUsername());
+            System.out.println("Password: " + aluno.getPassword());
+            System.out.println("Tipo de Subscrição: " + ((Aluno) aluno).getSubscricao().getNome());
+            System.out.println("ID: " + aluno.getID());
+
+            // Listar as subscrições disponíveis
+            ArrayList<Subscricao> subs = ginasio.getSubs();
+            System.out.println();
+            System.out.println("Subscrições disponíveis:");
+            for (int i = 0; i < subs.size(); i++) {
+                System.out.println((i + 1) + ". " + subs.get(i).getNome());
+            }
+
+            // Solicitar escolha da nova subscrição
+            System.out.println();
+            System.out.print("Escolha a nova subscrição: ");
+            int escolha = Integer.parseInt(sc.nextLine()); // Capturar possível NumberFormatException em produção
+            if (escolha > 0 && escolha <= subs.size()) {
+                ((Aluno) aluno).setSubscricao(subs.get(escolha - 1));
+                System.out.println("Subscrição alterada com sucesso para: " + ((Aluno) aluno).getSubscricao().getNome());
+            } else {
+                System.out.println("Opção inválida.");
+            }
+        } else {
+            System.out.println("Nenhum aluno encontrado com o ID fornecido.");
         }
     }
 }
