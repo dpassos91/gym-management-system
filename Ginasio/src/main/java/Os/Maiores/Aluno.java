@@ -3,9 +3,21 @@ package Os.Maiores;
 import java.util.Scanner;
 
 public class Aluno extends Utilizador {
+    private Subscricao subscricao;
 
-    public Aluno(String username, String password, String tipo, String nome, String NIF, Scanner sc) {
+    public Aluno(String username, String password, String tipo, String nome, String NIF, Subscricao subscricao, Scanner sc) {
         super(username, password, tipo, nome, NIF, sc);
+        this.subscricao = subscricao;
+    }
+
+    // Getter para a Subscricao
+    public Subscricao getSubscricao() {
+        return subscricao;
+    }
+
+    // Setter para a Subscricao, permite alterar a subscrição do aluno
+    public void setSubscricao(Subscricao subscricao) {
+        this.subscricao = subscricao;
     }
 
     // Mét0do de Menu de Aluno

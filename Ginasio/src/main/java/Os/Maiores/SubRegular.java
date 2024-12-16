@@ -6,9 +6,7 @@ package Os.Maiores;
 
 public class SubRegular extends Subscricao {
 
-    public SubRegular(String nome, double custoMensal, int limiteAulas) {
+    public SubRegular() {
         super("Regular", 59.90, 2);
-
-
     }
 }
