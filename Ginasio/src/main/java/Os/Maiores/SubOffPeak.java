@@ -13,7 +13,7 @@ public class SubOffPeak extends Subscricao {
     private LocalTime horarioPontaFim = LocalTime.of(20, 0);
     private LocalTime horarioTeste = LocalTime.now().truncatedTo(ChronoUnit.SECONDS);
 
-    public SubOffPeak(String nome, double custoMensal, int limiteAulas, boolean estaHorarioPonta) {
+    public SubOffPeak() {
         super("Off-Peak", 49, 0);
         this.estaHorarioPonta = estaHorarioPonta;
     }
