@@ -65,6 +65,10 @@ public abstract class Utilizador {
         return NIF;
     }
 
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
     // Mét0do para ler e validar a opção escolhida
     public int leOpcao(Scanner sc, int maxOpcao) {
         int opcao = 0;
