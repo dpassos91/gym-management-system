@@ -6,6 +6,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -67,15 +68,19 @@ public class GestaoGinasio {
     }
 
     public void inicializarAulas() {
-        Horario horario = new Horario(DayOfWeek.MONDAY, LocalTime.of(17, 0), LocalTime.of(18,0),LocalDate.of(2024, 1, 1),
-                LocalDate.of(2024, 2, 1));
-        TipoAula tipoAula = new TipoAula("Yoga", "Yoga para iniciantes", "Acessível");
-        aulas.add(new Aula(this, horario, tipoAula, "P001", 10));
+        Horario horario = new Horario(DayOfWeek.MONDAY, LocalTime.of(17, 0), LocalTime.of(18, 0), LocalDate.of(2024, 1, 1),
+                LocalDate.of(2025, 12, 31));
+        TipoAula aulaYoga = new TipoAula("Yoga", "Yoga para iniciantes", "Acessível");
+        aulas.add(new Aula(this, horario, aulaYoga, "P001", 10));
+
+        TipoAula aulaPilates = new TipoAula("Pilates", "Pilates para iniciantes", "Acessível");
+        aulas.add(new Aula(this, horario, aulaPilates, "P002", 18));
     }
 
-    public void inicializarSubscricoes () {
+    public void inicializarSubscricoes() {
         subs.add(new SubLivreTransito());
         subs.add(new SubRegular());
+        subs.add(new SubOffPeak());
     }
 
     public void exibirLogin() {
