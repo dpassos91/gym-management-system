@@ -87,5 +87,9 @@ public abstract class Utilizador {
             }
         }
     }
+
+    public void consultaGeralAulas(){
+
+    }
 }
 
