@@ -127,10 +127,7 @@ public class Recepcionista extends Utilizador {
         System.out.println("O que deseja fazer?");
         System.out.println("1. Listar Alunos");
         System.out.println("2. Pesquisar Alunos");
-        System.out.println("3. Gerir Alunos"); // Menu
-        // Mét0do para mudança de subscricao
-        // Mét0do para mudar username?
-        // Mét0do para cancelar conta do aluno/rescindir contrato
+        System.out.println("3. Gerir Alunos");
         System.out.println("4. Registo de Novos Utilizadores"); // Menu
         // Mét0do para criar Professor
         // Mét0do para criar Aluno
@@ -199,7 +196,9 @@ public class Recepcionista extends Utilizador {
 
         // Imprimir total de alunos
         System.out.println();
-        System.out.println("Total de alunos: " + totalAlunos);
+        System.out.println("Total de alunos: " + utilizadores.values().stream()
+                .filter(u -> u instanceof Aluno)
+                .count());
     }
 
     // Mét0do para imprimir as informações em colunas de 5 alunos
@@ -314,12 +313,10 @@ public class Recepcionista extends Utilizador {
                 alterarSubscricao();
                 break;
             case 2:
-                System.out.println("Em manutenção...");
-                //alterarUsernameAluno
+                alterarUsernameAluno();
                 break;
             case 3:
-                System.out.println("Em manutenção...");
-                //cancelarContaAluno
+                cancelarContaAluno();
                 break;
         }
     }
@@ -364,4 +361,84 @@ public class Recepcionista extends Utilizador {
             System.out.println("Nenhum aluno encontrado com o ID fornecido.");
         }
     }
+
+    // Mét0do para alterar username
+    public void alterarUsernameAluno() {
+        System.out.println();
+        System.out.print("Digite o ID do aluno cujo username deseja alterar: ");
+        String alunoID = sc.nextLine();
+
+        // Acesso ao hashmap de utilizadores para encontrar o aluno
+        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+        Utilizador aluno = ginasio.encontrarUtilizadorPorID(alunoID);
+        System.out.println();
+        if (aluno != null && aluno instanceof Aluno) {
+            System.out.println("Nome: " + aluno.getNome());
+            System.out.println("NIF: " + aluno.getNIF());
+            System.out.println("Username atual: " + aluno.getUsername());
+            System.out.println("Password: " + aluno.getPassword());
+            System.out.println("Tipo de Subscrição: " + ((Aluno) aluno).getSubscricao().getNome());
+            System.out.println("ID: " + aluno.getID());
+
+            System.out.print("Digite o novo username: ");
+            String novoUsername = sc.nextLine().trim();  // Obtém e trima o novo username
+
+            // Verifica se o novo username já existe
+            boolean existe = utilizadores.values().stream()
+                    .anyMatch(user -> user.getUsername().equalsIgnoreCase(novoUsername));
+
+            if (existe) {
+                System.out.println("Erro: O username '" + novoUsername + "' já existe.");
+            } else {
+                // Atualiza o username
+                aluno.setUsername(novoUsername);
+                System.out.println("Username alterado com sucesso. Novo username: " + novoUsername);
+            }
+        } else {
+            System.out.println("Nenhum aluno encontrado com o ID fornecido.");
+        }
+    }
+
+    // Mét0do para cancelar conta de aluno
+    public void cancelarContaAluno() {
+        System.out.println();
+        System.out.print("Digite o username do aluno cuja conta deseja cancelar: ");
+        String username = sc.nextLine();
+
+        // Acesso ao hashmap de utilizadores para encontrar o aluno
+        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+        Utilizador aluno = utilizadores.get(username);
+        System.out.println();
+        if (aluno != null && aluno instanceof Aluno) {
+            System.out.println("Nome: " + aluno.getNome());
+            System.out.println("NIF: " + aluno.getNIF());
+            System.out.println("Username: " + aluno.getUsername());
+            System.out.println("Password: " + aluno.getPassword());
+            System.out.println("Tipo de Subscrição: " + ((Aluno) aluno).getSubscricao().getNome());
+            System.out.println("ID: " + aluno.getID());
+
+            System.out.println();
+            System.out.println("Tem a certeza que deseja cancelar a conta deste aluno?");
+            System.out.println("1. Sim");
+            System.out.println("2. Não");
+            System.out.print("Escolha uma das opções: ");
+
+            int opcao = leOpcao(sc, 2);
+
+            if (opcao == 1) {
+                utilizadores.remove(username);
+                System.out.println("Conta cancelada com sucesso.");
+                if (!utilizadores.containsKey(username)) {
+                    System.out.println("O aluno foi removido com sucesso.");
+                } else {
+                    System.out.println("Falha ao remover o aluno.");
+                }
+            } else {
+                System.out.println("Operação cancelada.");
+            }
+        } else {
+            System.out.println("Nenhum aluno encontrado com o username fornecido.");
+        }
+    }
+
 }
