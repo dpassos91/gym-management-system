@@ -1,5 +1,8 @@
 package Os.Maiores;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Scanner;
 
 public class Professor extends Utilizador {
@@ -31,16 +34,16 @@ public class Professor extends Utilizador {
 
             switch (opcao) {
                 case 1:
-                    System.out.println();
+                    GestaoGinasio.clearScreen();
                     menuProfessorGestaoConta(ginasio);
                     break;
                 case 2:
-                    System.out.println();
+                    GestaoGinasio.clearScreen();
                     menuProfessorGestaoAulas(ginasio);
                     break;
                 case 3:
-                    System.out.println();
-                    consultaProfessorSalario(ginasio);
+                    GestaoGinasio.clearScreen();
+                    menuProfessorGestaoFinanceira(ginasio);
                     break;
                 case 4:
                     GestaoGinasio.clearScreen();
@@ -76,7 +79,7 @@ public class Professor extends Utilizador {
     }
 
     protected void menuProfessorGestaoConta(GestaoGinasio ginasio) {
-        System.out.println(" == GESTÃO DE CONTA == ");
+        System.out.println("GESTÃO DE CONTA");
         System.out.println();
         System.out.println("1. Alterar Password");
         System.out.println("2. Voltar atrás");
@@ -99,7 +102,7 @@ public class Professor extends Utilizador {
     }
 
     protected void menuProfessorGestaoAulas(GestaoGinasio ginasio) {
-        System.out.println(" == GESTÃO DE AULAS == ");
+        System.out.println("GESTÃO DE AULAS");
         System.out.println();
         System.out.println("1. Marcar presenças em Aulas");
         System.out.println("2. Consulta Geral de Aulas");
@@ -125,13 +128,14 @@ public class Professor extends Utilizador {
             case 3:
                 GestaoGinasio.clearScreen();
                 System.out.println("A voltar atrás...");
+                menuProfessor(ginasio);
                 break;
 
         }
     }
 
     protected void menuProfessorGestaoFinanceira(GestaoGinasio ginasio) {
-        System.out.println(" == GESTÃO FINANCEIRA == ");
+        System.out.println("GESTÃO FINANCEIRA");
         System.out.println();
         System.out.println("1. Consultar salário");
         System.out.println("2. Voltar atrás");
@@ -143,7 +147,7 @@ public class Professor extends Utilizador {
         switch (opcao) {
             case 1:
                 GestaoGinasio.clearScreen();
-
+                consultaProfessorSalario(ginasio);
                 break;
             case 2:
                 System.out.println("A voltar atrás...");
@@ -154,10 +158,26 @@ public class Professor extends Utilizador {
     }
 
     protected void consultaProfessorSalario(GestaoGinasio ginasio) {
+
+        List<Aluno> alunosList = new ArrayList<>();
+
+        // Acesso ao hashmap de utilizadores para encontrar o aluno
+        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+
+        // Itera sobre todos os utilizadores e filtrar apenas os alunos
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Aluno) {
+                alunosList.add((Aluno) utilizador);
+            }
+        }
+
+        GestaoGinasio.clearScreen();
         double bonusSalarial = (double) ginasio.utilizadores.size() / 2; //Está a dividir por 2 por causa do par hashmap (String, Utilizador)
         double salarioFinal = salarioBase + bonusSalarial;
-        System.out.println("Salário bruto: " + salarioBase+ "€ (base)");
-        System.out.println("Bonus Salarial: " + bonusSalarial +  "€");
+        System.out.println("CONSULTA DE SALÁRIO ACTUAL");
+        System.out.println();
+        System.out.println("Salário bruto: " + salarioBase + "€ (base)");
+        System.out.println("Bonus Salarial: " + bonusSalarial + "€ (0.50€ multiplicado por " + alunosList.size() + " alunos.");
         System.out.println("Salário final: " + salarioFinal + "€"); // Met0do de consulta de salário
         System.out.println();
     }
