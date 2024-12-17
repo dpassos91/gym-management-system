@@ -128,10 +128,7 @@ public class Recepcionista extends Utilizador {
         System.out.println("1. Listar Alunos");
         System.out.println("2. Pesquisar Alunos");
         System.out.println("3. Gerir Alunos");
-        System.out.println("4. Registo de Novos Utilizadores"); // Menu
-        // Mét0do para criar Professor
-        // Mét0do para criar Aluno
-        // Mét0do para criar Recepcionista
+        System.out.println("4. Registo de Novos Utilizadores");
         System.out.println("5. Listar Professores"); // Mét0do para percorrer lista de utilizadores e retornar só Profs e infos sobre Profs
         System.out.println("6. Actualizar Password Utilizadores"); // Mét0do para percorrer lista de utilizadores (Profs + Alunos) e actualizar a password
         System.out.print("Escolha uma opção: ");
@@ -148,6 +145,9 @@ public class Recepcionista extends Utilizador {
                 break;
             case 3:
                 menuGerirAlunos();
+                break;
+            case 4:
+                criarUtilizador();
                 break;
         }
     }
@@ -441,4 +441,70 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    // Mét0do para criar Utilizador
+    public void criarUtilizador() {
+        System.out.println();
+        // Acesso ao hashmap de utilizadores para encontrar o aluno
+        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+
+        System.out.print("Introduza o nome do Utilizador: ");
+        String nome = sc.nextLine();
+        System.out.print("Introduza o NIF do Utilizador: ");
+        String NIF = sc.nextLine();
+
+        String username;
+        while (true) {
+            System.out.println("Escolha um username para o Utilizador: ");
+            username = sc.nextLine();
+            if (!utilizadores.containsKey(username)) {
+                break;
+            }
+            System.out.println("Erro: O username '" + username + "' já existe. Escolha outro.");
+        }
+
+        System.out.println("Escolha uma password para o Utilizador: ");
+        String password = sc.nextLine();
+
+        System.out.println("Que tipo de utilizador deseja criar?");
+        System.out.println("1. Aluno");
+        System.out.println("2. Professor");
+        System.out.println("3. Recepcionista");
+        System.out.print("Escolha uma opção: ");
+        int opcao = leOpcao(sc, 3);
+
+        Utilizador novoUtilizador = null;
+
+        switch (opcao) {
+            case 1:
+                ArrayList<Subscricao> subs = ginasio.getSubs();
+                System.out.println("Subscrições disponíveis:");
+                for (int i = 0; i < subs.size(); i++) {
+                    System.out.println((i + 1) + ". " + subs.get(i).getNome());
+                }
+                System.out.print("Escolha o tipo de subscrição: ");
+                int escolha = Integer.parseInt(sc.nextLine()); // Capturar possível NumberFormatException em produção
+                if (escolha > 0 && escolha <= subs.size()) {
+                    Subscricao subEscolhida = subs.get(escolha - 1);
+                    novoUtilizador = new Aluno(username, password, "aluno", nome, NIF, subEscolhida, sc);
+                } else {
+                    System.out.println("Opção inválida de subscrição.");
+                    return;
+                }
+                break;
+            case 2:
+                novoUtilizador = new Professor(username, password, "professor", nome, NIF, sc);
+                break;
+            case 3:
+                novoUtilizador = new Recepcionista(username, password, "recepcionista", nome, NIF, ginasio, sc);
+                break;
+            default:
+                System.out.println("Opção inválida.");
+                return;
+        }
+
+        if (novoUtilizador != null) {
+            ginasio.adicionarUtilizador(novoUtilizador);
+            System.out.println("Utilizador adicionado com sucesso!");
+        }
+    }
 }
