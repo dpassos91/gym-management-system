@@ -1,0 +1,4 @@
+2024-12-17 15:41:03 INFO LoggerGinasio [main] Ginásio aberto
+2024-12-17 15:41:07 ERROR LoggerGinasio [main] Credenciais inválidas --> User: baratheon 
+2024-12-17 15:41:55 INFO LoggerGinasio [main] Ginásio aberto
+2024-12-17 15:42:10 INFO LoggerGinasio [main] Login de Recepcionista efetuado --> User: baratheon

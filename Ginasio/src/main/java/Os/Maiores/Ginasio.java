@@ -1,7 +1,5 @@
 package Os.Maiores;
 
-import java.util.Scanner;
-
 import static Os.Maiores.GestaoGinasio.logger;
 
 public class Ginasio {
@@ -10,8 +8,7 @@ public class Ginasio {
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
-        GestaoGinasio ginasio = new GestaoGinasio(sc);
+        GestaoGinasio ginasio = new GestaoGinasio();
         logger.info("Ginásio aberto");
         ginasio.exibirLogin();
     }

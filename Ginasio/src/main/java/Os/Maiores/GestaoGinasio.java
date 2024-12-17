@@ -16,14 +16,14 @@ public class GestaoGinasio {
 
     private String username;
     private String password;
-    private Scanner sc; // Dependência injetada
+    //private Scanner sc; // Dependência injetada
+    Scanner sc = new Scanner(System.in);
     protected HashMap<String, Utilizador> utilizadores;
     public ArrayList<Aula> aulas;
     public ArrayList<Subscricao> subs;
     Utilizador utilizadorActual = null;
 
-    public GestaoGinasio(Scanner sc) {
-        this.sc = sc;
+    public GestaoGinasio() {
         this.utilizadores = new HashMap<>();
         this.aulas = new ArrayList<>();
         this.subs = new ArrayList<>();
