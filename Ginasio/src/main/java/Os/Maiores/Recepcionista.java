@@ -331,7 +331,7 @@ public class Recepcionista extends Utilizador {
         HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
         Utilizador aluno = ginasio.encontrarUtilizadorPorID(alunoID);
         System.out.println();
-        if (aluno != null && aluno instanceof Aluno) {
+        if (aluno instanceof Aluno) {
             System.out.println("Nome: " + aluno.getNome());
             System.out.println("NIF: " + aluno.getNIF());
             System.out.println("Username: " + aluno.getUsername());
@@ -372,7 +372,7 @@ public class Recepcionista extends Utilizador {
         HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
         Utilizador aluno = ginasio.encontrarUtilizadorPorID(alunoID);
         System.out.println();
-        if (aluno != null && aluno instanceof Aluno) {
+        if (aluno instanceof Aluno) {
             System.out.println("Nome: " + aluno.getNome());
             System.out.println("NIF: " + aluno.getNIF());
             System.out.println("Username atual: " + aluno.getUsername());
@@ -409,7 +409,7 @@ public class Recepcionista extends Utilizador {
         HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
         Utilizador aluno = utilizadores.get(username);
         System.out.println();
-        if (aluno != null && aluno instanceof Aluno) {
+        if (aluno instanceof Aluno) {
             System.out.println("Nome: " + aluno.getNome());
             System.out.println("NIF: " + aluno.getNIF());
             System.out.println("Username: " + aluno.getUsername());
@@ -502,9 +502,7 @@ public class Recepcionista extends Utilizador {
                 return;
         }
 
-        if (novoUtilizador != null) {
-            ginasio.adicionarUtilizador(novoUtilizador);
-            System.out.println("Utilizador adicionado com sucesso!");
-        }
+        ginasio.adicionarUtilizador(novoUtilizador);
+        System.out.println("Utilizador adicionado com sucesso!");
     }
 }
