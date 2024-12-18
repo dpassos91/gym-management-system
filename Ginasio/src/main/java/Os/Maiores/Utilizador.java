@@ -88,7 +88,10 @@ public abstract class Utilizador {
         }
     }
 
-    public void consultaGeralAulas(){
+    public void consultaGeralAulas(GestaoGinasio ginasio){
+        for (Aula aula : ginasio.aulas) {
+            System.out.println("Nome" + aula);
+        }
 
     }
 }

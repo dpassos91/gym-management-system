@@ -20,7 +20,7 @@ public class Aula {
         if (utilizador instanceof Professor) {
             this.professor = (Professor) utilizador;  // Cast seguro após a verificação
         } //else {
-           // throw new IllegalArgumentException("Nenhum professor encontrado com o ID fornecido ou o utilizador não é um professor");
+        // throw new IllegalArgumentException("Nenhum professor encontrado com o ID fornecido ou o utilizador não é um professor");
         //}
 
         this.tipoAula = tipoAula;
@@ -77,7 +77,17 @@ public class Aula {
         return alunosInscritos;
     }
 
-    public void menuAula(){
+    public void menuAula() {
 
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d",
+                tipoAula.getNomeAula(),
+                horario.getDiaSemana(),
+                horario.getHoraInicio(),
+                horario.getHoraFim(),
+                getLimiteParticipantes());
     }
 }
