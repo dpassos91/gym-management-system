@@ -69,6 +69,10 @@ public abstract class Utilizador {
         this.username = username;
     }
 
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
     // Mét0do para ler e validar a opção escolhida
     public int leOpcao(Scanner sc, int maxOpcao) {
         int opcao = 0;
