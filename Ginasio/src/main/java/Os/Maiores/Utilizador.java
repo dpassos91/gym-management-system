@@ -92,11 +92,37 @@ public abstract class Utilizador {
         }
     }
 
+    // Mét0do para consulta geral de aulas
     public void consultaGeralAulas(GestaoGinasio ginasio){
         for (Aula aula : ginasio.aulas) {
             System.out.println("Nome" + aula);
         }
 
+    }
+
+    // Mét0do para alteração de própria password
+    public void alterarPassword () {
+        System.out.print("Digite a sua password actual: ");
+        String password = sc.nextLine();
+
+        // Confirmação da password actual
+        if (password.equals(this.password)) {
+            System.out.println("Password actual confirmada.");
+            System.out.print("Digite a sua nova password: ");
+            String novaPassword = sc.nextLine();
+
+            // Confirmação nova password
+            System.out.print("Confirme a nova password: ");
+            String confirmaPassword = sc.nextLine();
+            if (novaPassword.equals(confirmaPassword)) {
+                this.password = novaPassword;
+                System.out.println("Password alterada com sucesso.");
+            } else {
+                System.out.println("As passwords introduzidas não são coincidentes.");
+            }
+        } else {
+            System.out.println("Password actual incorreta.");
+        }
     }
 }
 

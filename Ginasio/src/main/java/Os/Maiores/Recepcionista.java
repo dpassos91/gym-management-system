@@ -40,7 +40,7 @@ public class Recepcionista extends Utilizador {
                     menuGestaoUtilizadores();
                     break;
                 case 2:
-                    System.out.println();
+                    GestaoGinasio.clearScreen();
                     //menuGestaoAluno();
                     System.out.println("O que deseja fazer?");
                     System.out.println("1. Gerir Aulas"); // Menu
@@ -54,7 +54,7 @@ public class Recepcionista extends Utilizador {
                     System.out.println("Gestão de Aulas em manutenção. Boas festas!");
                     break;
                 case 3:
-                    System.out.println();
+                    GestaoGinasio.clearScreen();
                     //menuGestaoFinanceira();
                     System.out.println("O que deseja fazer?");
                     System.out.println("1. Receber Pagamentos"); // Mét0do para receber pagamentos
@@ -64,7 +64,7 @@ public class Recepcionista extends Utilizador {
                     System.out.println("Gestão Financeira em manutenção. Boas festas!");
                     break;
                 case 4:
-                    System.out.println();
+                    GestaoGinasio.clearScreen();
                     //menuEstatísticas
                     System.out.println("Que estatísticas deseja consultar?");
                     System.out.println("1. Top5 Aulas com mais presenças"); // Mét0do para aferir as aulas com maior presença: percorrer a lista de aulas,
@@ -85,18 +85,14 @@ public class Recepcionista extends Utilizador {
                     System.out.println("Consulta de Estatísticas em manutenção. Boas festas!");
                     break;
                 case 5:
-                    System.out.println();
-                    System.out.println("Alterar Password em manutenção. Boas festas!"); // Mét0do para actualizar a própria password
+                    GestaoGinasio.clearScreen();
+                    alterarPassword();
                     break;
                 case 6:
                     GestaoGinasio.clearScreen();
                     ginasio.logout();
                     continua = false; // Encerra o loop
                     continue; // Salta para a verificação final sem perguntar se quer continuar
-            }
-
-            if (!continua) {
-                break; // Se já decidido para sair, saia do loop
             }
 
             // Condição para voltar ao início do menu ou para sair do programa
@@ -120,7 +116,6 @@ public class Recepcionista extends Utilizador {
 
     // Menu Gestão de Utilizadores
     public void menuGestaoUtilizadores() {
-        System.out.println();
         System.out.println("O que deseja fazer?");
         System.out.println("1. Listar Alunos");
         System.out.println("2. Pesquisar Alunos");
@@ -136,24 +131,31 @@ public class Recepcionista extends Utilizador {
 
         switch (opcao) {
             case 1:
+                GestaoGinasio.clearScreen();
                 listarAlunos();
                 break;
             case 2:
+                GestaoGinasio.clearScreen();
                 menuPesquisaNomeNIF();
                 break;
             case 3:
+                GestaoGinasio.clearScreen();
                 menuGerirAlunos();
                 break;
             case 4:
+                GestaoGinasio.clearScreen();
                 criarUtilizador();
                 break;
             case 5:
+                GestaoGinasio.clearScreen();
                 listarProfs();
                 break;
             case 6:
+                GestaoGinasio.clearScreen();
                 alterarPasswordUtilizadores();
                 break;
             case 7:
+                GestaoGinasio.clearScreen();
                 menuRecepcionista();
                 break;
         }
@@ -161,7 +163,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para listar todos os alunos
     public void listarAlunos() {
-        System.out.println();
         // Cria uma lista para armazenar apenas os objetos Aluno
         List<Aluno> alunosList = new ArrayList<>();
 
@@ -222,20 +223,26 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do Menu de Pesquisa de Alunos por nome ou NIF
     public void menuPesquisaNomeNIF() {
-        System.out.println();
         System.out.println("O que deseja fazer?");
         System.out.println("1. Pesquisar aluno por nome");
         System.out.println("2. Pesquisar aluno por NIF");
+        System.out.println("3. Voltar atrás");
         System.out.print("Escolha uma opção: ");
 
-        int opcao = leOpcao(sc, 2);
+        int opcao = leOpcao(sc, 3);
 
         switch (opcao) {
             case 1:
+                GestaoGinasio.clearScreen();
                 listarAlunosNome();
                 break;
             case 2:
+                GestaoGinasio.clearScreen();
                 listarAlunosNIF();
+                break;
+            case 3:
+                GestaoGinasio.clearScreen();
+                menuGestaoUtilizadores();
                 break;
         }
     }
@@ -271,7 +278,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para listar alunos por NIF
     public void listarAlunosNIF() {
-        System.out.println();
         System.out.print("Digite o NIF do aluno: ");
 
         String NIF = sc.nextLine();
@@ -303,7 +309,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do Menu de Gestão de Alunos
     public void menuGerirAlunos() {
-        System.out.println();
         System.out.println("O que deseja fazer?");
         System.out.println("1. Alterar subscrição de aluno");
         System.out.println("2. Alterar username de aluno");
@@ -314,12 +319,15 @@ public class Recepcionista extends Utilizador {
 
         switch (opcao) {
             case 1:
+                GestaoGinasio.clearScreen();
                 alterarSubscricao();
                 break;
             case 2:
+                GestaoGinasio.clearScreen();
                 alterarUsernameAluno();
                 break;
             case 3:
+                GestaoGinasio.clearScreen();
                 cancelarContaAluno();
                 break;
         }
@@ -327,7 +335,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para alterar subscrição
     public void alterarSubscricao() {
-        System.out.println();
         System.out.print("Digite o ID do aluno cuja subscrição deseja alterar: ");
         String alunoID = sc.nextLine();
 
@@ -368,7 +375,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para alterar username
     public void alterarUsernameAluno() {
-        System.out.println();
         System.out.print("Digite o ID do aluno cujo username deseja alterar: ");
         String alunoID = sc.nextLine();
 
@@ -405,7 +411,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para cancelar conta de aluno
     public void cancelarContaAluno() {
-        System.out.println();
         System.out.print("Digite o username do aluno cuja conta deseja cancelar: ");
         String username = sc.nextLine();
 
@@ -447,7 +452,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para criar Utilizador
     public void criarUtilizador() {
-        System.out.println();
         // Acesso ao hashmap de utilizadores para encontrar o aluno
         HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
 
@@ -512,7 +516,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para listar todos os Profs
     public void listarProfs() {
-        System.out.println();
         // Cria uma lista para armazenar apenas os objetos Professor
         List<Professor> profsList = new ArrayList<>();
 
@@ -557,7 +560,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0d0 para alterar password de outros utilizadores
     public void alterarPasswordUtilizadores() {
-        System.out.println();
         System.out.print("Digite o username do utilizador cuja conta deseja alterar a password: ");
         String username = sc.nextLine();
 
