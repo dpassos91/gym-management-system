@@ -178,7 +178,7 @@ public class Recepcionista extends Utilizador {
 
         // Prepara as informações de cada aluno para serem exibidas em colunas
         List<List<String>> alunosInfo = new ArrayList<>();
-        for (Aluno aluno : alunosList) {
+            for (Aluno aluno : alunosList) {
             List<String> info = new ArrayList<>();
             info.add("Nome: " + aluno.getNome());
             info.add("NIF: " + aluno.getNIF());
@@ -207,7 +207,7 @@ public class Recepcionista extends Utilizador {
         while (coluna < alunosInfo.size()) {
             for (int i = coluna; i < coluna + 5 && i < alunosInfo.size(); i++) {
                 for (String info : alunosInfo.get(i)) {
-                    System.out.printf("%-40s", info);
+                    System.out.printf("%-25s", info);
                 }
                 System.out.println();
             }

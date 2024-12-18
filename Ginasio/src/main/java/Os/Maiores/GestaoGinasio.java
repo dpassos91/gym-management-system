@@ -169,4 +169,8 @@ public class GestaoGinasio {
     public ArrayList<Subscricao> getSubs() {
         return subs;
     }
+
+    public ArrayList<Aula> getAulas(){
+        return aulas;
+    }
 }
