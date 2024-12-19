@@ -22,12 +22,14 @@ public class GestaoGinasio {
     protected HashMap<String, Utilizador> utilizadores;
     public ArrayList<Aula> aulas;
     public ArrayList<Subscricao> subs;
+    public ArrayList<Horario> horarios;
     Utilizador utilizadorActual = null;
 
     public GestaoGinasio() {
         this.utilizadores = new HashMap<>();
         this.aulas = new ArrayList<>();
         this.subs = new ArrayList<>();
+        this.horarios = new ArrayList<>();
         inicializarSubscricoes();
         inicializarUtilizadores();
         inicializarAulas();
@@ -172,5 +174,9 @@ public class GestaoGinasio {
 
     public ArrayList<Aula> getAulas(){
         return aulas;
+    }
+
+    public ArrayList<Horario> getHorarios() {
+        return horarios;
     }
 }
