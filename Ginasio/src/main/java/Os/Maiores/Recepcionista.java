@@ -36,11 +36,11 @@ public class Recepcionista extends Utilizador {
 
             switch (opcao) {
                 case 1:
-                    System.out.println();
-                    menuGestaoAlunos();
+                    GestaoGinasio.clearScreen();
+                    menuGestaoUtilizadores();
                     break;
                 case 2:
-                    System.out.println();
+                    GestaoGinasio.clearScreen();
                     //menuGestaoAluno();
                     System.out.println("O que deseja fazer?");
                     System.out.println("1. Gerir Aulas"); // Menu
@@ -54,7 +54,7 @@ public class Recepcionista extends Utilizador {
                     System.out.println("Gestão de Aulas em manutenção. Boas festas!");
                     break;
                 case 3:
-                    System.out.println();
+                    GestaoGinasio.clearScreen();
                     //menuGestaoFinanceira();
                     System.out.println("O que deseja fazer?");
                     System.out.println("1. Receber Pagamentos"); // Mét0do para receber pagamentos
@@ -64,7 +64,7 @@ public class Recepcionista extends Utilizador {
                     System.out.println("Gestão Financeira em manutenção. Boas festas!");
                     break;
                 case 4:
-                    System.out.println();
+                    GestaoGinasio.clearScreen();
                     //menuEstatísticas
                     System.out.println("Que estatísticas deseja consultar?");
                     System.out.println("1. Top5 Aulas com mais presenças"); // Mét0do para aferir as aulas com maior presença: percorrer a lista de aulas,
@@ -85,8 +85,8 @@ public class Recepcionista extends Utilizador {
                     System.out.println("Consulta de Estatísticas em manutenção. Boas festas!");
                     break;
                 case 5:
-                    System.out.println();
-                    System.out.println("Alterar Password em manutenção. Boas festas!"); // Mét0do para actualizar a própria password
+                    GestaoGinasio.clearScreen();
+                    alterarPassword();
                     break;
                 case 6:
                     GestaoGinasio.clearScreen();
@@ -95,66 +95,74 @@ public class Recepcionista extends Utilizador {
                     continue; // Salta para a verificação final sem perguntar se quer continuar
             }
 
-            if (!continua) {
-                break; // Se já decidido para sair, saia do loop
-            }
-
             // Condição para voltar ao início do menu ou para sair do programa
-            System.out.println();
-            System.out.print(ginasio.utilizadorActual.getNome() +
-                    ", deseja fazer mais alguma operação? (sim/não): "); // Usar números em vez de sim ou não
-            String resposta = sc.nextLine().toLowerCase();
+            System.out.println("\n" + ginasio.utilizadorActual.getNome() + ", deseja efectuar mais alguma operação?");
+            System.out.println("1. Sim");
+            System.out.println("2. Não");
+            System.out.print("Escolha uma opção: ");
+            int resposta = leOpcao(sc, 2);
 
-            while (!resposta.equals("não") && !resposta.equals("sim")) {
-                System.out.print("Resposta inválida. Por favor, responda com 'sim' ou 'não': ");
-                resposta = sc.nextLine().toLowerCase();
+            if (resposta == 2) {
+                ginasio.logout();
+                continua = false;
+                System.out.println("Obrigado por utilizar os nossos serviços :)");
             }
 
-            GestaoGinasio.clearScreen();
-
-            if (resposta.equals("não")) {
-                continua = false;
+            if (continua) {
                 GestaoGinasio.clearScreen();
-                System.out.println("Obrigado por utilizar os nossos serviços :)");
-                ginasio.logout();
             }
         }
     }
 
-    // Menu Gestão de Alunos
-    public void menuGestaoAlunos() {
-        System.out.println();
+    // Menu Gestão de Utilizadores
+    public void menuGestaoUtilizadores() {
         System.out.println("O que deseja fazer?");
         System.out.println("1. Listar Alunos");
         System.out.println("2. Pesquisar Alunos");
         System.out.println("3. Gerir Alunos");
         System.out.println("4. Registo de Novos Utilizadores");
-        System.out.println("5. Listar Professores"); // Mét0do para percorrer lista de utilizadores e retornar só Profs e infos sobre Profs
-        System.out.println("6. Actualizar Password Utilizadores"); // Mét0do para percorrer lista de utilizadores (Profs + Alunos) e actualizar a password
+        System.out.println("5. Listar Professores");
+        System.out.println("6. Actualizar Password Utilizadores");
+        System.out.println("7. Voltar atrás");
         System.out.print("Escolha uma opção: ");
 
 
-        int opcao = leOpcao(sc, 6);
+        int opcao = leOpcao(sc, 7);
 
         switch (opcao) {
             case 1:
+                GestaoGinasio.clearScreen();
                 listarAlunos();
                 break;
             case 2:
+                GestaoGinasio.clearScreen();
                 menuPesquisaNomeNIF();
                 break;
             case 3:
+                GestaoGinasio.clearScreen();
                 menuGerirAlunos();
                 break;
             case 4:
+                GestaoGinasio.clearScreen();
                 criarUtilizador();
+                break;
+            case 5:
+                GestaoGinasio.clearScreen();
+                listarProfs();
+                break;
+            case 6:
+                GestaoGinasio.clearScreen();
+                alterarPasswordUtilizadores();
+                break;
+            case 7:
+                GestaoGinasio.clearScreen();
+                menuRecepcionista();
                 break;
         }
     }
 
     // Mét0do para listar todos os alunos
     public void listarAlunos() {
-        System.out.println();
         // Cria uma lista para armazenar apenas os objetos Aluno
         List<Aluno> alunosList = new ArrayList<>();
 
@@ -184,13 +192,10 @@ public class Recepcionista extends Utilizador {
             info.add("NIF: " + aluno.getNIF());
             info.add("Username: " + aluno.getUsername());
             info.add("Password: " + aluno.getPassword());
-            info.add("Tipo de Subscrição: " + aluno.getSubscricao().getNome());
             info.add("ID: " + aluno.getID());
+            info.add("Tipo de Subscrição: " + aluno.getSubscricao().getNome());
             alunosInfo.add(info);
         }
-
-        // Contador para o número total de alunos
-        int totalAlunos = alunosList.size();
 
         imprimirColunas(alunosInfo);
 
@@ -207,7 +212,7 @@ public class Recepcionista extends Utilizador {
         while (coluna < alunosInfo.size()) {
             for (int i = coluna; i < coluna + 5 && i < alunosInfo.size(); i++) {
                 for (String info : alunosInfo.get(i)) {
-                    System.out.printf("%-40s", info);
+                    System.out.printf("%-30s", info);
                 }
                 System.out.println();
             }
@@ -218,20 +223,26 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do Menu de Pesquisa de Alunos por nome ou NIF
     public void menuPesquisaNomeNIF() {
-        System.out.println();
         System.out.println("O que deseja fazer?");
         System.out.println("1. Pesquisar aluno por nome");
         System.out.println("2. Pesquisar aluno por NIF");
+        System.out.println("3. Voltar atrás");
         System.out.print("Escolha uma opção: ");
 
-        int opcao = leOpcao(sc, 2);
+        int opcao = leOpcao(sc, 3);
 
         switch (opcao) {
             case 1:
+                GestaoGinasio.clearScreen();
                 listarAlunosNome();
                 break;
             case 2:
+                GestaoGinasio.clearScreen();
                 listarAlunosNIF();
+                break;
+            case 3:
+                GestaoGinasio.clearScreen();
+                menuGestaoUtilizadores();
                 break;
         }
     }
@@ -267,7 +278,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para listar alunos por NIF
     public void listarAlunosNIF() {
-        System.out.println();
         System.out.print("Digite o NIF do aluno: ");
 
         String NIF = sc.nextLine();
@@ -299,7 +309,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do Menu de Gestão de Alunos
     public void menuGerirAlunos() {
-        System.out.println();
         System.out.println("O que deseja fazer?");
         System.out.println("1. Alterar subscrição de aluno");
         System.out.println("2. Alterar username de aluno");
@@ -310,12 +319,15 @@ public class Recepcionista extends Utilizador {
 
         switch (opcao) {
             case 1:
+                GestaoGinasio.clearScreen();
                 alterarSubscricao();
                 break;
             case 2:
+                GestaoGinasio.clearScreen();
                 alterarUsernameAluno();
                 break;
             case 3:
+                GestaoGinasio.clearScreen();
                 cancelarContaAluno();
                 break;
         }
@@ -323,7 +335,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para alterar subscrição
     public void alterarSubscricao() {
-        System.out.println();
         System.out.print("Digite o ID do aluno cuja subscrição deseja alterar: ");
         String alunoID = sc.nextLine();
 
@@ -331,7 +342,7 @@ public class Recepcionista extends Utilizador {
         HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
         Utilizador aluno = ginasio.encontrarUtilizadorPorID(alunoID);
         System.out.println();
-        if (aluno != null && aluno instanceof Aluno) {
+        if (aluno instanceof Aluno) {
             System.out.println("Nome: " + aluno.getNome());
             System.out.println("NIF: " + aluno.getNIF());
             System.out.println("Username: " + aluno.getUsername());
@@ -364,7 +375,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para alterar username
     public void alterarUsernameAluno() {
-        System.out.println();
         System.out.print("Digite o ID do aluno cujo username deseja alterar: ");
         String alunoID = sc.nextLine();
 
@@ -372,7 +382,7 @@ public class Recepcionista extends Utilizador {
         HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
         Utilizador aluno = ginasio.encontrarUtilizadorPorID(alunoID);
         System.out.println();
-        if (aluno != null && aluno instanceof Aluno) {
+        if (aluno instanceof Aluno) {
             System.out.println("Nome: " + aluno.getNome());
             System.out.println("NIF: " + aluno.getNIF());
             System.out.println("Username atual: " + aluno.getUsername());
@@ -401,7 +411,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para cancelar conta de aluno
     public void cancelarContaAluno() {
-        System.out.println();
         System.out.print("Digite o username do aluno cuja conta deseja cancelar: ");
         String username = sc.nextLine();
 
@@ -409,7 +418,7 @@ public class Recepcionista extends Utilizador {
         HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
         Utilizador aluno = utilizadores.get(username);
         System.out.println();
-        if (aluno != null && aluno instanceof Aluno) {
+        if (aluno instanceof Aluno) {
             System.out.println("Nome: " + aluno.getNome());
             System.out.println("NIF: " + aluno.getNIF());
             System.out.println("Username: " + aluno.getUsername());
@@ -443,7 +452,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para criar Utilizador
     public void criarUtilizador() {
-        System.out.println();
         // Acesso ao hashmap de utilizadores para encontrar o aluno
         HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
 
@@ -454,7 +462,7 @@ public class Recepcionista extends Utilizador {
 
         String username;
         while (true) {
-            System.out.println("Escolha um username para o Utilizador: ");
+            System.out.print("Escolha um username para o Utilizador: ");
             username = sc.nextLine();
             if (!utilizadores.containsKey(username)) {
                 break;
@@ -462,7 +470,7 @@ public class Recepcionista extends Utilizador {
             System.out.println("Erro: O username '" + username + "' já existe. Escolha outro.");
         }
 
-        System.out.println("Escolha uma password para o Utilizador: ");
+        System.out.print("Escolha uma password para o Utilizador: ");
         String password = sc.nextLine();
 
         System.out.println("Que tipo de utilizador deseja criar?");
@@ -502,9 +510,100 @@ public class Recepcionista extends Utilizador {
                 return;
         }
 
-        if (novoUtilizador != null) {
-            ginasio.adicionarUtilizador(novoUtilizador);
-            System.out.println("Utilizador adicionado com sucesso!");
+        ginasio.adicionarUtilizador(novoUtilizador);
+        System.out.println("Utilizador adicionado com sucesso!");
+    }
+
+    // Mét0do para listar todos os Profs
+    public void listarProfs() {
+        // Cria uma lista para armazenar apenas os objetos Professor
+        List<Professor> profsList = new ArrayList<>();
+
+        // Acesso ao hashmap de utilizadores para encontrar o professor
+        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+
+        // Itera sobre todos os utilizadores e filtrar apenas os alunos
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Professor) {
+                profsList.add((Professor) utilizador);
+            }
+        }
+
+        // Ordena a lista de professores alfabeticamente
+        profsList.sort(new Comparator<Professor>() {
+            @Override
+            public int compare(Professor a1, Professor a2) {
+                return a1.getNome().compareToIgnoreCase(a2.getNome());
+            }
+        });
+
+        // Prepara as informações de cada professor para serem exibidas em colunas
+        List<List<String>> profsInfo = new ArrayList<>();
+        for (Professor professor : profsList) {
+            List<String> info = new ArrayList<>();
+            info.add("Nome: " + professor.getNome());
+            info.add("NIF: " + professor.getNIF());
+            info.add("Username: " + professor.getUsername());
+            info.add("Password: " + professor.getPassword());
+            info.add("ID: " + professor.getID());
+            profsInfo.add(info);
+        }
+
+        imprimirColunas(profsInfo);
+
+        // Imprimir total de professores
+        System.out.println();
+        System.out.println("Total de professores: " + utilizadores.values().stream()
+                .filter(u -> u instanceof Professor)
+                .count());
+    }
+
+    // Mét0d0 para alterar password de outros utilizadores
+    public void alterarPasswordUtilizadores() {
+        System.out.print("Digite o username do utilizador cuja conta deseja alterar a password: ");
+        String username = sc.nextLine();
+
+        // Acesso ao hashmap de utilizadores para encontrar o aluno
+        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+        Utilizador utilizador = utilizadores.get(username);
+        System.out.println();
+        if (utilizador instanceof Aluno) {
+            System.out.println("Nome: " + utilizador.getNome());
+            System.out.println("NIF: " + utilizador.getNIF());
+            System.out.println("Username: " + utilizador.getUsername());
+            System.out.println("Password: " + utilizador.getPassword());
+            System.out.println("ID: " + utilizador.getID());
+            System.out.println("Tipo de Subscrição: " + ((Aluno) utilizador).getSubscricao().getNome());
+        }
+        if (utilizador instanceof Professor) {
+            System.out.println("Nome: " + utilizador.getNome());
+            System.out.println("NIF: " + utilizador.getNIF());
+            System.out.println("Username: " + utilizador.getUsername());
+            System.out.println("Password: " + utilizador.getPassword());
+            System.out.println("ID: " + utilizador.getID());
+        }
+        if (utilizador instanceof Recepcionista) {
+            System.out.println("Nome: " + utilizador.getNome());
+            System.out.println("NIF: " + utilizador.getNIF());
+            System.out.println("Username: " + utilizador.getUsername());
+            System.out.println("Password: " + utilizador.getPassword());
+            System.out.println("ID: " + utilizador.getID());
+        }
+
+        // Escolher uma nova password
+        System.out.println();
+        System.out.print("Escolha uma nova password: ");
+        String novaPassword = sc.nextLine();
+
+        // Confirmar escolha da password
+        System.out.print("Confirme a nova password. Esta password deve ser igual à nova password que acabou de introduzir: ");
+        String confirmaPassword = sc.nextLine();
+
+        if (novaPassword.equals(confirmaPassword)) {
+            utilizador.setPassword(novaPassword);
+            System.out.println("Password alterada com sucesso!");
+        } else {
+            System.out.println("As passwords introduzidas não são coincidentes");
         }
     }
 }
