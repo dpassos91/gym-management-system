@@ -58,29 +58,21 @@ public class Aluno extends Utilizador {
                     continue; // Salta para a verificação final sem perguntar se quer continuar
             }
 
-            if (!continua) {
-                break;
-            }
-
             // Condição para voltar ao início do menu ou para sair do programa
-            System.out.println();
-            System.out.print(ginasio.utilizadorActual.getNome() +
-                    ", deseja efectuar mais alguma operação? (sim/não): ");
-            String resposta = sc.nextLine().toLowerCase();
+            System.out.println("\n" + ginasio.utilizadorActual.getNome() + ", deseja efectuar mais alguma operação?");
+            System.out.println("1. Sim");
+            System.out.println("2. Não");
+            System.out.print("Escolha uma opção: ");
+            int resposta = leOpcao(sc, 2);
 
-
-            while (!resposta.equals("não") && !resposta.equals("sim")) {
-                System.out.print("Resposta inválida. Por favor, responda com 'sim' ou 'não': ");
-                resposta = sc.nextLine().toLowerCase();
+            if (resposta == 2) {
+                ginasio.logout();
+                continua = false;
+                System.out.println("Obrigado por utilizar os nossos serviços :)");
             }
 
-            GestaoGinasio.clearScreen();
-
-            if (resposta.equals("não")) {
-                continua = false;
+            if (continua) {
                 GestaoGinasio.clearScreen();
-                System.out.println("Obrigado por utilizar os nossos serviços :)");
-                ginasio.logout();
             }
         }
     }
@@ -98,7 +90,7 @@ public class Aluno extends Utilizador {
         switch (opcao) {
             case 1:
                 GestaoGinasio.clearScreen();
-                System.out.println("Inserir método alterarPassword() da classe abstrata Utilizador");
+                alterarPassword();
                 break;
             case 2:
                 System.out.println("A voltar atrás...");
