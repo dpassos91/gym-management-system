@@ -81,6 +81,9 @@ public class Aluno extends Utilizador {
         System.out.println(" == GESTÃO DE CONTA == ");
         System.out.println();
         System.out.println("1. Alterar Password");
+                                                    // Alterar subscrição?
+                                                    // Se sim, tem que se recorrer à validação da password para o processo
+                                                    // Ou seja, não deixar alterar susbcrição sem garantir que é mesmo isso que o aluno pretende
         System.out.println("2. Voltar atrás");
         System.out.println();
         System.out.print("Escolha uma opção: ");
@@ -103,7 +106,7 @@ public class Aluno extends Utilizador {
     protected void menuAlunoGestaoAulas(GestaoGinasio ginasio) {
         System.out.println(" == GESTÃO DE AULAS == ");
         System.out.println();
-        System.out.println("1. Agender sessões de Aulas");
+        System.out.println("1. Agendar sessões de Aulas");
         System.out.println("2. Visualizar Aulas em que está inscrito");
         System.out.println("3. Consulta Geral de Aulas");
         System.out.println("4. Voltar atrás");

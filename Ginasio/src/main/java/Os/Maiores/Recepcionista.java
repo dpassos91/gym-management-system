@@ -2,10 +2,8 @@ package Os.Maiores;
 
 import java.util.*;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class Recepcionista extends Utilizador {
     protected GestaoGinasio ginasio;
@@ -37,11 +35,11 @@ public class Recepcionista extends Utilizador {
             switch (opcao) {
                 case 1:
                     GestaoGinasio.clearScreen();
-                    menuGestaoUtilizadores();
+                    menuRecepcionistaMenuGestaoUtilizadores();
                     break;
                 case 2:
                     GestaoGinasio.clearScreen();
-                    //menuGestaoAluno();
+                    //menuRecepcionistaMenuGestaoAulas();
                     System.out.println("O que deseja fazer?");
                     System.out.println("1. Gerir Aulas"); // Menu
                     // Mét0do para criar aulas
@@ -55,7 +53,7 @@ public class Recepcionista extends Utilizador {
                     break;
                 case 3:
                     GestaoGinasio.clearScreen();
-                    //menuGestaoFinanceira();
+                    //menuRecepcionistaMenuGestaoFinanceira();
                     System.out.println("O que deseja fazer?");
                     System.out.println("1. Receber Pagamentos"); // Mét0do para receber pagamentos
                     System.out.println("2. Consultar Salário"); // Mét0do com o valor base + 0.5€ p/ Aluno, se existirem mais de 50 alunos. Contar alunos e quando eles
@@ -65,7 +63,7 @@ public class Recepcionista extends Utilizador {
                     break;
                 case 4:
                     GestaoGinasio.clearScreen();
-                    //menuEstatísticas
+                    //menuRecepcionistaMenuEstatísticas();
                     System.out.println("Que estatísticas deseja consultar?");
                     System.out.println("1. Top5 Aulas com mais presenças"); // Mét0do para aferir as aulas com maior presença: percorrer a lista de aulas,
                     // comparar número de presenças e contabilizar as 5 aulas com mais presenças
@@ -115,7 +113,7 @@ public class Recepcionista extends Utilizador {
     }
 
     // Menu Gestão de Utilizadores
-    public void menuGestaoUtilizadores() {
+    public void menuRecepcionistaMenuGestaoUtilizadores() {
         System.out.println("O que deseja fazer?");
         System.out.println("1. Listar Alunos");
         System.out.println("2. Pesquisar Alunos");
@@ -242,7 +240,7 @@ public class Recepcionista extends Utilizador {
                 break;
             case 3:
                 GestaoGinasio.clearScreen();
-                menuGestaoUtilizadores();
+                menuRecepcionistaMenuGestaoUtilizadores();
                 break;
         }
     }
