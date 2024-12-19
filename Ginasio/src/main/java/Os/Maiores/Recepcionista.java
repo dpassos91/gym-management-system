@@ -1,5 +1,8 @@
 package Os.Maiores;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.*;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -40,15 +43,6 @@ public class Recepcionista extends Utilizador {
                 case 2:
                     GestaoGinasio.clearScreen();
                     //menuRecepcionistaMenuGestaoAulas();
-                    System.out.println("O que deseja fazer?");
-                    System.out.println("1. Gerir Aulas"); // Menu
-                    // Mét0do para criar aulas
-                    // Mét0do para cancelar aulas
-                    System.out.println("2. Gerir Presenças"); // Mét0do para marcar presenças, tem que aceder aos arrays de alunos inscritos em cada aulas
-                    System.out.println("3. Consulta Geral de Aulas"); // Mét0do para consultar todas as aulas, professores associados e alunos inscritos
-                    System.out.println("4. Agendar Sessões de Aulas"); // Mét0do para agendar aulas para alunos, tem que saber qual o aluno (talvez pesquisar pelo nome
-                    // exibir ID e usar o ID para marcar a aula
-                    System.out.println();
                     System.out.println("Gestão de Aulas em manutenção. Boas festas!");
                     break;
                 case 3:
@@ -603,5 +597,203 @@ public class Recepcionista extends Utilizador {
         } else {
             System.out.println("As passwords introduzidas não são coincidentes");
         }
+    }
+
+    // Mét0do Menu de Gestão de Aulas
+    public void menuRecepcionistaMenuGestaoAulas() {
+        System.out.println("O que deseja fazer?");
+        System.out.println("1. Gerir Aulas"); // Menu
+        // Mét0do para criar aulas
+        // Mét0do para cancelar aulas
+        System.out.println("2. Gerir Presenças"); // Mét0do para marcar presenças, tem que aceder aos arrays de alunos inscritos em cada aulas
+        System.out.println("3. Consulta Geral de Aulas"); // Mét0do para consultar todas as aulas, professores associados e alunos inscritos
+        System.out.println("4. Agendar Sessões de Aulas"); // Mét0do para agendar aulas para alunos, tem que saber qual o aluno (talvez pesquisar pelo nome
+        // exibir ID e usar o ID para marcar a aula
+        System.out.println("5. Voltar atrás");
+        System.out.println();
+    }
+
+    public void menuGerirAulas() {
+        System.out.println("O que deseja fazer?");
+        System.out.println("1. Criar aula");
+        System.out.println("2. Cancelar aula");
+        System.out.println("3. Voltar atrás");
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(sc, 3);
+
+        switch (opcao) {
+            case 1:
+                GestaoGinasio.clearScreen();
+                criarAula();
+                break;
+            case 2:
+                GestaoGinasio.clearScreen();
+                //cancelarAula();
+                break;
+            case 3:
+                GestaoGinasio.clearScreen();
+                menuRecepcionistaMenuGestaoAulas();
+                break;
+        }
+    }
+
+    public void criarAula() {
+        // Pressupostos a ter em conta na criação de uma aula
+        System.out.println("Para a criação de uma aula são necessários os seguintes passos:");
+        System.out.println("- Definir horário da aula");
+        System.out.println("- Definir o tipo de aula");
+        System.out.println("- Atribuir um professor a cada aula");
+        System.out.println("- Definir o limite de participantes de cada aula");
+
+        criarHorario();
+    }
+
+    public void criarHorario () {
+        // Escolha de dia
+        System.out.println();
+        System.out.println("HORÁRIO");
+        System.out.println();
+        System.out.println("Em que dia da semana se vai realizar a aula?");
+        System.out.println("1. Segunda-feira");
+        System.out.println("2. Terça-feira");
+        System.out.println("3. Quarta-feira");
+        System.out.println("4. Quinta-feira");
+        System.out.println("5. Sexta-feira");
+        System.out.println("6. Sábado");
+        System.out.println("7. Domingo");
+        System.out.println("8. Voltar atrás");
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(sc, 8);
+
+        if (opcao == 8) {
+            menuGerirAulas();
+        }
+
+        // Parâmetro DayOfWeek diaSemana
+        DayOfWeek dia = DayOfWeek.of(opcao);
+
+        // Escolha de hora de início
+        System.out.println();
+        System.out.println("As aulas devem começar entre as 7h e as 21h.");
+        System.out.print("Defina a hora do ínicio da aula: ");
+        int inicioAula = sc.nextInt();
+
+        // DÚVIDA
+        // Valerá a pena permitir a definição de de minutos de início e fim de aula ou assumimos sempre como 0?
+
+        // Loop até que a hora de início seja válida
+        while (inicioAula < 7 || inicioAula > 21) {
+            System.out.println("Hora escolhida inválida! As aulas devem começar entre as 7h e as 21h.");
+            System.out.print("Por favor, insira uma hora de início válida: ");
+            inicioAula = sc.nextInt(); // Solicita novamente a entrada
+        }
+
+        // Parâmetro LocalTime horaInicio
+        LocalTime horaInicio = LocalTime.of(inicioAula, 0);
+
+        // Escolha de hora de fim
+        System.out.println();
+        System.out.println("As aulas não podem exceder os 60 minutos de duração.");
+        System.out.print("Por favor, defina hora do final da aula: ");
+        int fimAula = sc.nextInt();
+
+        // Verificação para duração máxima da aula + verificação que aula não pode acabar antes de ter começado
+        while (fimAula < inicioAula || (fimAula - inicioAula) > 1) {
+            if (fimAula < inicioAula) {
+                System.out.println("A hora de fim não pode ser posterior à hora de início.");
+                System.out.print("Por favor, insira uma hora de final válida: ");
+                fimAula = sc.nextInt();
+            }
+            if ((fimAula - inicioAula) > 1) {
+                System.out.println("As aulas não podem exceder os 60 minutos de duração.");
+                System.out.print("Por favor, insira uma hora de final válida: ");
+                fimAula = sc.nextInt();
+            }
+        }
+
+        // Parâmetro LocalTime fimAula
+        LocalTime horaFim = LocalTime.of(fimAula, 0);
+
+        // DÚVIDA
+        // A mesma questão para os minutos do fim. Da forma como está implementado neste momento apenas assume aulas de 1h.
+
+        // Escolha de data de início da aula
+        // Escolha de mês de início
+        System.out.println();
+        System.out.println("As aulas podem ocorrer entre Janeiro e Dezembro.");
+        System.out.println();
+        System.out.println("1. Janeiro | 2. Fevereiro | 3. Março | 4. Abril");
+        System.out.println("5. Maio | 6. Junho | 7. Julho | 8. Agosto");
+        System.out.println("9. Setembro | 10. Outubro | 11. Novembro | 12. Dezembro");
+        System.out.print("Defina o mês de início da aula, escolhendo um dos números acima disponibilizados: ");
+        int mesInicioAula = sc.nextInt();
+
+        while (mesInicioAula < 1 || mesInicioAula > 12) {
+            System.out.println("O mês escolhido não existe.");
+            System.out.print("Por favor, escolha apenas entre 1 e 12: ");
+            mesInicioAula = sc.nextInt();
+        }
+
+        // Escolha de dia de início
+        System.out.println();
+        System.out.print("Escolha um dia para o início da aula: ");
+        int diaInicioAula = sc.nextInt();
+
+        while (diaInicioAula < 1 || diaInicioAula > 31) {
+            System.out.println("O dia escolhido não existe");
+            System.out.print("Por favor, escolha apenas entre 1 e 31: ");
+            diaInicioAula = sc.nextInt();
+        }
+
+
+        // Parâmetro LocalDate dataInicio
+        LocalDate dataInicio = LocalDate.of(2024, mesInicioAula, diaInicioAula);
+
+
+        // Escolha data de final da aula
+        // Escolha de mês de fim
+        System.out.println();
+        System.out.println("As aulas podem ocorrer entre Janeiro e Dezembro.");
+        System.out.println();
+        System.out.println("1. Janeiro | 2. Fevereiro | 3. Março | 4. Abril");
+        System.out.println("5. Maio | 6. Junho | 7. Julho | 8. Agosto");
+        System.out.println("9. Setembro | 10. Outubro | 11. Novembro | 12. Dezembro");
+        System.out.print("Defina o mês de final da aula, escolhendo um dos números acima disponibilizados: ");
+        int mesFinalAula = sc.nextInt();
+
+        while (mesFinalAula < 1 || mesFinalAula > 12) {
+            System.out.println("O mês escolhido não existe.");
+            System.out.print("Por favor, escolha apenas entre 1 e 12: ");
+            mesFinalAula = sc.nextInt();
+        }
+
+        // Escolha de dia de fim
+        System.out.println();
+        System.out.print("Escolha um dia para o final da aula: ");
+        int diaFinalAula = sc.nextInt();
+
+        while (diaFinalAula < 1 || diaFinalAula > 31) {
+            System.out.println("O dia escolhido não existe");
+            System.out.print("Por favor, escolha apenas entre 1 e 31: ");
+            diaFinalAula = sc.nextInt();
+        }
+
+        // Parâmetro LocalDate dataFim
+        LocalDate dataFim = LocalDate.of(2024, mesFinalAula, diaFinalAula);
+
+        // Verificação final antes de criar o horário
+        if (dataFim.isBefore(dataInicio)) {
+            System.out.println("Data de fim não pode ser anterior à data de início.");
+            return;
+        }
+
+        // Criação de horario
+        System.out.println();
+        Horario horario = new Horario(dia, horaInicio, horaFim, dataInicio, dataFim);
+
+        // Adicionar horário ao arraylist de horários
+        ginasio.getHorarios().add(horario);
     }
 }
