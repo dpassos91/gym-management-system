@@ -88,9 +88,19 @@ public abstract class Utilizador {
         }
     }
 
+    @Override
+    public String toString() {
+        return "Utilizador{" +
+                "id='" + id + '\'' +
+                ", username='" + username + '\'' +
+                ", tipo='" + tipo + '\'' +
+                ", nome='" + nome + '\'' +
+                '}';
+    }
+
     public void consultaGeralAulas(GestaoGinasio ginasio){
         for (Aula aula : ginasio.aulas) {
-            System.out.println("Nome" + aula);
+            System.out.println(aula);
         }
 
     }
