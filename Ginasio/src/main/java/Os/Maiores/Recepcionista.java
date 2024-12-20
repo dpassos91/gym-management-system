@@ -42,37 +42,27 @@ public class Recepcionista extends Utilizador {
                     break;
                 case 2:
                     GestaoGinasio.clearScreen();
-                    //menuRecepcionistaMenuGestaoAulas();
-                    System.out.println("Gestão de Aulas em manutenção. Boas festas!");
+                    menuRecepcionistaMenuGestaoAulas();
                     break;
                 case 3:
                     GestaoGinasio.clearScreen();
                     //menuRecepcionistaMenuGestaoFinanceira();
                     System.out.println("O que deseja fazer?");
                     System.out.println("1. Receber Pagamentos"); // Mét0do para receber pagamentos
-                    System.out.println("2. Consultar Salário"); // Mét0do com o valor base + 0.5€ p/ Aluno, se existirem mais de 50 alunos. Contar alunos e quando eles
-                    // atingirem o valor actualizar o salário
+                    System.out.println("2. Consultar Salário"); // Mét0do com o valor base + 0.5€ p/ Aluno, se existirem mais de 50 alunos. Contar alunos e quando eles atingirem o valor actualizar o salário
                     System.out.println();
-                    System.out.println("Gestão Financeira em manutenção. Boas festas!");
                     break;
                 case 4:
                     GestaoGinasio.clearScreen();
                     //menuRecepcionistaMenuEstatísticas();
                     System.out.println("Que estatísticas deseja consultar?");
-                    System.out.println("1. Top5 Aulas com mais presenças"); // Mét0do para aferir as aulas com maior presença: percorrer a lista de aulas,
-                    // comparar número de presenças e contabilizar as 5 aulas com mais presenças
-                    System.out.println("2. Top5 Aulas com menor presenças"); // Mét0do para aferir as aulas com menor presença: percorrer a lista de aulas,
-                    // comparar número de presenças e contabilizar as 5 aulas com menos presenças
-                    System.out.println("3. Lista Alunos que nunca participaram em Aulas"); // Mét0do para aferir alunos que nunca participaram em aulas:
-                    // percorrer lista de alunos e listar quem nunca participou
-                    System.out.println("4. Lista Alunos com mais presenças em Aulas"); // Mét0do para aferir alunos que participaram mais em aulas:
-                    // percorrer lista de alunos e listar quem participou mais
-                    System.out.println("5. Top5 Alunos com maior saldo em dívida"); // Mét0do para aferir alunos que participaram mais em aulas:
-                    // percorrer lista de alunos e listar quem participou mais
-                    System.out.println("6. Top5 Professores com mais horas de Aulas lecionadas"); // Mét0do para aferir professores com mais aulas lecionadas:
-                    // percorrer lista de professores e listar quem deu mais aulas
-                    System.out.println("7. Top5 Professores com menos horas de Aulas lecionadas"); // Mét0do para aferir professores com menos aulas lecionadas:
-                    // percorrer lista de professores e listar quem deu menos aulas
+                    System.out.println("1. Top5 Aulas com mais presenças"); // Mét0do para aferir as aulas com maior presença: percorrer a lista de aulas, comparar número de presenças e contabilizar as 5 aulas com mais presenças
+                    System.out.println("2. Top5 Aulas com menor presenças"); // Mét0do para aferir as aulas com menor presença: percorrer a lista de aulas, comparar número de presenças e contabilizar as 5 aulas com menos presenças
+                    System.out.println("3. Lista Alunos que nunca participaram em Aulas"); // Mét0do para aferir alunos que nunca participaram em aulas: percorrer lista de alunos e listar quem nunca participou
+                    System.out.println("4. Lista Alunos com mais presenças em Aulas"); // Mét0do para aferir alunos que participaram mais em aulas: percorrer lista de alunos e listar quem participou mais
+                    System.out.println("5. Top5 Alunos com maior saldo em dívida"); // Mét0do para aferir alunos que participaram mais em aulas: percorrer lista de alunos e listar quem participou mais
+                    System.out.println("6. Top5 Professores com mais horas de Aulas lecionadas"); // Mét0do para aferir professores com mais aulas lecionadas: percorrer lista de professores e listar quem deu mais aulas
+                    System.out.println("7. Top5 Professores com menos horas de Aulas lecionadas"); // Mét0do para aferir professores com menos aulas lecionadas: percorrer lista de professores e listar quem deu menos aulas
                     System.out.println();
                     System.out.println("Consulta de Estatísticas em manutenção. Boas festas!");
                     break;
@@ -180,11 +170,11 @@ public class Recepcionista extends Utilizador {
         List<List<String>> alunosInfo = new ArrayList<>();
         for (Aluno aluno : alunosList) {
             List<String> info = new ArrayList<>();
+            info.add("ID: " + aluno.getID());
             info.add("Nome: " + aluno.getNome());
             info.add("NIF: " + aluno.getNIF());
             info.add("Username: " + aluno.getUsername());
             info.add("Password: " + aluno.getPassword());
-            info.add("ID: " + aluno.getID());
             info.add("Tipo de Subscrição: " + aluno.getSubscricao().getNome());
             alunosInfo.add(info);
         }
@@ -204,7 +194,7 @@ public class Recepcionista extends Utilizador {
         while (coluna < alunosInfo.size()) {
             for (int i = coluna; i < coluna + 5 && i < alunosInfo.size(); i++) {
                 for (String info : alunosInfo.get(i)) {
-                    System.out.printf("%-30s", info);
+                    System.out.printf("%-18s", info);
                 }
                 System.out.println();
             }
@@ -241,6 +231,7 @@ public class Recepcionista extends Utilizador {
 
     // Mét0d0 para listar alunos por nome
     public void listarAlunosNome() {
+
         System.out.print("Digite o nome do aluno: ");
 
         String nome = sc.nextLine();
@@ -607,10 +598,36 @@ public class Recepcionista extends Utilizador {
         // Mét0do para cancelar aulas
         System.out.println("2. Gerir Presenças"); // Mét0do para marcar presenças, tem que aceder aos arrays de alunos inscritos em cada aulas
         System.out.println("3. Consulta Geral de Aulas"); // Mét0do para consultar todas as aulas, professores associados e alunos inscritos
-        System.out.println("4. Agendar Sessões de Aulas"); // Mét0do para agendar aulas para alunos, tem que saber qual o aluno (talvez pesquisar pelo nome
-        // exibir ID e usar o ID para marcar a aula
+        System.out.println("4. Agendar Sessões de Aulas"); // Mét0do para agendar aulas para alunos, tem que saber qual o aluno (talvez pesquisar pelo nome exibir ID e usar o ID para marcar a aula
         System.out.println("5. Voltar atrás");
-        System.out.println();
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(sc, 5);
+
+        switch (opcao) {
+            case 1:
+                GestaoGinasio.clearScreen();
+                menuGerirAulas();
+                break;
+            case 2:
+                GestaoGinasio.clearScreen();
+                System.out.println("Gestão de presenças em manutenção");
+                break;
+            case 3:
+                GestaoGinasio.clearScreen();
+                consultaGeralAulas(ginasio);
+                break;
+            case 4:
+                GestaoGinasio.clearScreen();
+                System.out.println("Agendamento de sessões em manutenção");
+                break;
+            case 5:
+                GestaoGinasio.clearScreen();
+                System.out.println("A voltar atrás...");
+                menuRecepcionista();
+                break;
+        }
+
     }
 
     public void menuGerirAulas() {
@@ -647,6 +664,7 @@ public class Recepcionista extends Utilizador {
         System.out.println("- Definir o limite de participantes de cada aula");
 
         criarHorario();
+        criarTipoAula();
     }
 
     public void criarHorario() {
