@@ -93,4 +93,5 @@ public class Aula {
                 tipoAula.getDescricaoAula(),
                 tipoAula.getIntensidadeAula());
     }
+
 }
