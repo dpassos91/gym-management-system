@@ -22,4 +22,15 @@ public class TipoAula {
     public String getIntensidadeAula() {
         return intensidade;
     }
+
+    @Override
+    public String toString() {
+        return "TipoAula{" +
+                "nome='" + nome + '\'' +
+                ", descricao='" + descricao + '\'' +
+                ", intensidade='" + intensidade + '\'' +
+                '}';
+    }
+
 }
+

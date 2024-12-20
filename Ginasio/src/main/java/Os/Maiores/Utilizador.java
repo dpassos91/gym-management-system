@@ -36,9 +36,9 @@ public abstract class Utilizador {
         return prefix + String.format("%03d", novoId);
     }
     //protected String generateID() {
-      //  String className = getClass().getSimpleName();  // Obtém o nome da classe
-        //String prefix = className.substring(0, 1).toUpperCase();  // Usa a primeira letra do nome da classe
-        //return prefix + String.format("%03d", ++contadorID);  // Combina com o contador para formar o ID
+    //  String className = getClass().getSimpleName();  // Obtém o nome da classe
+    //String prefix = className.substring(0, 1).toUpperCase();  // Usa a primeira letra do nome da classe
+    //return prefix + String.format("%03d", ++contadorID);  // Combina com o contador para formar o ID
     //}
 
     public String getID() {
@@ -93,7 +93,7 @@ public abstract class Utilizador {
     }
 
     // Mét0do para consulta geral de aulas
-    public void consultaGeralAulas(GestaoGinasio ginasio){
+    public void consultaGeralAulas(GestaoGinasio ginasio) {
         for (Aula aula : ginasio.aulas) {
             System.out.println("Nome" + aula);
         }
@@ -101,7 +101,7 @@ public abstract class Utilizador {
     }
 
     // Mét0do para alteração de própria password
-    public void alterarPassword () {
+    public void alterarPassword() {
         System.out.print("Digite a sua password actual: ");
         String password = sc.nextLine();
 
@@ -123,6 +123,16 @@ public abstract class Utilizador {
         } else {
             System.out.println("Password actual incorreta.");
         }
+    }
+
+    @Override
+    public String toString() {
+        return "Utilizador{" +
+                "id='" + id + '\'' +
+                ", username='" + username + '\'' +
+                ", tipo='" + tipo + '\'' +
+                ", nome='" + nome + '\'' +
+                '}';
     }
 }
 

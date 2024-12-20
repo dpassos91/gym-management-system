@@ -817,7 +817,7 @@ public class Recepcionista extends Utilizador {
         System.out.print("Defina a intensidade da aula: ");
 
         int escolhaIntensidade = leOpcao(sc, 4);
-        String intensidade;
+        String intensidade = "";
 
         switch (escolhaIntensidade) {
             case 1:

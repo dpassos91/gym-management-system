@@ -58,4 +58,16 @@ public class Horario {
     public void setDataFim(LocalDate dataFim) {
         this.dataFim = dataFim;
     }
+
+    @Override
+    public String toString() {
+        return "Horario{" +
+                "diaSemana=" + diaSemana +
+                ", horaInicio=" + horaInicio +
+                ", horaFim=" + horaFim +
+                ", dataInicio=" + dataInicio +
+                ", dataFim=" + dataFim +
+                '}';
+
+    }
 }

@@ -135,6 +135,8 @@ public class Aluno extends Utilizador {
             case 3:
                 GestaoGinasio.clearScreen();
                 System.out.println("Consulta Geral de Aulas");
+                System.out.println();
+                consultaGeralAulas(ginasio);
                 System.out.println(); // Met0do que lista todas as aulas no sistema (Ponderar se mostra a disponibilidade de vagas à frente)
                 System.out.println(); // (Implementar?) Questionar se deseja inscrever em alguma aula livre
                 break;
