@@ -324,6 +324,7 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para alterar subscrição
     public void alterarSubscricao() {
+        listarAlunos();
         System.out.print("Digite o ID do aluno cuja subscrição deseja alterar: ");
         String alunoID = sc.nextLine();
 
