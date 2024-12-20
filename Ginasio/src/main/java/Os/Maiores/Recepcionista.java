@@ -649,7 +649,7 @@ public class Recepcionista extends Utilizador {
         criarHorario();
     }
 
-    public void criarHorario () {
+    public void criarHorario() {
         // Escolha de dia
         System.out.println();
         System.out.println("HORÁRIO");
@@ -795,5 +795,50 @@ public class Recepcionista extends Utilizador {
 
         // Adicionar horário ao arraylist de horários
         ginasio.getHorarios().add(horario);
+    }
+
+    public void criarTipoAula() {
+        System.out.println();
+        System.out.println("TIPO DE AULA");
+        System.out.println();
+        System.out.print("Defina o nome da Aula: ");
+        String nomeAula = sc.next();
+
+        // LIMITAR TIPOS DE AULA?
+
+        System.out.println();
+        System.out.print("Adicione uma descrição breve da aula: ");
+        String descricaoBreve = sc.next();
+
+        System.out.println();
+        System.out.println("Graus de intensidade de aula");
+        System.out.println("1. Acessível | 2. Moderado | 3. Desafiante | 4. Intensivo");
+        System.out.println();
+        System.out.print("Defina a intensidade da aula: ");
+
+        int escolhaIntensidade = leOpcao(sc, 4);
+        String intensidade;
+
+        switch (escolhaIntensidade) {
+            case 1:
+                intensidade = "Acessível";
+                break;
+            case 2:
+                intensidade = "Moderado";
+                break;
+            case 3:
+                intensidade = "Desafiante";
+                break;
+            case 4:
+                intensidade = "Intensivo";
+                break;
+        }
+
+        // Criação do tipo de aula
+        System.out.println();
+        TipoAula tipoAula = new TipoAula(nomeAula, descricaoBreve, intensidade);
+
+        // Adicionar o tipo de aula ao arraylist dos tipos de aula
+        ginasio.getTipoAulas().add(tipoAula);
     }
 }
