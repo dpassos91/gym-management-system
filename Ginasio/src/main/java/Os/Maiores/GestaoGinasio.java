@@ -23,6 +23,7 @@ public class GestaoGinasio {
     public ArrayList<Aula> aulas;
     public ArrayList<Subscricao> subs;
     public ArrayList<Horario> horarios;
+    public ArrayList<TipoAula> tipoAulas;
     Utilizador utilizadorActual = null;
 
     public GestaoGinasio() {
@@ -30,6 +31,7 @@ public class GestaoGinasio {
         this.aulas = new ArrayList<>();
         this.subs = new ArrayList<>();
         this.horarios = new ArrayList<>();
+        this.tipoAulas = new ArrayList<>();
         inicializarSubscricoes();
         inicializarUtilizadores();
         inicializarAulas();
@@ -178,5 +180,9 @@ public class GestaoGinasio {
 
     public ArrayList<Horario> getHorarios() {
         return horarios;
+    }
+
+    public ArrayList<TipoAula> getTipoAulas() {
+        return tipoAulas;
     }
 }
