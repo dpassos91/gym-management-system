@@ -297,9 +297,10 @@ public class Recepcionista extends Utilizador {
         System.out.println("1. Alterar subscrição de aluno");
         System.out.println("2. Alterar username de aluno");
         System.out.println("3. Cancelar conta de aluno");
+        System.out.println("4. Voltar atrás");
         System.out.print("Escolha uma opção: ");
 
-        int opcao = leOpcao(sc, 3);
+        int opcao = leOpcao(sc, 4);
 
         switch (opcao) {
             case 1:
@@ -313,6 +314,10 @@ public class Recepcionista extends Utilizador {
             case 3:
                 GestaoGinasio.clearScreen();
                 cancelarContaAluno();
+                break;
+            case 4:
+                GestaoGinasio.clearScreen();
+                menuRecepcionistaMenuGestaoUtilizadores();
                 break;
         }
     }
