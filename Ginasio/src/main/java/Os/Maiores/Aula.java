@@ -45,7 +45,6 @@ public class Aula {
         return false; // Falha na inscrição
     }
 
-
     public Horario getHorario() {
         return horario;
     }
@@ -59,7 +58,10 @@ public class Aula {
     }
 
     public void inicializarAulas() {
+    }
 
+    public void setLimiteParticipantes(int limiteParticipantes) {
+        this.limiteParticipantes = limiteParticipantes;
     }
 
     // Mét0do para adicionar aluno
@@ -78,7 +80,6 @@ public class Aula {
     }
 
     public void menuAula() {
-
     }
 
     @Override
