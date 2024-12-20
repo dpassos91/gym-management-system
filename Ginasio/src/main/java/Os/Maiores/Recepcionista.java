@@ -364,6 +364,7 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para alterar username
     public void alterarUsernameAluno() {
+        listarAlunos();
         System.out.print("Digite o ID do aluno cujo username deseja alterar: ");
         String alunoID = sc.nextLine();
 
