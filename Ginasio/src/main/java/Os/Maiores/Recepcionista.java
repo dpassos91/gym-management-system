@@ -261,6 +261,7 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para listar alunos por NIF
     public void listarAlunosNIF() {
+        listarAlunos();
         System.out.print("Digite o NIF do aluno: ");
 
         String NIF = sc.nextLine();
