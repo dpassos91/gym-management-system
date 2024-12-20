@@ -39,7 +39,7 @@ public class Horario {
         return dataFim;
     }
 
-    public void setDiaSemana() {
+    public void setDiaSemana(DayOfWeek diaSemana) {
         this.diaSemana = diaSemana;
     }
 
@@ -68,6 +68,5 @@ public class Horario {
                 ", dataInicio=" + dataInicio +
                 ", dataFim=" + dataFim +
                 '}';
-
     }
 }
