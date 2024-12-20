@@ -231,7 +231,7 @@ public class Recepcionista extends Utilizador {
 
     // Mét0d0 para listar alunos por nome
     public void listarAlunosNome() {
-
+        listarAlunos();
         System.out.print("Digite o nome do aluno: ");
 
         String nome = sc.nextLine();
