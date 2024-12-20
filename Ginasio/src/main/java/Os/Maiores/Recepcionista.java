@@ -552,6 +552,7 @@ public class Recepcionista extends Utilizador {
 
     // Mét0d0 para alterar password de outros utilizadores
     public void alterarPasswordUtilizadores() {
+        listarAlunos();
         System.out.print("Digite o username do utilizador cuja conta deseja alterar a password: ");
         String username = sc.nextLine();
 
