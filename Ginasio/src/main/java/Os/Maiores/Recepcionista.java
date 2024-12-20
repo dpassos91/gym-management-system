@@ -324,6 +324,7 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para alterar subscrição
     public void alterarSubscricao() {
+        listarAlunos();
         System.out.print("Digite o ID do aluno cuja subscrição deseja alterar: ");
         String alunoID = sc.nextLine();
 
@@ -364,6 +365,7 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para alterar username
     public void alterarUsernameAluno() {
+        listarAlunos();
         System.out.print("Digite o ID do aluno cujo username deseja alterar: ");
         String alunoID = sc.nextLine();
 
@@ -550,6 +552,7 @@ public class Recepcionista extends Utilizador {
 
     // Mét0d0 para alterar password de outros utilizadores
     public void alterarPasswordUtilizadores() {
+        listarAlunos();
         System.out.print("Digite o username do utilizador cuja conta deseja alterar a password: ");
         String username = sc.nextLine();
 
