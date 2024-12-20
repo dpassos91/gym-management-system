@@ -400,6 +400,7 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para cancelar conta de aluno
     public void cancelarContaAluno() {
+        listarAlunos();
         System.out.print("Digite o username do aluno cuja conta deseja cancelar: ");
         String username = sc.nextLine();
 
