@@ -7,6 +7,7 @@ import java.util.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Recepcionista extends Utilizador {
     protected GestaoGinasio ginasio;
@@ -673,22 +674,57 @@ public class Recepcionista extends Utilizador {
         System.out.println("- Atribuir um professor a cada aula");
         System.out.println("- Definir o limite de participantes de cada aula");
 
-        criarHorario();
-        criarTipoAula();
+        // Criar horário
+        Horario horario = criarHorario();
+        if (horario == null) {
+            System.out.println("Criação de horário falhou. Retornando ao menu anterior.");
+            return;
+        }
+
+        //Adiciona o horário à lista de horários após a verificação
+        ginasio.getHorarios().add(horario);
+
+        // Criar o tipo de aula
+        TipoAula tipoAula = criarTipoAula();
+
+        // Adicionar o tipo de aula ao arraylist dos tipos de aula
+        ginasio.getTipoAulas().add(tipoAula);
+
+        // Associar um professor a cada aula
+        String professorId = associarProfessor(horario);
+        if (professorId == null) {
+            System.out.println("Não foi possível associar um professor à aula.");
+            return;
+        }
+
+        // Define o limite de participantes
+        System.out.println();
+        System.out.println("As aulas têm um mínimo de 10 participantes e um máximo de 30 participantes.");
+        int limiteParticipantes;
+        do {
+            System.out.print("Defina o limite de participantes desta aula (10-30): ");
+            while (!sc.hasNextInt()) {
+                System.out.println("Isso não é um número válido. Por favor, insira um número.");
+                sc.next(); // Limpa a entrada incorreta do scanner
+            }
+            limiteParticipantes = sc.nextInt();
+            if (limiteParticipantes < 10 || limiteParticipantes > 30) {
+                System.out.println("Por favor, insira um número entre 10 e 30.");
+            }
+        } while (limiteParticipantes < 10 || limiteParticipantes > 30);
+
+        // Criar aula
+        ginasio.getAulas().add(new Aula(ginasio, horario, tipoAula, associarProfessor(horario),limiteParticipantes));
     }
 
-    public void criarHorario() {
+    public Horario criarHorario() {
         // Escolha de dia
         System.out.println();
         System.out.println("HORÁRIO");
         System.out.println();
         System.out.println("Em que dia da semana se vai realizar a aula?");
-        System.out.println("1. Segunda-feira");
-        System.out.println("2. Terça-feira");
-        System.out.println("3. Quarta-feira");
-        System.out.println("4. Quinta-feira");
-        System.out.println("5. Sexta-feira");
-        System.out.println("6. Sábado");
+        System.out.println("1. Segunda-feira | 2. Terça-feira | 3. Quarta-feira");
+        System.out.println("4. Quinta-feira | 5. Sexta-feira | 6. Sábado");
         System.out.println("7. Domingo");
         System.out.println("8. Voltar atrás");
         System.out.print("Escolha uma opção: ");
@@ -820,12 +856,11 @@ public class Recepcionista extends Utilizador {
         // Criação de horario
         System.out.println();
         Horario horario = new Horario(dia, horaInicio, horaFim, dataInicio, dataFim);
-
-        // Adicionar horário ao arraylist de horários
-        ginasio.getHorarios().add(horario);
+        System.out.println("Horário criado com sucesso.");
+        return horario; // Retorna o objeto Horario criado
     }
 
-    public void criarTipoAula() {
+    public TipoAula criarTipoAula() {
         System.out.println();
         System.out.println("TIPO DE AULA");
         System.out.println();
@@ -862,11 +897,60 @@ public class Recepcionista extends Utilizador {
                 break;
         }
 
-        // Criação do tipo de aula
+        // Criação e retorno do tipo de aula
         System.out.println();
-        TipoAula tipoAula = new TipoAula(nomeAula, descricaoBreve, intensidade);
+        return new TipoAula(nomeAula, descricaoBreve, intensidade);
+    }
 
-        // Adicionar o tipo de aula ao arraylist dos tipos de aula
-        ginasio.getTipoAulas().add(tipoAula);
+    public String associarProfessor(Horario novoHorario) {
+        List<Professor> professoresDisponiveis = new ArrayList<>();
+
+        // Verifica disponibilidade dos professores
+        for (Utilizador usuario : ginasio.getUtilizadores().values()) {
+            if (usuario instanceof Professor) {
+                Professor professor = (Professor) usuario;
+                boolean disponivel = true; // Assume que o professor está disponível
+
+                // Verifica conflito de horários com as aulas já agendadas
+                for (Aula aula : ginasio.getAulas()) {
+                    if (aula.getProfessor().getID().equals(professor.getID()) && horariosConflitam(aula.getHorario(), novoHorario)) {
+                        disponivel = false;
+                        break;
+                    }
+                }
+
+                if (disponivel) {
+                    professoresDisponiveis.add(professor);
+                }
+            }
+        }
+
+        // Listar e escolher o professor
+        if (!professoresDisponiveis.isEmpty()) {
+            System.out.println("Professores disponíveis:");
+            for (Professor professor : professoresDisponiveis) {
+                System.out.println("ID: " + professor.getID() + " - Nome: " + professor.getNome());
+            }
+
+            System.out.print("Digite o ID do professor escolhido: ");
+            String profID = sc.next();
+
+            for (Professor professor : professoresDisponiveis) {
+                if (professor.getId().equals(profID)) {
+                    System.out.println("Professor " + professor.getNome() + " foi associado à aula no horário definido.");
+                    return profID;
+                }
+            }
+            System.out.println("ID inválido ou professor não está disponível.");
+        } else {
+            System.out.println("Não há professores disponíveis para o horário escolhido.");
+        }
+
+        return null;
+    }
+
+    private boolean horariosConflitam(Horario h1, Horario h2) {
+        if (h1.getDiaSemana() != h2.getDiaSemana()) return false;
+        return !h1.getHoraFim().isBefore(h2.getHoraInicio()) && !h1.getHoraInicio().isAfter(h2.getHoraFim());
     }
 }

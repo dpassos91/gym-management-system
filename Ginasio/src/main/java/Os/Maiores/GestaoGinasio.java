@@ -146,7 +146,7 @@ public class GestaoGinasio {
         if (utilizadorActual != null) {
             System.out.println("Logout efetuado com sucesso. Até breve, " + utilizadorActual.getNome() + "!");
 //            logger.info("Logout: --> User: " + username);
-            utilizadorActual = null;
+            //utilizadorActual = null;
         }
 
     }
