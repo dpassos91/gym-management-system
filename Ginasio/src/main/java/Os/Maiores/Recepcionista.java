@@ -708,8 +708,10 @@ public class Recepcionista extends Utilizador {
         System.out.print("Defina a hora do ínicio da aula: ");
         int inicioAula = sc.nextInt();
 
+        //TODO
         // DÚVIDA
         // Valerá a pena permitir a definição de de minutos de início e fim de aula ou assumimos sempre como 0?
+        // Filipe: Vinha perguntar se não daria para que a hora de início fosse inserida como HH:MM? Acho que ficaria mais completo.
 
         // Loop até que a hora de início seja válida
         while (inicioAula < 7 || inicioAula > 21) {
@@ -732,7 +734,7 @@ public class Recepcionista extends Utilizador {
             if (fimAula < inicioAula) {
                 System.out.println("A hora de fim não pode ser posterior à hora de início.");
                 System.out.print("Por favor, insira uma hora de final válida: ");
-                fimAula = sc.nextInt();
+                fimAula = new VerificadorInputs().verificaInputInt(sc);
             }
             if ((fimAula - inicioAula) > 1) {
                 System.out.println("As aulas não podem exceder os 60 minutos de duração.");
@@ -800,7 +802,16 @@ public class Recepcionista extends Utilizador {
         // Escolha de dia de fim
         System.out.println();
         System.out.print("Escolha um dia para o final da aula: ");
+
+
         int diaFinalAula = sc.nextInt();
+
+//        do{
+//            diaFinalAula = sc.nextInt();
+//            if(diaFinalAula < 1 || diaFinalAula > 31){
+//                System.out.println("MENSAGEM TEMP");
+//            }
+//        }while(diaFinalAula < 1 || diaFinalAula > 31);
 
         while (diaFinalAula < 1 || diaFinalAula > 31) {
             System.out.println("O dia escolhido não existe");
@@ -812,7 +823,7 @@ public class Recepcionista extends Utilizador {
         LocalDate dataFim = LocalDate.of(2024, mesFinalAula, diaFinalAula);
 
         // Verificação final antes de criar o horário
-        if (dataFim.isBefore(dataInicio)) {
+        if (!(dataFim.isAfter(dataInicio))) {
             System.out.println("Data de fim não pode ser anterior à data de início.");
             return;
         }
@@ -869,4 +880,6 @@ public class Recepcionista extends Utilizador {
         // Adicionar o tipo de aula ao arraylist dos tipos de aula
         ginasio.getTipoAulas().add(tipoAula);
     }
+
+
 }

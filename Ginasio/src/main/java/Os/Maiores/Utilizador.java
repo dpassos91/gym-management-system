@@ -78,7 +78,7 @@ public abstract class Utilizador {
         int opcao = 0;
         while (true) {
             try {
-                opcao = sc.nextInt();
+                opcao = new VerificadorInputs().verificaInputInt(sc);
                 sc.nextLine();  // Limpa buffer de entrada após ler o número
                 if (opcao >= 1 && opcao <= maxOpcao) {
                     return opcao;

@@ -148,7 +148,6 @@ public class GestaoGinasio {
 //            logger.info("Logout: --> User: " + username);
             utilizadorActual = null;
         }
-
     }
 
     public static void clearScreen() {
