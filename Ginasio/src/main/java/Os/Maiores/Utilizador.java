@@ -30,7 +30,7 @@ public abstract class Utilizador {
 
     public Utilizador(JSONObject jsonObject, Scanner sc){
         this.username = jsonObject.getString("username");
-        this.password = jsonObject.getString("utilizador");
+        this.password = jsonObject.getString("password");
         this.tipo = jsonObject.getString("tipo");
         this.nome = jsonObject.getString("nome");
         this.NIF = jsonObject.getInt("NIF");

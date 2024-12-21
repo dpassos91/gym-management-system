@@ -9,11 +9,11 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 public class LeitorFicheiros {
-    private final Logger log = LogManager.getLogger(LeitorFicheiros.class);
+    private final Logger log = LogManager.getLogger("LoggerGinasio");
 
     public File readFile(String filePath) {
         final String DATAPATH = "files//";
-        File file = new File(DATAPATH +filePath);
+        File file = new File(DATAPATH + filePath);
 
         if (!file.exists()) {
             boolean createdFile;
@@ -37,7 +37,8 @@ public class LeitorFicheiros {
                 log.info("Ficheiro de estudantes vazio. Criado: {}", filePath);
             }
         }
-
+        log.info("Ficheiro de alunos lido com sucesso. A criar alunos...");
         return file;
+
     }
 }
