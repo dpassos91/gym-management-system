@@ -1,5 +1,8 @@
 package Os.Maiores;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -9,9 +12,14 @@ import java.util.Scanner;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class GestaoGinasio {
+    //TODO
+    // corrigir nomes pra PT e usar ficheiros de properties
 
+    private final String STUDENTS_FILE_PATH = "students.json";
     static final Logger logger =
             LogManager.getLogger("LoggerGinasio");
 
@@ -45,33 +53,65 @@ public class GestaoGinasio {
         utilizadores.put(utilizador.getUsername(), utilizador);
     }
 
-    public void inicializarUtilizadores() {
+    //TODO
+    // Verificar privacidade dos métodos de inicialização de cenas abaixo
+
+    private void inicializarUtilizadores() {
+        lerAlunos();
+
         adicionarUtilizador(new Recepcionista("baratheon", "123", "recep", "Diogo", "09876", this, sc));
         adicionarUtilizador(new Professor("anocas", "456", "prof", "Ana", "12345", sc));
-        adicionarUtilizador(new Aluno("camilo", "789", "aluno", "Camilo", "23456", subs.get(0), sc));
+//        adicionarUtilizador(new Aluno("camilo", "789", "aluno", "Camilo", "23456", subs.get(0), sc));
         adicionarUtilizador(new Recepcionista("sousa", "432", "recep", "Sofia", "11111", this, sc));
         adicionarUtilizador(new Professor("matos", "321", "prof", "Miguel", "22222", sc));
-        adicionarUtilizador(new Aluno("freitas", "210", "aluno", "Felipe", "33333", subs.get(1), sc));
+//        adicionarUtilizador(new Aluno("freitas", "210", "aluno", "Felipe", "33333", subs.get(1), sc));
         adicionarUtilizador(new Recepcionista("dias", "654", "recep", "Diana", "44444", this, sc));
         adicionarUtilizador(new Professor("silva", "987", "prof", "Simão", "55555", sc));
-        adicionarUtilizador(new Aluno("melo", "876", "aluno", "Mariana", "66666", subs.get(0), sc));
+//        adicionarUtilizador(new Aluno("melo", "876", "aluno", "Mariana", "66666", subs.get(0), sc));
         adicionarUtilizador(new Recepcionista("lima", "765", "recep", "Luís", "77777", this, sc));
         adicionarUtilizador(new Professor("costa", "654", "prof", "Clara", "88888", sc));
-        adicionarUtilizador(new Aluno("pinto", "543", "aluno", "Paulo", "99999", subs.get(1), sc));
+//        adicionarUtilizador(new Aluno("pinto", "543", "aluno", "Paulo", "99999", subs.get(1), sc));
         adicionarUtilizador(new Recepcionista("nunes", "321", "recep", "Nuno", "10101", this, sc));
         adicionarUtilizador(new Professor("rocha", "210", "prof", "Rita", "20202", sc));
-        adicionarUtilizador(new Aluno("correia", "109", "aluno", "Carlos", "30303", subs.get(0), sc));
+//        adicionarUtilizador(new Aluno("correia", "109", "aluno", "Carlos", "30303", subs.get(0), sc));
         adicionarUtilizador(new Recepcionista("luz", "098", "recep", "Laura", "40404", this, sc));
         adicionarUtilizador(new Professor("mendes", "987", "prof", "Marco", "50505", sc));
-        adicionarUtilizador(new Aluno("lopes", "876", "aluno", "Lara", "60606", subs.get(1), sc));
+//        adicionarUtilizador(new Aluno("lopes", "876", "aluno", "Lara", "60606", subs.get(1), sc));
         adicionarUtilizador(new Recepcionista("santos", "765", "recep", "Sérgio", "70707", this, sc));
         adicionarUtilizador(new Professor("ferreira", "654", "prof", "Fábio", "80808", sc));
-        adicionarUtilizador(new Aluno("oliveira", "543", "aluno", "Olivia", "90909", subs.get(0), sc));
+//        adicionarUtilizador(new Aluno("oliveira", "543", "aluno", "Olivia", "90909", subs.get(0), sc));
         adicionarUtilizador(new Recepcionista("ribeiro", "432", "recep", "Ricardo", "11211", this, sc));
         adicionarUtilizador(new Professor("cardoso", "321", "prof", "Carla", "21312", sc));
     }
 
-    public void inicializarAulas() {
+    private void lerAlunos() {
+        File ficheiro = new LeitorFicheiros().readFile(STUDENTS_FILE_PATH);
+
+        JSONArray jsonArray;
+
+        try {
+            // Lê todo o conteúdo do arquivo como uma String
+            String jsonString = Files.readString(ficheiro.toPath());
+            // Converte a String para JSONArray
+            jsonArray = new JSONArray(jsonString);
+        } catch (IOException e) {
+            logger.error("Erro ao ler o arquivo: {}", e.getMessage());
+            throw new RuntimeException(e);
+        }
+
+        System.out.println("Tamanho do Json array: "+jsonArray.length());
+        if(!jsonArray.isEmpty()){
+            jsonArray.forEach(jsonObject -> {
+                if (jsonObject instanceof JSONObject alunoJsonObject) {
+                    Subscricao subscricao = new Subscricao(alunoJsonObject.getJSONObject("subscricao"));
+                    Utilizador utilizador = new Aluno(alunoJsonObject, subscricao, sc);
+                    adicionarUtilizador(utilizador);
+                }
+            });
+        }
+    }
+
+    private void inicializarAulas() {
         Horario horario = new Horario(DayOfWeek.MONDAY, LocalTime.of(17, 0), LocalTime.of(18, 0), LocalDate.of(2024, 1, 1),
                 LocalDate.of(2025, 12, 31));
         TipoAula aulaYoga = new TipoAula("Yoga", "Yoga para iniciantes", "Acessível");
@@ -81,7 +121,7 @@ public class GestaoGinasio {
         aulas.add(new Aula(this, horario, aulaPilates, "P002", 18));
     }
 
-    public void inicializarSubscricoes() {
+    private void inicializarSubscricoes() {
         subs.add(new SubLivreTransito());
         subs.add(new SubRegular());
         subs.add(new SubOffPeak());
@@ -173,7 +213,7 @@ public class GestaoGinasio {
         return subs;
     }
 
-    public ArrayList<Aula> getAulas(){
+    public ArrayList<Aula> getAulas() {
         return aulas;
     }
 
@@ -184,4 +224,6 @@ public class GestaoGinasio {
     public ArrayList<TipoAula> getTipoAulas() {
         return tipoAulas;
     }
+
+
 }
