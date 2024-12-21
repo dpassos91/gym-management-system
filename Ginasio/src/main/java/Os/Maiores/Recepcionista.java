@@ -1,5 +1,7 @@
 package Os.Maiores;
 
+import org.json.JSONObject;
+
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -13,7 +15,13 @@ public class Recepcionista extends Utilizador {
 
     public Recepcionista(String username, String password, String tipo, String nome, String NIF, GestaoGinasio ginasio, Scanner sc) {
         super(username, password, tipo, nome, NIF, sc);
+        //TODO
+        // Verificar no código todo a necessidade de utilização de objecto macro ginasio
         this.ginasio = ginasio;
+    }
+
+    public Recepcionista(JSONObject jsonObject, Scanner sc){
+        super(jsonObject, sc);
     }
 
     // Mét0do de Menu de Recepcionista
@@ -729,6 +737,7 @@ public class Recepcionista extends Utilizador {
         System.out.print("Por favor, defina hora do final da aula: ");
         int fimAula = sc.nextInt();
 
+
         // Verificação para duração máxima da aula + verificação que aula não pode acabar antes de ter começado
         while (fimAula < inicioAula || (fimAula - inicioAula) > 1) {
             if (fimAula < inicioAula) {
@@ -743,9 +752,14 @@ public class Recepcionista extends Utilizador {
             }
         }
 
+        //TODO
+        // Designar uma regra que diz que as aulas devem começar às horas certas, 09h00, 13h00, etc
+        // LocalTime horaFim = LocalTime.of(inicioAula,0).plusHours(1L); - O "L" representa long porque o plusHours é long.
+
         // Parâmetro LocalTime fimAula
         LocalTime horaFim = LocalTime.of(fimAula, 0);
 
+        //TODO
         // DÚVIDA
         // A mesma questão para os minutos do fim. Da forma como está implementado neste momento apenas assume aulas de 1h.
 

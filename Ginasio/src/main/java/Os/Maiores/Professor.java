@@ -1,5 +1,7 @@
 package Os.Maiores;
 
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -7,12 +9,18 @@ import java.util.Scanner;
 
 public class Professor extends Utilizador {
     double salarioBase;
+    //TODO
+    // USAR BIGDECIMAL em vez de double, permite usar com exatidão duas casas decimais
     //double premio = nº de alunos * 0.50;
 
     public Professor(String username, String password, String tipo, String nome, String NIF, Scanner sc) {
         super(username, password, tipo, nome, NIF, sc);
         salarioBase = 2400.00;
+    }
 
+    public Professor(JSONObject jsonObject, Scanner sc){
+        super(jsonObject, sc);
+        this.salarioBase = 2400d;
     }
 
     protected void menuProfessor(GestaoGinasio ginasio) {

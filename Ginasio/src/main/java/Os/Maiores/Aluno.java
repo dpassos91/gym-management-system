@@ -1,5 +1,7 @@
 package Os.Maiores;
 
+import org.json.JSONObject;
+
 import java.util.Scanner;
 
 public class Aluno extends Utilizador {
@@ -7,6 +9,11 @@ public class Aluno extends Utilizador {
 
     public Aluno(String username, String password, String tipo, String nome, String NIF, Subscricao subscricao, Scanner sc) {
         super(username, password, tipo, nome, NIF, sc);
+        this.subscricao = subscricao;
+    }
+
+    public Aluno(JSONObject jsonObject, Subscricao subscricao, Scanner sc){
+        super(jsonObject, sc);
         this.subscricao = subscricao;
     }
 
