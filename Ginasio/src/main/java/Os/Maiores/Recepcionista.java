@@ -690,7 +690,8 @@ public class Recepcionista extends Utilizador {
         // Adicionar o tipo de aula ao arraylist dos tipos de aula
         ginasio.getTipoAulas().add(tipoAula);
 
-        // Associar um professor a cada aula
+        // Associar um professor a cada aula                                       // ORDENAR PROFS ALFABETICAMENTE
+                                                                                    // ESTÁ A PEDIR DUAS VEZES O PROFESSOR
         String professorId = associarProfessor(horario);
         if (professorId == null) {
             System.out.println("Não foi possível associar um professor à aula.");
@@ -850,7 +851,7 @@ public class Recepcionista extends Utilizador {
         // Verificação final antes de criar o horário
         if (dataFim.isBefore(dataInicio)) {
             System.out.println("Data de fim não pode ser anterior à data de início.");
-            return;
+            //return;
         }
 
         // Criação de horario
@@ -861,17 +862,18 @@ public class Recepcionista extends Utilizador {
     }
 
     public TipoAula criarTipoAula() {
+        sc.nextLine();
         System.out.println();
         System.out.println("TIPO DE AULA");
         System.out.println();
         System.out.print("Defina o nome da Aula: ");
-        String nomeAula = sc.next();
+        String nomeAula = sc.nextLine();
 
         // LIMITAR TIPOS DE AULA?
 
         System.out.println();
         System.out.print("Adicione uma descrição breve da aula: ");
-        String descricaoBreve = sc.next();
+        String descricaoBreve = sc.nextLine();
 
         System.out.println();
         System.out.println("Graus de intensidade de aula");
@@ -936,7 +938,7 @@ public class Recepcionista extends Utilizador {
             String profID = sc.next();
 
             for (Professor professor : professoresDisponiveis) {
-                if (professor.getId().equals(profID)) {
+                if (professor.getID().equals(profID)) {
                     System.out.println("Professor " + professor.getNome() + " foi associado à aula no horário definido.");
                     return profID;
                 }
