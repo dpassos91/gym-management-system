@@ -657,7 +657,7 @@ public class Recepcionista extends Utilizador {
                 break;
             case 2:
                 GestaoGinasio.clearScreen();
-                //cancelarAula();
+                cancelarAula();
                 break;
             case 3:
                 GestaoGinasio.clearScreen();
@@ -1009,5 +1009,30 @@ public class Recepcionista extends Utilizador {
     private boolean horariosConflitam(Horario h1, Horario h2) {
         if (h1.getDiaSemana() != h2.getDiaSemana()) return false;
         return !h1.getHoraFim().isBefore(h2.getHoraInicio()) && !h1.getHoraInicio().isAfter(h2.getHoraFim());
+    }
+
+    public void cancelarAula () {
+        consultaGeralAulas(ginasio);
+        System.out.println();
+
+        // Solicitar aula escolhida
+        String aulaID;
+        boolean aulaSelecionada = false;
+        while (!aulaSelecionada) {
+            System.out.print("Digite o ID da aula que deseja cancelar: ");
+            aulaID = sc.next();
+
+            for (Aula aula : ginasio.getAulas()) {
+                if (aula.getIDAula().equals(aulaID)) {
+                    ginasio.getAulas().remove(aula);
+                    System.out.println("Aula removida com sucesso!");
+                    aulaSelecionada = true;
+                }
+
+                if (!aulaSelecionada) {
+                    System.out.println("ID de aula inválido. Por favor, tente novamente.");
+                }
+            }
+        }
     }
 }

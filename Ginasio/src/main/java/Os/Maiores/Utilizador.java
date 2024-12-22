@@ -121,7 +121,7 @@ public abstract class Utilizador {
     // Mét0do para consulta geral de aulas
     public void consultaGeralAulas(GestaoGinasio ginasio) {
         for (Aula aula : ginasio.aulas) {
-            System.out.println(aula);
+            System.out.println("Consulta geral de aulas");
             System.out.println(aula.toString());
         }
     }

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class Aula {
     private static int contadorID = 0; // Contador estático para gerar IDs únicos automaticamente
-    private int idAula; // ID único para cada aula
+    private String idAula; // ID único para cada aula
     public Horario horario;
     public Professor professor;
     public TipoAula tipoAula;
@@ -13,7 +13,6 @@ public class Aula {
     private GestaoGinasio gestaoGinasio;
 
     public Aula(GestaoGinasio gestaoGinasio, Horario horario, TipoAula tipoAula, String IDProf, int limiteParticipantes) {
-        this.idAula = ++contadorID; // Incrementa o contador e atribui o novo ID
         this.horario = horario;
 
         Utilizador utilizador = gestaoGinasio.encontrarUtilizadorPorID(IDProf);
@@ -27,6 +26,12 @@ public class Aula {
         this.limiteParticipantes = limiteParticipantes;
         this.alunosInscritos = new ArrayList<>();
         this.gestaoGinasio = gestaoGinasio;
+        this.idAula = gerarIdAula();
+    }
+
+    private String gerarIdAula() {
+        contadorID++; // Incrementa o contador a cada nova instância
+        return String.format("L%03d", contadorID);
     }
 
     public boolean inscreverAluno(String ID) {
@@ -57,6 +62,10 @@ public class Aula {
         return limiteParticipantes;
     }
 
+    public String getIDAula() {
+        return idAula;
+    }
+
     public void inicializarAulas() {
     }
 
@@ -84,7 +93,8 @@ public class Aula {
 
     @Override
     public String toString() {
-        return String.format("Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
+        return String.format("ID: %s, Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
+                getIDAula(),
                 tipoAula.getNomeAula(),
                 horario.getDiaSemana(),
                 horario.getHoraInicio(),
