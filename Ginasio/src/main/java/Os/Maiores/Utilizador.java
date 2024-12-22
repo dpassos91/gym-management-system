@@ -92,12 +92,37 @@ public abstract class Utilizador {
         }
     }
 
+    // Mét0do para ler e validar horas
+    public int leHoraAula(Scanner sc) {
+        int hora = 0;
+        boolean entradaValida = false;
+
+        while (!entradaValida) {
+            try {
+                hora = sc.nextInt();  // Tenta ler a entrada como um inteiro
+                if (hora >= 7 && hora <= 21) {
+                    entradaValida = true;  // A entrada é válida, sai do loop
+                } else {
+                    // A hora está fora do intervalo permitido
+                    System.out.println("Hora escolhida inválida! As aulas devem começar entre as 7h e as 21h.");
+                    System.out.print("Por favor, insira uma hora de início válida: ");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Entrada inválida.");
+                sc.next();  // Consome a entrada incorreta para limpar o buffer
+                System.out.print("Por favor, insira uma hora de início válida: ");
+            }
+        }
+        return hora;
+    }
+
+    // Mét0do para ler e validar minutos
+
     // Mét0do para consulta geral de aulas
     public void consultaGeralAulas(GestaoGinasio ginasio) {
         for (Aula aula : ginasio.aulas) {
-            System.out.println("Nome" + aula);
+            System.out.println(aula);
         }
-
     }
 
     // Mét0do para alteração de própria password
