@@ -104,13 +104,13 @@ public abstract class Utilizador {
                     entradaValida = true;  // A entrada é válida, sai do loop
                 } else {
                     // A hora está fora do intervalo permitido
-                    System.out.println("Hora escolhida inválida! As aulas devem começar entre as 7h e as 21h.");
-                    System.out.print("Por favor, insira uma hora de início válida: ");
+                    System.out.println("Hora escolhida inválida! As aulas ocorrem entre as 7h e as 21h.");
+                    System.out.print("Por favor, insira uma hora válida: ");
                 }
             } catch (InputMismatchException e) {
                 System.out.println("Entrada inválida.");
                 sc.next();  // Consome a entrada incorreta para limpar o buffer
-                System.out.print("Por favor, insira uma hora de início válida: ");
+                System.out.print("Por favor, insira uma hora válida: ");
             }
         }
         return hora;
@@ -122,6 +122,7 @@ public abstract class Utilizador {
     public void consultaGeralAulas(GestaoGinasio ginasio) {
         for (Aula aula : ginasio.aulas) {
             System.out.println(aula);
+            System.out.println(aula.toString());
         }
     }
 

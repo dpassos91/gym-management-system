@@ -733,7 +733,7 @@ public class Recepcionista extends Utilizador {
         } while (limiteParticipantes < 10 || limiteParticipantes > 30);
 
         // Criar aula
-        ginasio.getAulas().add(new Aula(ginasio, horario, tipoAula, professorID ,limiteParticipantes));
+        ginasio.getAulas().add(new Aula(ginasio, horario, tipoAula, professorID , limiteParticipantes));
 
         System.out.println();
         System.out.print("Aula criada com sucesso!");
