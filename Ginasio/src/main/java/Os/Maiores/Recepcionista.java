@@ -16,6 +16,8 @@ public class Recepcionista extends Utilizador {
         super(username, password, tipo, nome, NIF, sc);
         this.ginasio = ginasio;
     }
+    //TODO
+    // Verificar no código t0do a necessidade de utilização de objecto macro ginasio
 
     // Mét0do EXPERIMENTAL para consulta de aulas mediante a classe
     @Override
@@ -25,7 +27,7 @@ public class Recepcionista extends Utilizador {
             System.out.println(aula.toString());
             System.out.print("Alunos Inscritos: ");
             System.out.println();
-            for (Aluno aluno : aula.getAlunosInscritos()) {
+            for (Aluno aluno : aula.getAlunosInscritos(ginasio.utilizadorActual)) {
                 System.out.print(aluno.getNome() + ", ");
             }
             System.out.println();  // Nova linha após listar alunos
@@ -751,6 +753,14 @@ public class Recepcionista extends Utilizador {
         System.out.println();
         System.out.print("Aula criada com sucesso!");
     }
+
+    //TODO
+    // Designar uma regra que diz que as aulas devem começar às horas certas, 09h00, 13h00, etc
+    // LocalTime horaFim = LocalTime.of(inicioAula,0).plusHours(1L); - O "L" representa long porque o plusHours é long.
+
+    //TODO
+    // DÚVIDA
+    // A mesma questão para os minutos do fim. Da forma como está implementado neste momento apenas assume aulas de 1h.
 
     // Mét0do complementar para criar horario (parâmetro de aula)
     public Horario criarHorario() {

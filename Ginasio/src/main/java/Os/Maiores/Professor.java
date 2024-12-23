@@ -1,19 +1,29 @@
 package Os.Maiores;
 
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Scanner;
 
-    public class Professor extends Utilizador {
+public class Professor extends Utilizador {
     double salarioBase;
     protected GestaoGinasio ginasio;
+
+    //TODO
+    // USAR BIGDECIMAL em vez de double, permite usar com exatidão duas casas decimais
     //double premio = nº de alunos * 0.50;
 
     public Professor(String username, String password, String tipo, String nome, String NIF, GestaoGinasio ginasio, Scanner sc) {
         super(username, password, tipo, nome, NIF, sc);
         salarioBase = 2400.00;
         this.ginasio = ginasio;
+    }
+
+    public Professor(JSONObject jsonObject, Scanner sc) {
+        super(jsonObject, sc);
+        this.salarioBase = 2400d;
     }
 
     // Mét0do EXPERIMENTAL para consulta de aulas mediante a classe
@@ -24,7 +34,7 @@ import java.util.Scanner;
             System.out.println(aula.toString());
             System.out.print("Alunos Inscritos: ");
             System.out.println();
-            for (Aluno aluno : aula.getAlunosInscritos()) {
+            for (Aluno aluno : aula.getAlunosInscritos(ginasio.utilizadorActual)) {
                 System.out.print(aluno.getNome() + ", ");
             }
             System.out.println();  // Nova linha após listar alunos

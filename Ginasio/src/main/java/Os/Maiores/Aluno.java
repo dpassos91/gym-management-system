@@ -1,5 +1,7 @@
 package Os.Maiores;
 
+import org.json.JSONObject;
+
 import java.time.format.TextStyle;
 import java.util.List;
 import java.util.Locale;
@@ -13,6 +15,12 @@ public class Aluno extends Utilizador {
 
     public Aluno(String username, String password, String tipo, String nome, String NIF, Subscricao subscricao, GestaoGinasio ginasio ,Scanner sc) {
         super(username, password, tipo, nome, NIF, sc);
+        this.subscricao = subscricao;
+        this.ginasio = ginasio;
+    }
+
+    public Aluno(JSONObject jsonObject, Subscricao subscricao, GestaoGinasio ginasio, Scanner sc){
+        super(jsonObject, sc);
         this.subscricao = subscricao;
         this.ginasio = ginasio;
     }
@@ -42,7 +50,7 @@ public class Aluno extends Utilizador {
                 formatarDiaSemana(aula.getHorario().getDiaSemana().getDisplayName(TextStyle.FULL, new Locale("pt", "PT"))),
                 aula.getHorario().getHoraInicio(),
                 aula.getHorario().getHoraFim(),
-                aula.getLimiteParticipantes() - aula.getAlunosInscritos().size(),
+                aula.getLimiteParticipantes(), //- aula.getAlunosInscritos(ginasio.utilizadorActual).size(),
                 aula.getProfessor().getNome(),
                 aula.getTipoAula().getDescricaoAula(),
                 aula.getTipoAula().getIntensidadeAula());
