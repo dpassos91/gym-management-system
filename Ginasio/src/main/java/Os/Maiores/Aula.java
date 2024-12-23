@@ -99,12 +99,13 @@ public class Aula {
 
     @Override
     public String toString() {
-        return String.format("Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
+        return String.format("ID: %s, Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
+                getIDAula(),
                 tipoAula.getNomeAula(),
                 horario.getDiaSemana(),
                 horario.getHoraInicio(),
                 horario.getHoraFim(),
-                getLimiteParticipantes(),
+                getLimiteParticipantes() - alunosInscritos.size(),
                 professor.getNome(),
                 tipoAula.getDescricaoAula(),
                 tipoAula.getIntensidadeAula());

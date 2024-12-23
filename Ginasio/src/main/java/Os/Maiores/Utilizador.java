@@ -115,15 +115,15 @@ public abstract class Utilizador {
     // POR IMPLEMENTAR
 
     // Mét0do para consulta geral de aulas
-    protected void consultaGeralAulas(GestaoGinasio ginasio) {
+    /*protected void consultaGeralAulas(GestaoGinasio ginasio) {
         for (Aula aula : ginasio.aulas) {
             System.out.println("Consulta geral de aulas");
             System.out.println(aula.toString());
         }
-    }
+    }*/
 
     // Mét0do abstrato para ser sobrescrito
-    public abstract void mostrarDetalhesDasAulas();
+    public abstract void consultaGeralAulas();
 
 
     // Mét0do para alteração de própria password

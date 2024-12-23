@@ -24,14 +24,24 @@ public class Aluno extends Utilizador {
     }
 
     @Override
-    public void mostrarDetalhesDasAulas() {
+    public void consultaGeralAulas() {
         List<Aula> aulas = ginasio.getAulas();
         for (Aula aula : aulas) {
-            System.out.println("Aula: " + aula.tipoAula.getNomeAula() +
-                    ", Horário: " + aula.getHorario() +
-                    ", Vagas Disponíveis: " + (aula.getLimiteParticipantes() - aula.getAlunosInscritos().size()) +
-                    ", Professor: " + aula.getProfessor().getNome());
+            System.out.println(aulaDetalhes(aula));
+            System.out.println();
         }
+    }
+
+    private String aulaDetalhes(Aula aula) {
+        return String.format("Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
+                aula.getTipoAula().getNomeAula(),
+                aula.getHorario().getDiaSemana(),
+                aula.getHorario().getHoraInicio(),
+                aula.getHorario().getHoraFim(),
+                aula.getLimiteParticipantes() - aula.getAlunosInscritos().size(),
+                aula.getProfessor().getNome(),
+                aula.getTipoAula().getDescricaoAula(),
+                aula.getTipoAula().getIntensidadeAula());
     }
 
     // Mét0do de Menu de Aluno
@@ -150,8 +160,7 @@ public class Aluno extends Utilizador {
                 GestaoGinasio.clearScreen();
                 System.out.println("Consulta Geral de Aulas");
                 System.out.println();
-                //consultaGeralAulas(ginasio);
-                mostrarDetalhesDasAulas();
+                consultaGeralAulas();
                 System.out.println(); // Met0do que lista todas as aulas no sistema (Ponderar se mostra a disponibilidade de vagas à frente)
                 System.out.println(); // (Implementar?) Questionar se deseja inscrever em alguma aula livre
                 break;

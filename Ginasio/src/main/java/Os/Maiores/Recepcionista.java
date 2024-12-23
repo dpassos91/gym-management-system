@@ -19,13 +19,12 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do EXPERIMENTAL para consulta de aulas mediante a classe
     @Override
-    public void mostrarDetalhesDasAulas() {
+    public void consultaGeralAulas() {
         List<Aula> aulas = ginasio.getAulas();
         for (Aula aula : aulas) {
-            System.out.println("Aula: " + aula.tipoAula.getNomeAula() +
-                    ", Horário: " + aula.getHorario() +
-                    ", Professor: " + aula.getProfessor().getNome());
+            System.out.println(aula.toString());
             System.out.print("Alunos Inscritos: ");
+            System.out.println();
             for (Aluno aluno : aula.getAlunosInscritos()) {
                 System.out.print(aluno.getNome() + ", ");
             }
@@ -509,7 +508,7 @@ public class Recepcionista extends Utilizador {
                 }
                 break;
             case 2:
-                novoUtilizador = new Professor(username, password, "professor", nome, NIF, sc);
+                novoUtilizador = new Professor(username, password, "professor", nome, NIF, ginasio, sc);
                 break;
             case 3:
                 novoUtilizador = new Recepcionista(username, password, "recepcionista", nome, NIF, ginasio, sc);
@@ -640,7 +639,7 @@ public class Recepcionista extends Utilizador {
                 break;
             case 3:
                 GestaoGinasio.clearScreen();
-                consultaGeralAulas(ginasio);
+                consultaGeralAulas();
                 break;
             case 4:
                 GestaoGinasio.clearScreen();
@@ -1024,7 +1023,7 @@ public class Recepcionista extends Utilizador {
     }
 
     public void cancelarAula () {
-        consultaGeralAulas(ginasio);
+        consultaGeralAulas();
         System.out.println();
 
         // Solicitar aula escolhida
