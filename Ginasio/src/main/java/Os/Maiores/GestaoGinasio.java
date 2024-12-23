@@ -19,13 +19,12 @@ public class GestaoGinasio {
     //TODO
     // corrigir nomes pra PT e usar ficheiros de properties
 
-    private final String STUDENTS_FILE_PATH = "students.json";
+    private final String STUDENTS_FILE_PATH = "alunos.json";
     static final Logger logger =
             LogManager.getLogger("LoggerGinasio");
 
     private String username;
     private String password;
-    //private Scanner sc; // Dependência injetada
     Scanner sc = new Scanner(System.in);
     protected HashMap<String, Utilizador> utilizadores;
     public ArrayList<Aula> aulas;
@@ -63,25 +62,25 @@ public class GestaoGinasio {
         adicionarUtilizador(new Professor("anocas", "456", "prof", "Ana", "12345", this, sc));
 //        adicionarUtilizador(new Aluno("camilo", "789", "aluno", "Camilo", "23456", subs.get(0), sc));
         adicionarUtilizador(new Recepcionista("sousa", "432", "recep", "Sofia", "11111", this, sc));
-        adicionarUtilizador(new Professor("matos", "321", "prof", "Miguel", "22222",this, sc));
+        adicionarUtilizador(new Professor("matos", "321", "prof", "Miguel", "22222", this, sc));
 //        adicionarUtilizador(new Aluno("freitas", "210", "aluno", "Felipe", "33333", subs.get(1), sc));
         adicionarUtilizador(new Recepcionista("dias", "654", "recep", "Diana", "44444", this, sc));
-        adicionarUtilizador(new Professor("silva", "987", "prof", "Simão", "55555",this, sc));
+        adicionarUtilizador(new Professor("silva", "987", "prof", "Simão", "55555", this, sc));
 //        adicionarUtilizador(new Aluno("melo", "876", "aluno", "Mariana", "66666", subs.get(0), sc));
         adicionarUtilizador(new Recepcionista("lima", "765", "recep", "Luís", "77777", this, sc));
-        adicionarUtilizador(new Professor("costa", "654", "prof", "Clara", "88888",this, sc));
+        adicionarUtilizador(new Professor("costa", "654", "prof", "Clara", "88888", this, sc));
 //        adicionarUtilizador(new Aluno("pinto", "543", "aluno", "Paulo", "99999", subs.get(1), sc));
         adicionarUtilizador(new Recepcionista("nunes", "321", "recep", "Nuno", "10101", this, sc));
-        adicionarUtilizador(new Professor("rocha", "210", "prof", "Rita", "20202",this, sc));
+        adicionarUtilizador(new Professor("rocha", "210", "prof", "Rita", "20202", this, sc));
 //        adicionarUtilizador(new Aluno("correia", "109", "aluno", "Carlos", "30303", subs.get(0), sc));
         adicionarUtilizador(new Recepcionista("luz", "098", "recep", "Laura", "40404", this, sc));
-        adicionarUtilizador(new Professor("mendes", "987", "prof", "Marco", "50505",this, sc));
+        adicionarUtilizador(new Professor("mendes", "987", "prof", "Marco", "50505", this, sc));
 //        adicionarUtilizador(new Aluno("lopes", "876", "aluno", "Lara", "60606", subs.get(1), sc));
         adicionarUtilizador(new Recepcionista("santos", "765", "recep", "Sérgio", "70707", this, sc));
-        adicionarUtilizador(new Professor("ferreira", "654", "prof", "Fábio", "80808",this, sc));
+        adicionarUtilizador(new Professor("ferreira", "654", "prof", "Fábio", "80808", this, sc));
 //        adicionarUtilizador(new Aluno("oliveira", "543", "aluno", "Olivia", "90909", subs.get(0), sc));
         adicionarUtilizador(new Recepcionista("ribeiro", "432", "recep", "Ricardo", "11211", this, sc));
-        adicionarUtilizador(new Professor("cardoso", "321", "prof", "Carla", "21312",this, sc));
+        adicionarUtilizador(new Professor("cardoso", "321", "prof", "Carla", "21312", this, sc));
     }
 
     private void lerAlunos() {
@@ -99,8 +98,8 @@ public class GestaoGinasio {
             throw new RuntimeException(e);
         }
 
-        System.out.println("Tamanho do Json array: "+jsonArray.length());
-        if(!jsonArray.isEmpty()){
+        System.out.println("Tamanho do Json array: " + jsonArray.length());
+        if (!jsonArray.isEmpty()) {
             jsonArray.forEach(jsonObject -> {
                 if (jsonObject instanceof JSONObject alunoJsonObject) {
                     Subscricao subscricao = new Subscricao(alunoJsonObject.getJSONObject("subscricao"));
