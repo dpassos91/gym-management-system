@@ -1,7 +1,11 @@
 package Os.Maiores;
 
+import java.time.format.TextStyle;
 import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
+
+import static Os.Maiores.Aula.formatarDiaSemana;
 
 public class Aluno extends Utilizador {
     private Subscricao subscricao;
@@ -35,7 +39,7 @@ public class Aluno extends Utilizador {
     private String aulaDetalhes(Aula aula) {
         return String.format("Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
                 aula.getTipoAula().getNomeAula(),
-                aula.getHorario().getDiaSemana(),
+                formatarDiaSemana(aula.getHorario().getDiaSemana().getDisplayName(TextStyle.FULL, new Locale("pt", "PT"))),
                 aula.getHorario().getHoraInicio(),
                 aula.getHorario().getHoraFim(),
                 aula.getLimiteParticipantes() - aula.getAlunosInscritos().size(),

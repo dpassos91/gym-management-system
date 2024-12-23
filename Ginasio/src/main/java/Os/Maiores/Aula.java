@@ -1,6 +1,8 @@
 package Os.Maiores;
 
+import java.time.format.TextStyle;
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class Aula {
     private static int contadorID = 0; // Contador estático para gerar IDs únicos automaticamente
@@ -97,12 +99,25 @@ public class Aula {
     public void menuAula() {
     }
 
+    public static String formatarDiaSemana(String dia) {
+        String[] palavras = dia.split("-"); // Divide o nome em palavras, assumindo que podem usar hífen no futuro
+        StringBuilder diaFormatado = new StringBuilder();
+        for (String palavra : palavras) {
+            if (diaFormatado.length() > 0) {
+                diaFormatado.append("-"); // Adiciona hífen entre as palavras, se necessário
+            }
+            // Capitaliza a primeira letra de cada palavra
+            diaFormatado.append(Character.toUpperCase(palavra.charAt(0))).append(palavra.substring(1).toLowerCase());
+        }
+        return diaFormatado.toString();
+    }
+
     @Override
     public String toString() {
         return String.format("ID: %s, Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
                 getIDAula(),
                 tipoAula.getNomeAula(),
-                horario.getDiaSemana(),
+                formatarDiaSemana(horario.getDiaSemana().getDisplayName(TextStyle.FULL, new Locale("pt", "PT"))),
                 horario.getHoraInicio(),
                 horario.getHoraFim(),
                 getLimiteParticipantes() - alunosInscritos.size(),
