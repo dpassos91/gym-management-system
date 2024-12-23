@@ -652,6 +652,7 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    // Mét0do Menu Gerir Aulas (Criar + Cancelar Aulas)
     public void menuGerirAulas() {
         System.out.println("O que deseja fazer?");
         System.out.println("1. Criar aula");
@@ -677,6 +678,7 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    // Mét0do para criar uma aula
     public void criarAula() {
         // Pressupostos a ter em conta na criação de uma aula
         System.out.println("Para a criação de uma aula são necessários os seguintes passos:");
@@ -750,6 +752,7 @@ public class Recepcionista extends Utilizador {
         System.out.print("Aula criada com sucesso!");
     }
 
+    // Mét0do complementar para criar horario (parâmetro de aula)
     public Horario criarHorario() {
         // Escolha de dia
         System.out.println();
@@ -886,6 +889,7 @@ public class Recepcionista extends Utilizador {
         return horario; // Retorna o objeto Horario criado
     }
 
+    // Mét0do complementar para criar tipo de aula (parâmetro de aula)
     public TipoAula criarTipoAula() {
         System.out.println();
         System.out.println("Deseja prosseguir?");
@@ -940,6 +944,7 @@ public class Recepcionista extends Utilizador {
         return new TipoAula(nomeAula, descricaoBreve, intensidade);
     }
 
+    // Mét0do complementar para associar um professor (parâmetro de aula)
     public String associarProfessor(Horario novoHorario) {
         System.out.println();
         System.out.println("Deseja prosseguir?");
@@ -1017,11 +1022,13 @@ public class Recepcionista extends Utilizador {
         return null; // Retorna null se não houver professores disponíveis ou se nenhum ID válido for inserido
     }
 
+    // Mét0do para aferir se os horários são compatíveis
     private boolean horariosConflitam(Horario h1, Horario h2) {
         if (h1.getDiaSemana() != h2.getDiaSemana()) return false;
         return !h1.getHoraFim().isBefore(h2.getHoraInicio()) && !h1.getHoraInicio().isAfter(h2.getHoraFim());
     }
 
+    // Mét0do para cancelar aula
     public void cancelarAula () {
         consultaGeralAulas();
         System.out.println();
@@ -1047,8 +1054,9 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    // Mét0do para marcar presenças na aula
     public void marcarPresencas () {
-    }
 
+    }
 
 }

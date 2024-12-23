@@ -31,11 +31,54 @@ public class Aula {
         this.idAula = gerarIdAula();
     }
 
+    // Mét0do para gerar um ID de aula
     private String gerarIdAula() {
         contadorID++; // Incrementa o contador a cada nova instância
         return String.format("L%03d", contadorID);
     }
 
+    // Getter para horário
+    public Horario getHorario() {
+        return horario;
+    }
+
+    // Getter para professor
+    public Professor getProfessor() {
+        return professor;
+    }
+
+    // Getter para limite de participantes
+    public int getLimiteParticipantes() {
+        return limiteParticipantes;
+    }
+
+    // Getter para ID de aula
+    public String getIDAula() {
+        return idAula;
+    }
+
+    // Getter para tipo de aula
+    public TipoAula getTipoAula() {
+        return tipoAula;
+    }
+
+    // Mét0do para obter a lista de alunos
+    public ArrayList<Aluno> getAlunosInscritos() {
+        return alunosInscritos;
+    }
+
+    // Setter para limite de participantes
+    // A REVER SE PRECISAMOS DISTO AQUI
+    public void setLimiteParticipantes(int limiteParticipantes) {
+        this.limiteParticipantes = limiteParticipantes;
+    }
+
+    // ????????????????????????????????
+    // A REVER SE PRECISAMOS DISTO AQUI
+    public void inicializarAulas() {
+    }
+
+    // Mét0do para inscrever um aluno
     public boolean inscreverAluno(String ID) {
         if (alunosInscritos.size() < limiteParticipantes) {
             Utilizador utilizador = gestaoGinasio.encontrarUtilizadorPorID(ID);
@@ -52,53 +95,23 @@ public class Aula {
         return false; // Falha na inscrição
     }
 
-    public Horario getHorario() {
-        return horario;
-    }
-
-    public Professor getProfessor() {
-        return professor;
-    }
-
-    public int getLimiteParticipantes() {
-        return limiteParticipantes;
-    }
-
-    public String getIDAula() {
-        return idAula;
-    }
-
-    public TipoAula getTipoAula() {
-        return tipoAula;
-    }
-
-    // Mét0do para obter a lista de alunos
-    public ArrayList<Aluno> getAlunosInscritos() {
-        return alunosInscritos;
-    }
-
-    //????????????????????????????????
-    public void inicializarAulas() {
-    }
-
-    public void setLimiteParticipantes(int limiteParticipantes) {
-        this.limiteParticipantes = limiteParticipantes;
-    }
-
-    // Mét0do para adicionar aluno
+    // Mét0do para adicionar aluno à lista de inscritos
     public void adicionarAluno(Aluno aluno) {
         alunosInscritos.add(aluno);
     }
 
-    //Mét0do para remover aluno
+    // Mét0do para remover aluno da lista de inscritos
+    // A REVER SE PRECISAMOS DISTO AQUI
     public boolean removerAluno(Aluno aluno) {
         return alunosInscritos.remove(aluno);
     }
 
-    //???????????????????
+    // ???????????????????
+    // A REVER SE PRECISAMOS DISTO AQUI
     public void menuAula() {
     }
 
+    // Mét0do para formatar o dia da semana com upper case nas duas palavras ("Segunda-Feira", ...)
     public static String formatarDiaSemana(String dia) {
         String[] palavras = dia.split("-"); // Divide o nome em palavras, assumindo que podem usar hífen no futuro
         StringBuilder diaFormatado = new StringBuilder();
@@ -112,6 +125,7 @@ public class Aula {
         return diaFormatado.toString();
     }
 
+    // Mét0do toString para apresentação de dados de aulas (usado na consulta geral de aulas por Recepcionista + Prof)
     @Override
     public String toString() {
         return String.format("ID: %s, Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
