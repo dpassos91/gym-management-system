@@ -2,6 +2,7 @@ package Os.Maiores;
 
 import java.time.format.TextStyle;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class Aula {
@@ -62,9 +63,12 @@ public class Aula {
         return tipoAula;
     }
 
-    // Mét0do para obter a lista de alunos
-    public ArrayList<Aluno> getAlunosInscritos() {
-        return alunosInscritos;
+    // Mét0do seguro para acesso à lista de alunos inscritos (apenas por Recepcionista e Professor)
+    public List<Aluno> getAlunosInscritos(Utilizador utilizador) {
+        if (utilizador instanceof Recepcionista || utilizador instanceof Professor) {
+            return new ArrayList<>(alunosInscritos); // Retorna uma cópia para proteger a lista original
+        }
+        return null;
     }
 
     // Setter para limite de participantes
@@ -96,9 +100,10 @@ public class Aula {
     }
 
     // Mét0do para adicionar aluno à lista de inscritos
-    public void adicionarAluno(Aluno aluno) {
-        alunosInscritos.add(aluno);
-    }
+    //public void adicionarAluno(Aluno aluno) {
+    // alunosInscritos.add(aluno);
+    // }
+    // ACHO QUE O INSCREVER ALUNO É MAIS COMPLETO
 
     // Mét0do para remover aluno da lista de inscritos
     // A REVER SE PRECISAMOS DISTO AQUI
@@ -141,3 +146,4 @@ public class Aula {
     }
 
 }
+

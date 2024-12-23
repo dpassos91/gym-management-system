@@ -105,6 +105,7 @@ public class Aluno extends Utilizador {
         }
     }
 
+    // Mét0do de Menu de Gestão de Conta do Aluno
     protected void menuAlunoGestaoConta(GestaoGinasio ginasio) {
         System.out.println(" == GESTÃO DE CONTA == ");
         System.out.println();
@@ -131,6 +132,7 @@ public class Aluno extends Utilizador {
         }
     }
 
+    // Mét0do de Menu de Gestão de Aulas do Aluno
     protected void menuAlunoGestaoAulas(GestaoGinasio ginasio) {
         System.out.println(" == GESTÃO DE AULAS == ");
         System.out.println();

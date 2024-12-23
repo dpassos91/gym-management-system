@@ -125,7 +125,6 @@ public abstract class Utilizador {
     // Mét0do abstrato para ser sobrescrito
     public abstract void consultaGeralAulas();
 
-
     // Mét0do para alteração de própria password
     public void alterarPassword() {
         System.out.print("Digite a sua password actual: ");
