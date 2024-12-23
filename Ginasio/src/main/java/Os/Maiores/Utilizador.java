@@ -1,5 +1,7 @@
 package Os.Maiores;
 
+import org.json.JSONObject;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.InputMismatchException;
@@ -12,7 +14,7 @@ public abstract class Utilizador {
     private String password;
     private String tipo;
     private String nome;
-    private String NIF;
+    private int NIF;
     protected Scanner sc;
     //private static int contadorID = 0;
 
@@ -21,7 +23,17 @@ public abstract class Utilizador {
         this.password = password;
         this.tipo = tipo;
         this.nome = nome;
-        this.NIF = NIF;
+        this.NIF = Integer.parseInt(NIF);
+        this.sc = sc;
+        this.id = gerarID();
+    }
+
+    public Utilizador(JSONObject jsonObject, Scanner sc){
+        this.username = jsonObject.getString("username");
+        this.password = jsonObject.getString("password");
+        this.tipo = jsonObject.getString("tipo");
+        this.nome = jsonObject.getString("nome");
+        this.NIF = jsonObject.getInt("NIF");
         this.sc = sc;
         this.id = gerarID();
     }
@@ -56,7 +68,7 @@ public abstract class Utilizador {
         return nome;
     }
 
-    public String getNIF() {
+    public int getNIF() {
         return NIF;
     }
 
@@ -73,8 +85,8 @@ public abstract class Utilizador {
         int opcao = 0;
         while (true) {
             try {
-                opcao = sc.nextInt();
-                sc.nextLine();  // Limpa buffer de entrada após ler o número
+                opcao = new VerificadorInputs().verificaInputInt(sc);
+                //sc.nextLine();  // Limpa buffer de entrada após ler o número
                 if (opcao >= 1 && opcao <= maxOpcao) {
                     return opcao;
                 } else {
