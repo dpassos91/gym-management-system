@@ -5,14 +5,30 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Scanner;
 
-public class Professor extends Utilizador {
+    public class Professor extends Utilizador {
     double salarioBase;
+    protected GestaoGinasio ginasio;
     //double premio = nº de alunos * 0.50;
 
-    public Professor(String username, String password, String tipo, String nome, String NIF, Scanner sc) {
+    public Professor(String username, String password, String tipo, String nome, String NIF, GestaoGinasio ginasio, Scanner sc) {
         super(username, password, tipo, nome, NIF, sc);
         salarioBase = 2400.00;
+        this.ginasio = ginasio;
+    }
 
+    // Mét0do EXPERIMENTAL para consulta de aulas mediante a classe
+    @Override
+    public void consultaGeralAulas() {
+        List<Aula> aulas = ginasio.getAulas();
+        for (Aula aula : aulas) {
+            System.out.println(aula.toString());
+            System.out.print("Alunos Inscritos: ");
+            System.out.println();
+            for (Aluno aluno : aula.getAlunosInscritos()) {
+                System.out.print(aluno.getNome() + ", ");
+            }
+            System.out.println();  // Nova linha após listar alunos
+        }
     }
 
     protected void menuProfessor(GestaoGinasio ginasio) {
@@ -57,23 +73,20 @@ public class Professor extends Utilizador {
             }
 
             // Condição para voltar ao início do menu ou para sair do programa
-            System.out.println();
-            System.out.print(ginasio.utilizadorActual.getNome() +
-                    ", deseja fazer mais alguma operação? (sim/não): ");
-            String resposta = sc.nextLine().toLowerCase();
+            System.out.println("\n" + ginasio.utilizadorActual.getNome() + ", deseja efectuar mais alguma operação?");
+            System.out.println("1. Sim");
+            System.out.println("2. Não");
+            System.out.print("Escolha uma opção: ");
+            int resposta = leOpcao(sc, 2);
 
-            while (!resposta.equals("não") && !resposta.equals("sim")) {
-                System.out.print("Resposta inválida. Por favor, responda com 'sim' ou 'não': ");
-                resposta = sc.nextLine().toLowerCase();
+            if (resposta == 2) {
+                ginasio.logout();
+                continua = false;
+                System.out.println("Obrigado por utilizar os nossos serviços :)");
             }
 
-            GestaoGinasio.clearScreen();
-
-            if (resposta.equals("não")) {
-                continua = false;
+            if (continua) {
                 GestaoGinasio.clearScreen();
-                System.out.println("Obrigado por utilizar os nossos serviços :)");
-                ginasio.logout();
             }
         }
     }
@@ -121,7 +134,7 @@ public class Professor extends Utilizador {
             case 2:
                 GestaoGinasio.clearScreen();
                 System.out.println("Consulta Geral de Aulas");
-                consultaGeralAulas(ginasio);
+                consultaGeralAulas();
                 System.out.println(); // Met0do que lista todas as aulas no sistema (Ponderar se mostra a disponibilidade de vagas à frente)
                 System.out.println(); // (Implementar?) Questionar se deseja inscrever em alguma aula livre
                 break;

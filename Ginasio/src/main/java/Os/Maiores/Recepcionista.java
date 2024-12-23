@@ -17,6 +17,21 @@ public class Recepcionista extends Utilizador {
         this.ginasio = ginasio;
     }
 
+    // Mét0do EXPERIMENTAL para consulta de aulas mediante a classe
+    @Override
+    public void consultaGeralAulas() {
+        List<Aula> aulas = ginasio.getAulas();
+        for (Aula aula : aulas) {
+            System.out.println(aula.toString());
+            System.out.print("Alunos Inscritos: ");
+            System.out.println();
+            for (Aluno aluno : aula.getAlunosInscritos()) {
+                System.out.print(aluno.getNome() + ", ");
+            }
+            System.out.println();  // Nova linha após listar alunos
+        }
+    }
+
     // Mét0do de Menu de Recepcionista
     public void menuRecepcionista() {
         boolean continua = true;
@@ -486,14 +501,14 @@ public class Recepcionista extends Utilizador {
                 int escolha = Integer.parseInt(sc.nextLine()); // Capturar possível NumberFormatException em produção
                 if (escolha > 0 && escolha <= subs.size()) {
                     Subscricao subEscolhida = subs.get(escolha - 1);
-                    novoUtilizador = new Aluno(username, password, "aluno", nome, NIF, subEscolhida, sc);
+                    novoUtilizador = new Aluno(username, password, "aluno", nome, NIF, subEscolhida, ginasio, sc);
                 } else {
                     System.out.println("Opção inválida de subscrição.");
                     return;
                 }
                 break;
             case 2:
-                novoUtilizador = new Professor(username, password, "professor", nome, NIF, sc);
+                novoUtilizador = new Professor(username, password, "professor", nome, NIF, ginasio, sc);
                 break;
             case 3:
                 novoUtilizador = new Recepcionista(username, password, "recepcionista", nome, NIF, ginasio, sc);
@@ -604,9 +619,7 @@ public class Recepcionista extends Utilizador {
     // Mét0do Menu de Gestão de Aulas
     public void menuRecepcionistaMenuGestaoAulas() {
         System.out.println("O que deseja fazer?");
-        System.out.println("1. Gerir Aulas"); // Menu
-        // Mét0do para criar aulas
-        // Mét0do para cancelar aulas
+        System.out.println("1. Gerir Aulas");
         System.out.println("2. Gerir Presenças"); // Mét0do para marcar presenças, tem que aceder aos arrays de alunos inscritos em cada aulas
         System.out.println("3. Consulta Geral de Aulas"); // Mét0do para consultar todas as aulas, professores associados e alunos inscritos
         System.out.println("4. Agendar Sessões de Aulas"); // Mét0do para agendar aulas para alunos, tem que saber qual o aluno (talvez pesquisar pelo nome exibir ID e usar o ID para marcar a aula
@@ -626,7 +639,7 @@ public class Recepcionista extends Utilizador {
                 break;
             case 3:
                 GestaoGinasio.clearScreen();
-                consultaGeralAulas(ginasio);
+                consultaGeralAulas();
                 break;
             case 4:
                 GestaoGinasio.clearScreen();
@@ -634,13 +647,12 @@ public class Recepcionista extends Utilizador {
                 break;
             case 5:
                 GestaoGinasio.clearScreen();
-                System.out.println("A voltar atrás...");
                 menuRecepcionista();
                 break;
         }
-
     }
 
+    // Mét0do Menu Gerir Aulas (Criar + Cancelar Aulas)
     public void menuGerirAulas() {
         System.out.println("O que deseja fazer?");
         System.out.println("1. Criar aula");
@@ -657,7 +669,7 @@ public class Recepcionista extends Utilizador {
                 break;
             case 2:
                 GestaoGinasio.clearScreen();
-                //cancelarAula();
+                cancelarAula();
                 break;
             case 3:
                 GestaoGinasio.clearScreen();
@@ -666,6 +678,7 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    // Mét0do para criar uma aula
     public void criarAula() {
         // Pressupostos a ter em conta na criação de uma aula
         System.out.println("Para a criação de uma aula são necessários os seguintes passos:");
@@ -673,11 +686,24 @@ public class Recepcionista extends Utilizador {
         System.out.println("- Definir o tipo de aula");
         System.out.println("- Atribuir um professor a cada aula");
         System.out.println("- Definir o limite de participantes de cada aula");
+        System.out.println();
+        System.out.println("Deseja prosseguir?");
+        System.out.println("1. Sim");
+        System.out.println("2. Nao");
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(sc, 2);
+
+        if (opcao == 2) {
+            GestaoGinasio.clearScreen();
+            menuGerirAulas();
+        }
 
         // Criar horário
         Horario horario = criarHorario();
         if (horario == null) {
-            System.out.println("Criação de horário falhou. Retornando ao menu anterior.");
+            GestaoGinasio.clearScreen();
+            menuGerirAulas();
             return;
         }
 
@@ -686,15 +712,20 @@ public class Recepcionista extends Utilizador {
 
         // Criar o tipo de aula
         TipoAula tipoAula = criarTipoAula();
+        if (tipoAula == null) {
+            GestaoGinasio.clearScreen();
+            menuGerirAulas();
+            return;
+        }
 
         // Adicionar o tipo de aula ao arraylist dos tipos de aula
         ginasio.getTipoAulas().add(tipoAula);
 
-        // Associar um professor a cada aula                                       // ORDENAR PROFS ALFABETICAMENTE
-                                                                                    // ESTÁ A PEDIR DUAS VEZES O PROFESSOR
-        String professorId = associarProfessor(horario);
-        if (professorId == null) {
-            System.out.println("Não foi possível associar um professor à aula.");
+        // Associar um professor a cada aula
+        String professorID = associarProfessor(horario);
+        if (professorID == null) {
+            GestaoGinasio.clearScreen();
+            menuGerirAulas();
             return;
         }
 
@@ -715,9 +746,13 @@ public class Recepcionista extends Utilizador {
         } while (limiteParticipantes < 10 || limiteParticipantes > 30);
 
         // Criar aula
-        ginasio.getAulas().add(new Aula(ginasio, horario, tipoAula, associarProfessor(horario),limiteParticipantes));
+        ginasio.getAulas().add(new Aula(ginasio, horario, tipoAula, professorID , limiteParticipantes));
+
+        System.out.println();
+        System.out.print("Aula criada com sucesso!");
     }
 
+    // Mét0do complementar para criar horario (parâmetro de aula)
     public Horario criarHorario() {
         // Escolha de dia
         System.out.println();
@@ -733,7 +768,9 @@ public class Recepcionista extends Utilizador {
         int opcao = leOpcao(sc, 8);
 
         if (opcao == 8) {
-            menuGerirAulas();
+            GestaoGinasio.clearScreen();
+            //menuGerirAulas();
+            return null;
         }
 
         // Parâmetro DayOfWeek diaSemana
@@ -743,17 +780,10 @@ public class Recepcionista extends Utilizador {
         System.out.println();
         System.out.println("As aulas devem começar entre as 7h e as 21h.");
         System.out.print("Defina a hora do ínicio da aula: ");
-        int inicioAula = sc.nextInt();
+        int inicioAula = leHoraAula(sc);
 
         // DÚVIDA
         // Valerá a pena permitir a definição de de minutos de início e fim de aula ou assumimos sempre como 0?
-
-        // Loop até que a hora de início seja válida
-        while (inicioAula < 7 || inicioAula > 21) {
-            System.out.println("Hora escolhida inválida! As aulas devem começar entre as 7h e as 21h.");
-            System.out.print("Por favor, insira uma hora de início válida: ");
-            inicioAula = sc.nextInt(); // Solicita novamente a entrada
-        }
 
         // Parâmetro LocalTime horaInicio
         LocalTime horaInicio = LocalTime.of(inicioAula, 0);
@@ -762,7 +792,7 @@ public class Recepcionista extends Utilizador {
         System.out.println();
         System.out.println("As aulas não podem exceder os 60 minutos de duração.");
         System.out.print("Por favor, defina hora do final da aula: ");
-        int fimAula = sc.nextInt();
+        int fimAula = leHoraAula(sc);
 
         // Verificação para duração máxima da aula + verificação que aula não pode acabar antes de ter começado
         while (fimAula < inicioAula || (fimAula - inicioAula) > 1) {
@@ -812,10 +842,8 @@ public class Recepcionista extends Utilizador {
             diaInicioAula = sc.nextInt();
         }
 
-
         // Parâmetro LocalDate dataInicio
         LocalDate dataInicio = LocalDate.of(2024, mesInicioAula, diaInicioAula);
-
 
         // Escolha data de final da aula
         // Escolha de mês de fim
@@ -854,26 +882,38 @@ public class Recepcionista extends Utilizador {
             //return;
         }
 
-        // Criação de horario
+        // Criação de horário
         System.out.println();
         Horario horario = new Horario(dia, horaInicio, horaFim, dataInicio, dataFim);
         System.out.println("Horário criado com sucesso.");
         return horario; // Retorna o objeto Horario criado
     }
 
+    // Mét0do complementar para criar tipo de aula (parâmetro de aula)
     public TipoAula criarTipoAula() {
-        sc.nextLine();
+        System.out.println();
+        System.out.println("Deseja prosseguir?");
+        System.out.println("1. Sim");
+        System.out.println("2. Nao");
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(sc, 2);
+
+        if (opcao == 2) {
+            GestaoGinasio.clearScreen();
+            return null;
+        }
         System.out.println();
         System.out.println("TIPO DE AULA");
         System.out.println();
         System.out.print("Defina o nome da Aula: ");
-        String nomeAula = sc.nextLine();
+        String nomeAula = sc.next();
 
         // LIMITAR TIPOS DE AULA?
 
         System.out.println();
         System.out.print("Adicione uma descrição breve da aula: ");
-        String descricaoBreve = sc.nextLine();
+        String descricaoBreve = sc.next();
 
         System.out.println();
         System.out.println("Graus de intensidade de aula");
@@ -904,7 +944,21 @@ public class Recepcionista extends Utilizador {
         return new TipoAula(nomeAula, descricaoBreve, intensidade);
     }
 
+    // Mét0do complementar para associar um professor (parâmetro de aula)
     public String associarProfessor(Horario novoHorario) {
+        System.out.println();
+        System.out.println("Deseja prosseguir?");
+        System.out.println("1. Sim");
+        System.out.println("2. Nao");
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(sc, 2);
+
+        if (opcao == 2) {
+            GestaoGinasio.clearScreen();
+            return null;
+        }
+
         List<Professor> professoresDisponiveis = new ArrayList<>();
 
         // Verifica disponibilidade dos professores
@@ -929,30 +983,80 @@ public class Recepcionista extends Utilizador {
 
         // Listar e escolher o professor
         if (!professoresDisponiveis.isEmpty()) {
+
+            // Ordenar professores por nome de forma alfabética
+            Collections.sort(professoresDisponiveis, new Comparator<Professor>() {
+                @Override
+                public int compare(Professor p1, Professor p2) {
+                    return p1.getNome().compareTo(p2.getNome());
+                }
+            });
+
             System.out.println("Professores disponíveis:");
             for (Professor professor : professoresDisponiveis) {
                 System.out.println("ID: " + professor.getID() + " - Nome: " + professor.getNome());
             }
 
-            System.out.print("Digite o ID do professor escolhido: ");
-            String profID = sc.next();
+            // Solicitar professor escolhido
+            String profID;
+            boolean professorSelecionado = false;
+            while (!professorSelecionado) {
+                System.out.print("Digite o ID do professor escolhido: ");
+                profID = sc.next();
 
-            for (Professor professor : professoresDisponiveis) {
-                if (professor.getID().equals(profID)) {
-                    System.out.println("Professor " + professor.getNome() + " foi associado à aula no horário definido.");
-                    return profID;
+                for (Professor professor : professoresDisponiveis) {
+                    if (professor.getID().equals(profID)) {
+                        System.out.println("Professor " + professor.getNome() + " foi associado à aula no horário definido.");
+                        professorSelecionado = true;
+                        return profID; // Retorna o ID do professor selecionado
+                    }
+                }
+
+                if (!professorSelecionado) {
+                    System.out.println("ID inválido ou professor não está disponível. Por favor, tente novamente.");
                 }
             }
-            System.out.println("ID inválido ou professor não está disponível.");
         } else {
             System.out.println("Não há professores disponíveis para o horário escolhido.");
         }
-
-        return null;
+        return null; // Retorna null se não houver professores disponíveis ou se nenhum ID válido for inserido
     }
 
+    // Mét0do para aferir se os horários são compatíveis
     private boolean horariosConflitam(Horario h1, Horario h2) {
         if (h1.getDiaSemana() != h2.getDiaSemana()) return false;
         return !h1.getHoraFim().isBefore(h2.getHoraInicio()) && !h1.getHoraInicio().isAfter(h2.getHoraFim());
     }
+
+    // Mét0do para cancelar aula
+    public void cancelarAula () {
+        consultaGeralAulas();
+        System.out.println();
+
+        // Solicitar aula escolhida
+        String aulaID;
+        boolean aulaSelecionada = false;
+        while (!aulaSelecionada) {
+            System.out.print("Digite o ID da aula que deseja cancelar: ");
+            aulaID = sc.next();
+
+            for (Aula aula : ginasio.getAulas()) {
+                if (aula.getIDAula().equals(aulaID)) {
+                    ginasio.getAulas().remove(aula);
+                    System.out.println("Aula removida com sucesso!");
+                    aulaSelecionada = true;
+                }
+
+                if (!aulaSelecionada) {
+                    System.out.println("ID de aula inválido. Por favor, tente novamente.");
+                }
+            }
+        }
+    }
+
+    // Mét0do para marcar presenças na aula
+    public void marcarPresencas () {
+
+    }
+
 }

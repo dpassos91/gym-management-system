@@ -35,11 +35,6 @@ public abstract class Utilizador {
         String prefix = className.substring(0, 1).toUpperCase();
         return prefix + String.format("%03d", novoId);
     }
-    //protected String generateID() {
-    //  String className = getClass().getSimpleName();  // Obtém o nome da classe
-    //String prefix = className.substring(0, 1).toUpperCase();  // Usa a primeira letra do nome da classe
-    //return prefix + String.format("%03d", ++contadorID);  // Combina com o contador para formar o ID
-    //}
 
     public String getID() {
         return id;
@@ -92,13 +87,43 @@ public abstract class Utilizador {
         }
     }
 
-    // Mét0do para consulta geral de aulas
-    public void consultaGeralAulas(GestaoGinasio ginasio) {
-        for (Aula aula : ginasio.aulas) {
-            System.out.println("Nome" + aula);
-        }
+    // Mét0do para ler e validar horas
+    public int leHoraAula(Scanner sc) {
+        int hora = 0;
+        boolean entradaValida = false;
 
+        while (!entradaValida) {
+            try {
+                hora = sc.nextInt();  // Tenta ler a entrada como um inteiro
+                if (hora >= 7 && hora <= 21) {
+                    entradaValida = true;  // A entrada é válida, sai do loop
+                } else {
+                    // A hora está fora do intervalo permitido
+                    System.out.println("Hora escolhida inválida! As aulas ocorrem entre as 7h e as 21h.");
+                    System.out.print("Por favor, insira uma hora válida: ");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Entrada inválida.");
+                sc.next();  // Consome a entrada incorreta para limpar o buffer
+                System.out.print("Por favor, insira uma hora válida: ");
+            }
+        }
+        return hora;
     }
+
+    // Mét0do para ler e validar minutos
+    // POR IMPLEMENTAR
+
+    // Mét0do para consulta geral de aulas
+    /*protected void consultaGeralAulas(GestaoGinasio ginasio) {
+        for (Aula aula : ginasio.aulas) {
+            System.out.println("Consulta geral de aulas");
+            System.out.println(aula.toString());
+        }
+    }*/
+
+    // Mét0do abstrato para ser sobrescrito
+    public abstract void consultaGeralAulas();
 
     // Mét0do para alteração de própria password
     public void alterarPassword() {

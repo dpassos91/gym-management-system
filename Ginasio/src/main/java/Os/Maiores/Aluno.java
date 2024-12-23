@@ -1,13 +1,20 @@
 package Os.Maiores;
 
+import java.time.format.TextStyle;
+import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
+
+import static Os.Maiores.Aula.formatarDiaSemana;
 
 public class Aluno extends Utilizador {
     private Subscricao subscricao;
+    protected GestaoGinasio ginasio;
 
-    public Aluno(String username, String password, String tipo, String nome, String NIF, Subscricao subscricao, Scanner sc) {
+    public Aluno(String username, String password, String tipo, String nome, String NIF, Subscricao subscricao, GestaoGinasio ginasio ,Scanner sc) {
         super(username, password, tipo, nome, NIF, sc);
         this.subscricao = subscricao;
+        this.ginasio = ginasio;
     }
 
     // Getter para a Subscricao
@@ -18,6 +25,27 @@ public class Aluno extends Utilizador {
     // Setter para a Subscricao, permite alterar a subscrição do aluno
     public void setSubscricao(Subscricao subscricao) {
         this.subscricao = subscricao;
+    }
+
+    @Override
+    public void consultaGeralAulas() {
+        List<Aula> aulas = ginasio.getAulas();
+        for (Aula aula : aulas) {
+            System.out.println(aulaDetalhes(aula));
+            System.out.println();
+        }
+    }
+
+    private String aulaDetalhes(Aula aula) {
+        return String.format("Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
+                aula.getTipoAula().getNomeAula(),
+                formatarDiaSemana(aula.getHorario().getDiaSemana().getDisplayName(TextStyle.FULL, new Locale("pt", "PT"))),
+                aula.getHorario().getHoraInicio(),
+                aula.getHorario().getHoraFim(),
+                aula.getLimiteParticipantes() - aula.getAlunosInscritos().size(),
+                aula.getProfessor().getNome(),
+                aula.getTipoAula().getDescricaoAula(),
+                aula.getTipoAula().getIntensidadeAula());
     }
 
     // Mét0do de Menu de Aluno
@@ -77,6 +105,7 @@ public class Aluno extends Utilizador {
         }
     }
 
+    // Mét0do de Menu de Gestão de Conta do Aluno
     protected void menuAlunoGestaoConta(GestaoGinasio ginasio) {
         System.out.println(" == GESTÃO DE CONTA == ");
         System.out.println();
@@ -103,6 +132,7 @@ public class Aluno extends Utilizador {
         }
     }
 
+    // Mét0do de Menu de Gestão de Aulas do Aluno
     protected void menuAlunoGestaoAulas(GestaoGinasio ginasio) {
         System.out.println(" == GESTÃO DE AULAS == ");
         System.out.println();
@@ -136,7 +166,7 @@ public class Aluno extends Utilizador {
                 GestaoGinasio.clearScreen();
                 System.out.println("Consulta Geral de Aulas");
                 System.out.println();
-                consultaGeralAulas(ginasio);
+                consultaGeralAulas();
                 System.out.println(); // Met0do que lista todas as aulas no sistema (Ponderar se mostra a disponibilidade de vagas à frente)
                 System.out.println(); // (Implementar?) Questionar se deseja inscrever em alguma aula livre
                 break;
