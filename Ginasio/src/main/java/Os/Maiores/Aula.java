@@ -66,6 +66,16 @@ public class Aula {
         return idAula;
     }
 
+    public TipoAula getTipoAula() {
+        return tipoAula;
+    }
+
+    // Mét0do para obter a lista de alunos
+    public ArrayList<Aluno> getAlunosInscritos() {
+        return alunosInscritos;
+    }
+
+    //????????????????????????????????
     public void inicializarAulas() {
     }
 
@@ -83,24 +93,19 @@ public class Aula {
         return alunosInscritos.remove(aluno);
     }
 
-    // Mét0do para obter a lista de alunos
-    public ArrayList<Aluno> getAlunosInscritos() {
-        return alunosInscritos;
-    }
-
+    //???????????????????
     public void menuAula() {
     }
 
     @Override
     public String toString() {
-        return String.format("ID: %s, Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
-                getIDAula(),
+        return String.format("Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
                 tipoAula.getNomeAula(),
                 horario.getDiaSemana(),
                 horario.getHoraInicio(),
                 horario.getHoraFim(),
                 getLimiteParticipantes(),
-                professor.getID(),
+                professor.getNome(),
                 tipoAula.getDescricaoAula(),
                 tipoAula.getIntensidadeAula());
     }

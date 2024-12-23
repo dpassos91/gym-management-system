@@ -17,6 +17,22 @@ public class Recepcionista extends Utilizador {
         this.ginasio = ginasio;
     }
 
+    // Mét0do EXPERIMENTAL para consulta de aulas mediante a classe
+    @Override
+    public void mostrarDetalhesDasAulas() {
+        List<Aula> aulas = ginasio.getAulas();
+        for (Aula aula : aulas) {
+            System.out.println("Aula: " + aula.tipoAula.getNomeAula() +
+                    ", Horário: " + aula.getHorario() +
+                    ", Professor: " + aula.getProfessor().getNome());
+            System.out.print("Alunos Inscritos: ");
+            for (Aluno aluno : aula.getAlunosInscritos()) {
+                System.out.print(aluno.getNome() + ", ");
+            }
+            System.out.println();  // Nova linha após listar alunos
+        }
+    }
+
     // Mét0do de Menu de Recepcionista
     public void menuRecepcionista() {
         boolean continua = true;
@@ -486,7 +502,7 @@ public class Recepcionista extends Utilizador {
                 int escolha = Integer.parseInt(sc.nextLine()); // Capturar possível NumberFormatException em produção
                 if (escolha > 0 && escolha <= subs.size()) {
                     Subscricao subEscolhida = subs.get(escolha - 1);
-                    novoUtilizador = new Aluno(username, password, "aluno", nome, NIF, subEscolhida, sc);
+                    novoUtilizador = new Aluno(username, password, "aluno", nome, NIF, subEscolhida, ginasio, sc);
                 } else {
                     System.out.println("Opção inválida de subscrição.");
                     return;
@@ -604,9 +620,7 @@ public class Recepcionista extends Utilizador {
     // Mét0do Menu de Gestão de Aulas
     public void menuRecepcionistaMenuGestaoAulas() {
         System.out.println("O que deseja fazer?");
-        System.out.println("1. Gerir Aulas"); // Menu
-        // Mét0do para criar aulas
-        // Mét0do para cancelar aulas
+        System.out.println("1. Gerir Aulas");
         System.out.println("2. Gerir Presenças"); // Mét0do para marcar presenças, tem que aceder aos arrays de alunos inscritos em cada aulas
         System.out.println("3. Consulta Geral de Aulas"); // Mét0do para consultar todas as aulas, professores associados e alunos inscritos
         System.out.println("4. Agendar Sessões de Aulas"); // Mét0do para agendar aulas para alunos, tem que saber qual o aluno (talvez pesquisar pelo nome exibir ID e usar o ID para marcar a aula
@@ -634,11 +648,9 @@ public class Recepcionista extends Utilizador {
                 break;
             case 5:
                 GestaoGinasio.clearScreen();
-                System.out.println("A voltar atrás...");
                 menuRecepcionista();
                 break;
         }
-
     }
 
     public void menuGerirAulas() {
@@ -1035,4 +1047,9 @@ public class Recepcionista extends Utilizador {
             }
         }
     }
+
+    public void marcarPresencas () {
+    }
+
+
 }

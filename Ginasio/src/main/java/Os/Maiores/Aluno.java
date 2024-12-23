@@ -1,13 +1,16 @@
 package Os.Maiores;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class Aluno extends Utilizador {
     private Subscricao subscricao;
+    protected GestaoGinasio ginasio;
 
-    public Aluno(String username, String password, String tipo, String nome, String NIF, Subscricao subscricao, Scanner sc) {
+    public Aluno(String username, String password, String tipo, String nome, String NIF, Subscricao subscricao, GestaoGinasio ginasio ,Scanner sc) {
         super(username, password, tipo, nome, NIF, sc);
         this.subscricao = subscricao;
+        this.ginasio = ginasio;
     }
 
     // Getter para a Subscricao
@@ -18,6 +21,17 @@ public class Aluno extends Utilizador {
     // Setter para a Subscricao, permite alterar a subscrição do aluno
     public void setSubscricao(Subscricao subscricao) {
         this.subscricao = subscricao;
+    }
+
+    @Override
+    public void mostrarDetalhesDasAulas() {
+        List<Aula> aulas = ginasio.getAulas();
+        for (Aula aula : aulas) {
+            System.out.println("Aula: " + aula.tipoAula.getNomeAula() +
+                    ", Horário: " + aula.getHorario() +
+                    ", Vagas Disponíveis: " + (aula.getLimiteParticipantes() - aula.getAlunosInscritos().size()) +
+                    ", Professor: " + aula.getProfessor().getNome());
+        }
     }
 
     // Mét0do de Menu de Aluno
@@ -136,7 +150,8 @@ public class Aluno extends Utilizador {
                 GestaoGinasio.clearScreen();
                 System.out.println("Consulta Geral de Aulas");
                 System.out.println();
-                consultaGeralAulas(ginasio);
+                //consultaGeralAulas(ginasio);
+                mostrarDetalhesDasAulas();
                 System.out.println(); // Met0do que lista todas as aulas no sistema (Ponderar se mostra a disponibilidade de vagas à frente)
                 System.out.println(); // (Implementar?) Questionar se deseja inscrever em alguma aula livre
                 break;

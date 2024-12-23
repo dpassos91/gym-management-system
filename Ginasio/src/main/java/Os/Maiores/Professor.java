@@ -7,12 +7,29 @@ import java.util.Scanner;
 
 public class Professor extends Utilizador {
     double salarioBase;
+    protected GestaoGinasio ginasio;
     //double premio = nº de alunos * 0.50;
 
     public Professor(String username, String password, String tipo, String nome, String NIF, Scanner sc) {
         super(username, password, tipo, nome, NIF, sc);
         salarioBase = 2400.00;
 
+    }
+
+    // Mét0do EXPERIMENTAL para consulta de aulas mediante a classe
+    @Override
+    public void mostrarDetalhesDasAulas() {
+        List<Aula> aulas = ginasio.getAulas();
+        for (Aula aula : aulas) {
+            System.out.println("Aula: " + aula.tipoAula.getNomeAula() +
+                    ", Horário: " + aula.getHorario() +
+                    ", Professor: " + aula.getProfessor().getNome());
+            System.out.print("Alunos Inscritos: ");
+            for (Aluno aluno : aula.getAlunosInscritos()) {
+                System.out.print(aluno.getNome() + ", ");
+            }
+            System.out.println();  // Nova linha após listar alunos
+        }
     }
 
     protected void menuProfessor(GestaoGinasio ginasio) {

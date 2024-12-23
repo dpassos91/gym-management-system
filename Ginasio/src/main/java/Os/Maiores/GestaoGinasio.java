@@ -48,25 +48,25 @@ public class GestaoGinasio {
     public void inicializarUtilizadores() {
         adicionarUtilizador(new Recepcionista("baratheon", "123", "recep", "Diogo", "09876", this, sc));
         adicionarUtilizador(new Professor("anocas", "456", "prof", "Ana", "12345", sc));
-        adicionarUtilizador(new Aluno("camilo", "789", "aluno", "Camilo", "23456", subs.get(0), sc));
+        adicionarUtilizador(new Aluno("camilo", "789", "aluno", "Camilo", "23456", subs.get(0), this, sc));
         adicionarUtilizador(new Recepcionista("sousa", "432", "recep", "Sofia", "11111", this, sc));
         adicionarUtilizador(new Professor("matos", "321", "prof", "Miguel", "22222", sc));
-        adicionarUtilizador(new Aluno("freitas", "210", "aluno", "Felipe", "33333", subs.get(1), sc));
+        adicionarUtilizador(new Aluno("freitas", "210", "aluno", "Felipe", "33333", subs.get(1), this, sc));
         adicionarUtilizador(new Recepcionista("dias", "654", "recep", "Diana", "44444", this, sc));
         adicionarUtilizador(new Professor("silva", "987", "prof", "Simão", "55555", sc));
-        adicionarUtilizador(new Aluno("melo", "876", "aluno", "Mariana", "66666", subs.get(0), sc));
+        adicionarUtilizador(new Aluno("melo", "876", "aluno", "Mariana", "66666", subs.get(0), this, sc));
         adicionarUtilizador(new Recepcionista("lima", "765", "recep", "Luís", "77777", this, sc));
         adicionarUtilizador(new Professor("costa", "654", "prof", "Clara", "88888", sc));
-        adicionarUtilizador(new Aluno("pinto", "543", "aluno", "Paulo", "99999", subs.get(1), sc));
+        adicionarUtilizador(new Aluno("pinto", "543", "aluno", "Paulo", "99999", subs.get(1), this, sc));
         adicionarUtilizador(new Recepcionista("nunes", "321", "recep", "Nuno", "10101", this, sc));
         adicionarUtilizador(new Professor("rocha", "210", "prof", "Rita", "20202", sc));
-        adicionarUtilizador(new Aluno("correia", "109", "aluno", "Carlos", "30303", subs.get(0), sc));
+        adicionarUtilizador(new Aluno("correia", "109", "aluno", "Carlos", "30303", subs.get(0), this, sc));
         adicionarUtilizador(new Recepcionista("luz", "098", "recep", "Laura", "40404", this, sc));
         adicionarUtilizador(new Professor("mendes", "987", "prof", "Marco", "50505", sc));
-        adicionarUtilizador(new Aluno("lopes", "876", "aluno", "Lara", "60606", subs.get(1), sc));
+        adicionarUtilizador(new Aluno("lopes", "876", "aluno", "Lara", "60606", subs.get(1), this, sc));
         adicionarUtilizador(new Recepcionista("santos", "765", "recep", "Sérgio", "70707", this, sc));
         adicionarUtilizador(new Professor("ferreira", "654", "prof", "Fábio", "80808", sc));
-        adicionarUtilizador(new Aluno("oliveira", "543", "aluno", "Olivia", "90909", subs.get(0), sc));
+        adicionarUtilizador(new Aluno("oliveira", "543", "aluno", "Olivia", "90909", subs.get(0), this, sc));
         adicionarUtilizador(new Recepcionista("ribeiro", "432", "recep", "Ricardo", "11211", this, sc));
         adicionarUtilizador(new Professor("cardoso", "321", "prof", "Carla", "21312", sc));
     }
