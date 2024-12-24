@@ -1,13 +1,18 @@
 package Os.Maiores;
 
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Scanner;
 
-    public class Professor extends Utilizador {
+public class Professor extends Utilizador {
     double salarioBase;
     protected GestaoGinasio ginasio;
+
+    //TODO
+    // USAR BIGDECIMAL em vez de double, permite usar com exatidão duas casas decimais
     //double premio = nº de alunos * 0.50;
 
     public Professor(String username, String password, String tipo, String nome, String NIF, GestaoGinasio ginasio, Scanner sc) {
@@ -16,15 +21,20 @@ import java.util.Scanner;
         this.ginasio = ginasio;
     }
 
+    public Professor(JSONObject jsonObject, Scanner sc) {
+        super(jsonObject, sc);
+        this.salarioBase = 2400d;
+    }
+
     // Mét0do EXPERIMENTAL para consulta de aulas mediante a classe
     @Override
     public void consultaGeralAulas() {
-        List<Aula> aulas = ginasio.getAulas();
+        List<Aula> aulas = GestaoGinasio.getInstance().getAulas();
         for (Aula aula : aulas) {
             System.out.println(aula.toString());
             System.out.print("Alunos Inscritos: ");
             System.out.println();
-            for (Aluno aluno : aula.getAlunosInscritos(ginasio.utilizadorActual)) {
+            for (Aluno aluno : aula.getAlunosInscritos(GestaoGinasio.getInstance().getUtilizadorActual())) {
                 System.out.print(aluno.getNome() + ", ");
             }
             System.out.println();  // Nova linha após listar alunos
@@ -34,8 +44,8 @@ import java.util.Scanner;
     protected void menuProfessor(GestaoGinasio ginasio) {
         boolean continua = true;
 
-        System.out.println("Bem-vindo(a) " + ginasio.utilizadorActual.getNome() + "!");
-        System.out.println(ginasio.utilizadorActual.getID());
+        System.out.printf("Bem-vindo(a) %s!%n", this.getNome());
+        System.out.println(ginasio.getUtilizadorActual().getID());
 
         while (continua) {
             System.out.println("O que deseja fazer?");
@@ -49,31 +59,28 @@ import java.util.Scanner;
 
 
             switch (opcao) {
-                case 1:
+                case 1 -> {
                     GestaoGinasio.clearScreen();
                     menuProfessorGestaoConta(ginasio);
-                    break;
-                case 2:
+                }
+                case 2 -> {
                     GestaoGinasio.clearScreen();
                     menuProfessorGestaoAulas(ginasio);
-                    break;
-                case 3:
+                }
+                case 3 -> {
                     GestaoGinasio.clearScreen();
                     menuProfessorGestaoFinanceira(ginasio);
-                    break;
-                case 4:
+                }
+                case 4 -> {
                     GestaoGinasio.clearScreen();
                     ginasio.logout();
                     continua = false; // Encerra o loop
                     continue; // Salta para a verificação final sem perguntar se quer continuar
-            }
-
-            if (!continua) {
-                break; // Se já decidido para sair, saia do loop
+                }
             }
 
             // Condição para voltar ao início do menu ou para sair do programa
-            System.out.println("\n" + ginasio.utilizadorActual.getNome() + ", deseja efectuar mais alguma operação?");
+            System.out.printf("\n%s, deseja efectuar mais alguma operação?%n", this.getNome());
             System.out.println("1. Sim");
             System.out.println("2. Não");
             System.out.print("Escolha uma opção: ");

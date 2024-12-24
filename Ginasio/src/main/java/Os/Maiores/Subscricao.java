@@ -1,5 +1,7 @@
 package Os.Maiores;
 
+import org.json.JSONObject;
+
 public class Subscricao {
 
     private String nome;
@@ -11,6 +13,12 @@ public class Subscricao {
         this.nome = nome;
         this.custoMensal = custoMensal;
         this.limiteAulas = limiteAulas;
+    }
+
+    public Subscricao(JSONObject jsonObject){
+        this.nome = jsonObject.getString("nome");
+        this.custoMensal = jsonObject.getDouble("custoMensal");
+        this.limiteAulas = jsonObject.getInt("limiteAulas");
     }
 
     public String getNome() {

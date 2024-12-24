@@ -1,5 +1,9 @@
 package Os.Maiores;
 
+import lombok.Getter;
+import lombok.Setter;
+import org.json.JSONObject;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.InputMismatchException;
@@ -8,11 +12,18 @@ import java.util.Scanner;
 public abstract class Utilizador {
     private static final Map<String, Integer> contadorIDPorClasse = new HashMap<>();
     private String id;
+    @Getter
+    @Setter
     private String username;
+    @Getter
+    @Setter
     private String password;
+    @Getter
     private String tipo;
+    @Getter
     private String nome;
-    private String NIF;
+    @Getter
+    private int NIF;
     protected Scanner sc;
     //private static int contadorID = 0;
 
@@ -21,7 +32,17 @@ public abstract class Utilizador {
         this.password = password;
         this.tipo = tipo;
         this.nome = nome;
-        this.NIF = NIF;
+        this.NIF = Integer.parseInt(NIF);
+        this.sc = sc;
+        this.id = gerarID();
+    }
+
+    public Utilizador(JSONObject jsonObject, Scanner sc){
+        this.username = jsonObject.getString("username");
+        this.password = jsonObject.getString("password");
+        this.tipo = jsonObject.getString("tipo");
+        this.nome = jsonObject.getString("nome");
+        this.NIF = jsonObject.getInt("NIF");
         this.sc = sc;
         this.id = gerarID();
     }
@@ -40,41 +61,13 @@ public abstract class Utilizador {
         return id;
     }
 
-    public String getUsername() {
-        return username;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public String getTipo() {
-        return tipo;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public String getNIF() {
-        return NIF;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
     // Mét0do para ler e validar a opção escolhida
     public int leOpcao(Scanner sc, int maxOpcao) {
         int opcao = 0;
         while (true) {
             try {
-                opcao = sc.nextInt();
-                sc.nextLine();  // Limpa buffer de entrada após ler o número
+                opcao = new VerificadorInputs().verificaInputInt(sc);
+                //sc.nextLine();  // Limpa buffer de entrada após ler o número
                 if (opcao >= 1 && opcao <= maxOpcao) {
                     return opcao;
                 } else {
