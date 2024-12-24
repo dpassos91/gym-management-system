@@ -24,7 +24,7 @@ import java.util.Scanner;
             System.out.println(aula.toString());
             System.out.print("Alunos Inscritos: ");
             System.out.println();
-            for (Aluno aluno : aula.getAlunosInscritos()) {
+            for (Aluno aluno : aula.getAlunosInscritos(ginasio.utilizadorActual)) {
                 System.out.print(aluno.getNome() + ", ");
             }
             System.out.println();  // Nova linha após listar alunos

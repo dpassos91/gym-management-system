@@ -1,7 +1,7 @@
 package Os.Maiores;
 
 import java.time.format.TextStyle;
-import java.util.List;
+import java.util.List;""
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -42,7 +42,7 @@ public class Aluno extends Utilizador {
                 formatarDiaSemana(aula.getHorario().getDiaSemana().getDisplayName(TextStyle.FULL, new Locale("pt", "PT"))),
                 aula.getHorario().getHoraInicio(),
                 aula.getHorario().getHoraFim(),
-                aula.getLimiteParticipantes() - aula.getAlunosInscritos().size(),
+                aula.getLimiteParticipantes(), //- aula.getAlunosInscritos(ginasio.utilizadorActual).size(),
                 aula.getProfessor().getNome(),
                 aula.getTipoAula().getDescricaoAula(),
                 aula.getTipoAula().getIntensidadeAula());
