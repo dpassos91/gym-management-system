@@ -2,11 +2,13 @@ package Os.Maiores;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.json.JSONObject;
 
 import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Scanner;
 
 public class Aula {
     private static int contadorID = 0; // Contador estático para gerar IDs únicos automaticamente
@@ -46,6 +48,11 @@ public class Aula {
         this.idAula = gerarIdAula();
     }
 
+    public Aula(JSONObject jsonObject, Scanner sc) {
+        super();
+
+    }
+
     // Mét0do para gerar um ID de aula
     private String gerarIdAula() {
         contadorID++; // Incrementa o contador a cada nova instância
@@ -65,6 +72,7 @@ public class Aula {
         return null;
     }
 
+    //TODO
     // ????????????????????????????????
     // A REVER SE PRECISAMOS DISTO AQUI
     public void inicializarAulas() {
@@ -99,6 +107,7 @@ public class Aula {
         return alunosInscritos.remove(aluno);
     }
 
+    //TODO
     // ???????????????????
     // A REVER SE PRECISAMOS DISTO AQUI
     public void menuAula() {
