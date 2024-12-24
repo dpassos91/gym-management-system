@@ -1,5 +1,7 @@
 package Os.Maiores;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.json.JSONObject;
 
 import java.util.HashMap;
@@ -10,10 +12,17 @@ import java.util.Scanner;
 public abstract class Utilizador {
     private static final Map<String, Integer> contadorIDPorClasse = new HashMap<>();
     private String id;
+    @Getter
+    @Setter
     private String username;
+    @Getter
+    @Setter
     private String password;
+    @Getter
     private String tipo;
+    @Getter
     private String nome;
+    @Getter
     private int NIF;
     protected Scanner sc;
     //private static int contadorID = 0;
@@ -50,34 +59,6 @@ public abstract class Utilizador {
 
     public String getID() {
         return id;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public String getTipo() {
-        return tipo;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public int getNIF() {
-        return NIF;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
     }
 
     // Mét0do para ler e validar a opção escolhida

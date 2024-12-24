@@ -23,7 +23,7 @@ public class GestaoGinasioTest {
     public void testLoginSucesso() {
         ginasio.exibirLogin();
         assertNotNull(ginasio.getUtilizadorActual());
-        assertTrue(ginasio.getUtilizadorActual() instanceof Professor);
+        assertInstanceOf(Professor.class, ginasio.getUtilizadorActual());
         assertEquals("Ana", ginasio.getUtilizadorActual().getNome());
     }
 

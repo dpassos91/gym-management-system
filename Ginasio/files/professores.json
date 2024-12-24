@@ -1,0 +1,66 @@
+[
+  {
+    "username": "anocas",
+    "password": "456",
+    "tipo": "prof",
+    "nome": "Ana",
+    "NIF": "12345",
+    "ginasio": "this"
+  },
+  {
+    "username": "matos",
+    "password": "321",
+    "tipo": "prof",
+    "nome": "Miguel",
+    "NIF": "22222",
+    "ginasio": "this"
+  },
+  {
+    "username": "silva",
+    "password": "987",
+    "tipo": "prof",
+    "nome": "Simão",
+    "NIF": "55555",
+    "ginasio": "this"
+  },
+  {
+    "username": "costa",
+    "password": "654",
+    "tipo": "prof",
+    "nome": "Clara",
+    "NIF": "88888",
+    "ginasio": "this"
+  },
+  {
+    "username": "rocha",
+    "password": "210",
+    "tipo": "prof",
+    "nome": "Rita",
+    "NIF": "20202",
+    "ginasio": "this"
+  },
+  {
+    "username": "mendes",
+    "password": "987",
+    "tipo": "prof",
+    "nome": "Marco",
+    "NIF": "50505",
+    "ginasio": "this"
+  },
+  {
+    "username": "ferreira",
+    "password": "654",
+    "tipo": "prof",
+    "nome": "Fábio",
+    "NIF": "80808",
+    "ginasio": "this"
+  },
+  {
+    "username": "cardoso",
+    "password": "321",
+    "tipo": "prof",
+    "nome": "Carla",
+    "NIF": "21312",
+    "ginasio": "this"
+  }
+]

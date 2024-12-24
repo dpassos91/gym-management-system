@@ -1,5 +1,7 @@
 package Os.Maiores;
 
+import org.json.JSONObject;
+
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -16,18 +18,25 @@ public class Recepcionista extends Utilizador {
         super(username, password, tipo, nome, NIF, sc);
         this.ginasio = ginasio;
     }
+
+    public Recepcionista(JSONObject jsonObject, Scanner sc) {
+        super(jsonObject, sc);
+        this.ginasio = ginasio;
+    }
+
     //TODO
     // Verificar no código t0do a necessidade de utilização de objecto macro ginasio
 
     // Mét0do EXPERIMENTAL para consulta de aulas mediante a classe
     @Override
     public void consultaGeralAulas() {
-        List<Aula> aulas = ginasio.getAulas();
+        //
+        List<Aula> aulas = GestaoGinasio.getInstance().getAulas();
         for (Aula aula : aulas) {
             System.out.println(aula.toString());
             System.out.print("Alunos Inscritos: ");
             System.out.println();
-            for (Aluno aluno : aula.getAlunosInscritos(ginasio.utilizadorActual)) {
+            for (Aluno aluno : aula.getAlunosInscritos(ginasio.getUtilizadorActual())) {
                 System.out.print(aluno.getNome() + ", ");
             }
             System.out.println();  // Nova linha após listar alunos
@@ -35,11 +44,11 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do de Menu de Recepcionista
-    public void menuRecepcionista() {
+    public void menuRecepcionista(GestaoGinasio ginasio) {
         boolean continua = true;
 
-        System.out.println("Bem-vindo(a) " + ginasio.utilizadorActual.getNome() + "!");
-        System.out.println(ginasio.utilizadorActual.getID());
+        System.out.printf("Bem-vindo(a) %s!%n", this.getNome());
+        System.out.println(ginasio.getUtilizadorActual().getID());
 
         while (continua) {
             System.out.println("O que deseja fazer?");
@@ -96,7 +105,7 @@ public class Recepcionista extends Utilizador {
             }
 
             // Condição para voltar ao início do menu ou para sair do programa
-            System.out.println("\n" + ginasio.utilizadorActual.getNome() + ", deseja efectuar mais alguma operação?");
+            System.out.println("\n" + ginasio.getUtilizadorActual().getNome() + ", deseja efectuar mais alguma operação?");
             System.out.println("1. Sim");
             System.out.println("2. Não");
             System.out.print("Escolha uma opção: ");
@@ -156,7 +165,7 @@ public class Recepcionista extends Utilizador {
                 break;
             case 7:
                 GestaoGinasio.clearScreen();
-                menuRecepcionista();
+                menuRecepcionista(ginasio);
                 break;
         }
     }
@@ -649,7 +658,7 @@ public class Recepcionista extends Utilizador {
                 break;
             case 5:
                 GestaoGinasio.clearScreen();
-                menuRecepcionista();
+                menuRecepcionista(ginasio);
                 break;
         }
     }

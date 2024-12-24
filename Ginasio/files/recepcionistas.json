@@ -1,0 +1,66 @@
+[
+  {
+    "username": "baratheon",
+    "password": "123",
+    "tipo": "recep",
+    "nome": "Diogo",
+    "NIF": "09876",
+    "ginasio": "this"
+  },
+  {
+    "username": "sousa",
+    "password": "432",
+    "tipo": "recep",
+    "nome": "Sofia",
+    "NIF": "11111",
+    "ginasio": "this"
+  },
+  {
+    "username": "dias",
+    "password": "654",
+    "tipo": "recep",
+    "nome": "Diana",
+    "NIF": "44444",
+    "ginasio": "this"
+  },
+  {
+    "username": "lima",
+    "password": "765",
+    "tipo": "recep",
+    "nome": "Luís",
+    "NIF": "77777",
+    "ginasio": "this"
+  },
+  {
+    "username": "nunes",
+    "password": "321",
+    "tipo": "recep",
+    "nome": "Nuno",
+    "NIF": "10101",
+    "ginasio": "this"
+  },
+  {
+    "username": "luz",
+    "password": "098",
+    "tipo": "recep",
+    "nome": "Laura",
+    "NIF": "40404",
+    "ginasio": "this"
+  },
+  {
+    "username": "santos",
+    "password": "765",
+    "tipo": "recep",
+    "nome": "Sérgio",
+    "NIF": "70707",
+    "ginasio": "this"
+  },
+  {
+    "username": "ribeiro",
+    "password": "432",
+    "tipo": "recep",
+    "nome": "Ricardo",
+    "NIF": "11211",
+    "ginasio": "this"
+  }
+]
