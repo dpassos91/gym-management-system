@@ -1,5 +1,7 @@
 package Os.Maiores;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.json.JSONObject;
 
 import java.time.format.TextStyle;
@@ -10,6 +12,10 @@ import java.util.Scanner;
 import static Os.Maiores.Aula.formatarDiaSemana;
 
 public class Aluno extends Utilizador {
+    // Setter para a Subscricao, permite alterar a subscrição do aluno
+    // Getter para a Subscricao
+    @Setter
+    @Getter
     private Subscricao subscricao;
     protected GestaoGinasio ginasio;
 
@@ -25,16 +31,6 @@ public class Aluno extends Utilizador {
         this.ginasio = ginasio;
     }
 
-    // Getter para a Subscricao
-    public Subscricao getSubscricao() {
-        return subscricao;
-    }
-
-    // Setter para a Subscricao, permite alterar a subscrição do aluno
-    public void setSubscricao(Subscricao subscricao) {
-        this.subscricao = subscricao;
-    }
-
     @Override
     public void consultaGeralAulas() {
         List<Aula> aulas = ginasio.getAulas();
@@ -47,7 +43,7 @@ public class Aluno extends Utilizador {
     private String aulaDetalhes(Aula aula) {
         return String.format("Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
                 aula.getTipoAula().getNomeAula(),
-                formatarDiaSemana(aula.getHorario().getDiaSemana().getDisplayName(TextStyle.FULL, new Locale("pt", "PT"))),
+                formatarDiaSemana(aula.getHorario().getDiaSemana().getDisplayName(TextStyle.FULL,  Locale.forLanguageTag("pt-PT"))),
                 aula.getHorario().getHoraInicio(),
                 aula.getHorario().getHoraFim(),
                 aula.getLimiteParticipantes(), //- aula.getAlunosInscritos(ginasio.utilizadorActual).size(),
@@ -61,8 +57,8 @@ public class Aluno extends Utilizador {
         Scanner sc = new Scanner(System.in);
         boolean continua = true;
 
-        System.out.println("Bem-vindo(a) " + ginasio.utilizadorActual.getNome() + "!");
-        System.out.println(ginasio.utilizadorActual.getID());
+        System.out.println("Bem-vindo(a) " + ginasio.getUtilizadorActual().getNome() + "!");
+        System.out.println(ginasio.getUtilizadorActual().getID());
 
         while (continua) {
             System.out.println("O que deseja fazer?");
@@ -95,7 +91,7 @@ public class Aluno extends Utilizador {
             }
 
             // Condição para voltar ao início do menu ou para sair do programa
-            System.out.println("\n" + ginasio.utilizadorActual.getNome() + ", deseja efectuar mais alguma operação?");
+            System.out.printf("\n%s, deseja efectuar mais alguma operação?%n", ginasio.getUtilizadorActual().getNome());
             System.out.println("1. Sim");
             System.out.println("2. Não");
             System.out.print("Escolha uma opção: ");

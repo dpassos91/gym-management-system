@@ -1,5 +1,8 @@
 package Os.Maiores;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
@@ -8,12 +11,23 @@ import java.util.Locale;
 public class Aula {
     private static int contadorID = 0; // Contador estático para gerar IDs únicos automaticamente
     private String idAula; // ID único para cada aula
+    // Getter para horário
+    @Getter
     public Horario horario;
+    // Getter para professor
+    @Getter
     public Professor professor;
+    // Getter para tipo de aula
+    @Getter
     public TipoAula tipoAula;
+    // Setter para limite de participantes
+    // A REVER SE PRECISAMOS DISTO AQUI
+    // Getter para limite de participantes
+    @Setter
+    @Getter
     private int limiteParticipantes;
-    private ArrayList<Aluno> alunosInscritos;
-    private GestaoGinasio gestaoGinasio;
+    private final ArrayList<Aluno> alunosInscritos;
+    private final GestaoGinasio gestaoGinasio;
 
     public Aula(GestaoGinasio gestaoGinasio, Horario horario, TipoAula tipoAula, String IDProf, int limiteParticipantes) {
         this.horario = horario;
@@ -38,29 +52,9 @@ public class Aula {
         return String.format("L%03d", contadorID);
     }
 
-    // Getter para horário
-    public Horario getHorario() {
-        return horario;
-    }
-
-    // Getter para professor
-    public Professor getProfessor() {
-        return professor;
-    }
-
-    // Getter para limite de participantes
-    public int getLimiteParticipantes() {
-        return limiteParticipantes;
-    }
-
     // Getter para ID de aula
     public String getIDAula() {
         return idAula;
-    }
-
-    // Getter para tipo de aula
-    public TipoAula getTipoAula() {
-        return tipoAula;
     }
 
     // Mét0do seguro para acesso à lista de alunos inscritos (apenas por Recepcionista e Professor)
@@ -69,12 +63,6 @@ public class Aula {
             return new ArrayList<>(alunosInscritos); // Retorna uma cópia para proteger a lista original
         }
         return null;
-    }
-
-    // Setter para limite de participantes
-    // A REVER SE PRECISAMOS DISTO AQUI
-    public void setLimiteParticipantes(int limiteParticipantes) {
-        this.limiteParticipantes = limiteParticipantes;
     }
 
     // ????????????????????????????????
@@ -86,8 +74,8 @@ public class Aula {
     public boolean inscreverAluno(String ID) {
         if (alunosInscritos.size() < limiteParticipantes) {
             Utilizador utilizador = gestaoGinasio.encontrarUtilizadorPorID(ID);
-            if (utilizador instanceof Aluno) { // Verificar se o utilizador é realmente um Aluno
-                Aluno aluno = (Aluno) utilizador; // Cast seguro após verificar com instanceof
+            if (utilizador instanceof Aluno aluno) { // Verificar se o utilizador é realmente um Aluno
+                // Cast seguro após verificar com instanceof
                 if (!alunosInscritos.contains(aluno)) {
                     alunosInscritos.add(aluno); // Adicionar o Aluno à lista
                     System.out.println("Inscrição efectuada com sucesso!");
@@ -121,7 +109,7 @@ public class Aula {
         String[] palavras = dia.split("-"); // Divide o nome em palavras, assumindo que podem usar hífen no futuro
         StringBuilder diaFormatado = new StringBuilder();
         for (String palavra : palavras) {
-            if (diaFormatado.length() > 0) {
+            if (!diaFormatado.isEmpty()) {
                 diaFormatado.append("-"); // Adiciona hífen entre as palavras, se necessário
             }
             // Capitaliza a primeira letra de cada palavra
@@ -136,10 +124,10 @@ public class Aula {
         return String.format("ID: %s, Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
                 getIDAula(),
                 tipoAula.getNomeAula(),
-                formatarDiaSemana(horario.getDiaSemana().getDisplayName(TextStyle.FULL, new Locale("pt", "PT"))),
+                formatarDiaSemana(horario.getDiaSemana().getDisplayName(TextStyle.FULL, Locale.forLanguageTag("pt-PT"))),
                 horario.getHoraInicio(),
                 horario.getHoraFim(),
-                getLimiteParticipantes() - alunosInscritos.size(),
+                getLimiteParticipantes(),// - alunosInscritos.size(),
                 professor.getNome(),
                 tipoAula.getDescricaoAula(),
                 tipoAula.getIntensidadeAula());
