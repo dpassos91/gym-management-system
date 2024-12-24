@@ -757,7 +757,7 @@ public class Recepcionista extends Utilizador {
         } while (limiteParticipantes < 10 || limiteParticipantes > 30);
 
         // Criar aula
-        ginasio.getAulas().add(new Aula(ginasio, horario, tipoAula, professorID , limiteParticipantes));
+        ginasio.getAulas().add(new Aula(ginasio, horario, tipoAula, professorID, limiteParticipantes));
 
         System.out.println();
         System.out.print("Aula criada com sucesso!");
@@ -1048,7 +1048,7 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do para cancelar aula
-    public void cancelarAula () {
+    public void cancelarAula() {
         consultaGeralAulas();
         System.out.println();
 
@@ -1074,7 +1074,7 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do para marcar presenças na aula
-    public void marcarPresencas () {
+    public void marcarPresencas() {
 
     }
 

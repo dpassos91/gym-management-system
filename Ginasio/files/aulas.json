@@ -1,0 +1,212 @@
+{
+  "aulas": [
+    {
+      "horario": {
+        "dia": "MONDAY",
+        "inicio": "07:00",
+        "fim": "08:00",
+        "dataInicio": "2024-01-01",
+        "dataFim": "2025-12-31"
+      },
+      "tipoAula": {
+        "nome": "Yoga",
+        "descricao": "Yoga para iniciantes",
+        "nivel": "Acessível"
+      },
+      "professorId": "P001",
+      "capacidade": 10
+    },
+    {
+      "horario": {
+        "dia": "MONDAY",
+        "inicio": "09:00",
+        "fim": "10:00",
+        "dataInicio": "2024-01-01",
+        "dataFim": "2025-12-31"
+      },
+      "tipoAula": {
+        "nome": "Pilates",
+        "descricao": "Pilates para iniciantes",
+        "nivel": "Acessível"
+      },
+      "professorId": "P002",
+      "capacidade": 12
+    },
+    {
+      "horario": {
+        "dia": "MONDAY",
+        "inicio": "10:30",
+        "fim": "11:30",
+        "dataInicio": "2024-01-01",
+        "dataFim": "2025-12-31"
+      },
+      "tipoAula": {
+        "nome": "Spinning",
+        "descricao": "Ciclismo indoor intenso",
+        "nivel": "Intenso"
+      },
+      "professorId": "P003",
+      "capacidade": 15
+    },
+    {
+      "horario": {
+        "dia": "MONDAY",
+        "inicio": "17:00",
+        "fim": "18:00",
+        "dataInicio": "2024-01-01",
+        "dataFim": "2025-12-31"
+      },
+      "tipoAula": {
+        "nome": "Zumba",
+        "descricao": "Dança fitness",
+        "nivel": "Moderado"
+      },
+      "professorId": "P004",
+      "capacidade": 20
+    },
+    {
+      "horario": {
+        "dia": "TUESDAY",
+        "inicio": "08:00",
+        "fim": "09:00",
+        "dataInicio": "2024-01-01",
+        "dataFim": "2025-12-31"
+      },
+      "tipoAula": {
+        "nome": "Boxe",
+        "descricao": "Treino de boxe",
+        "nivel": "Intenso"
+      },
+      "professorId": "P005",
+      "capacidade": 15
+    },
+    {
+      "horario": {
+        "dia": "TUESDAY",
+        "inicio": "10:00",
+        "fim": "11:00",
+        "dataInicio": "2024-01-01",
+        "dataFim": "2025-12-31"
+      },
+      "tipoAula": {
+        "nome": "Dança",
+        "descricao": "Dança fitness variada",
+        "nivel": "Moderado"
+      },
+      "professorId": "P006",
+      "capacidade": 20
+    },
+    {
+      "horario": {
+        "dia": "TUESDAY",
+        "inicio": "17:30",
+        "fim": "18:30",
+        "dataInicio": "2024-01-01",
+        "dataFim": "2025-12-31"
+      },
+      "tipoAula": {
+        "nome": "Treino Funcional",
+        "descricao": "Exercícios funcionais",
+        "nivel": "Intenso"
+      },
+      "professorId": "P007",
+      "capacidade": 15
+    },
+    {
+      "horario": {
+        "dia": "WEDNESDAY",
+        "inicio": "07:30",
+        "fim": "08:30",
+        "dataInicio": "2024–01–01",
+        "dataFim": "2025–12–31"
+      },
+      "tipoAula": {
+        "nome": "Yoga",
+        "descricao": "Yoga avançado",
+        "nivel": "Intenso"
+      },
+      "professorId": "P001",
+      "capacidade": 10
+    },
+    {
+      "horario": {
+        "dia": "WEDNESDAY",
+        "inicio": "10:30",
+        "fim": "11:30",
+        "dataInicio": "2024–01–01",
+        "dataFim": "2025–12–31"
+      },
+      "tipoAula": {
+        "nome": "Pilates",
+        "descricao": "Pilates avançado",
+        "nivel": "Intenso"
+      },
+      "professorId": "P002",
+      "capacidade": 12
+    },
+    {
+      "horario": {
+        "dia": "THURSDAY",
+        "inicio": "08:00",
+        "fim": "09:00",
+        "dataInicio": "2024–01–01",
+        "dataFim": "2025–12–31"
+      },
+      "tipoAula": {
+        "nome": "Spinning",
+        "descricao": "Ciclismo indoor intenso",
+        "nivel": "Intenso"
+      },
+      "professorId": "P003",
+      "capacidade": 15
+    },
+    {
+      "horario": {
+        "dia": "FRIDAY",
+        "inicio": "07:00",
+        "fim": "08:00",
+        "dataInicio": "2024–01–01",
+        "dataFim": "2025–12–31"
+      },
+      "tipoAula": {
+        "nome": "Zumba",
+        "descricao": "Dança fitness",
+        "nivel": "Moderado"
+      },
+      "professorId": "P004",
+      "capacidade": 20
+    },
+    {
+      "horario": {
+        "dia": "SATURDAY",
+        "inicio": "09:00",
+        "fim": "10:00",
+        "dataInicio": "2024–01–01",
+        "dataFim": "2025–12–31"
+      },
+      "tipoAula": {
+        "nome": "Yoga Restaurativa",
+        "descricao": "Yoga para relaxamento profundo。",
+        "nivel": "Leve"
+      },
+      "professorId": "P001",
+      "capacidade": 15
+    },
+    {
+      "horario": {
+        "dias": "SUNDAY",
+        "inicio": "10:00",
+        "fim": "11:00",
+        "dataInicio": "2024-01-01",
+        "dataFim": "2025-12-31"
+      },
+      "tipoAula": {
+        "nome": "Pilates para Crianças",
+        "descricao": "Introdução ao Pilates para crianças.",
+        "nivel": "Leve"
+      },
+      "professorId": "P002",
+      "capacidade": 12
+    }
+  ]
+}

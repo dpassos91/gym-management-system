@@ -68,6 +68,7 @@ public class GestaoGinasio {
         lerAlunos();
         lerProfessores();
         lerRecepcionistas();
+        //lerAulas();
 
     }
 
@@ -153,6 +154,34 @@ public class GestaoGinasio {
         }
     }
 
+    /*private void lerAulas() {
+        String AULAS_FILE_PATH = configReader.getProperty("caminhoAulas");
+        File ficheiro = new LeitorFicheiros().readFile(AULAS_FILE_PATH);
+
+        JSONArray jsonArray;
+
+        try {
+            // Lê t0do o conteúdo do arquivo como uma String
+            String jsonString = Files.readString(ficheiro.toPath());
+            // Converte a String para JSONArray
+            jsonArray = new JSONArray(jsonString);
+        } catch (IOException e) {
+            logger.error("Erro ao ler o arquivo: {}", e.getMessage());
+            throw new RuntimeException(e);
+        }
+
+        logger.info("Tamanho do Json array: {}", jsonArray.length());
+        if (!jsonArray.isEmpty()) {
+            jsonArray.forEach(jsonObject -> {
+                if (jsonObject instanceof JSONObject aulasJsonObject) {
+                    Aula aula = new Aula(aulasJsonObject, sc);
+                    aulas.add(new Aula(this, horario, aulaYoga, "P001", 10));
+                }
+            });
+        }
+    }
+*/
+
 
     private void inicializarAulas() {
         Horario horario = new Horario(DayOfWeek.MONDAY, LocalTime.of(17, 0), LocalTime.of(18, 0), LocalDate.of(2024, 1, 1),
@@ -223,8 +252,8 @@ public class GestaoGinasio {
 
             if (resposta.equals("não")) {
                 GestaoGinasio.clearScreen();
-                System.out.println("Obrigado por utilizar os nossos serviços :)");
                 logger.info("Sessão encerrada sem autenticação.");
+                System.out.println("Obrigado por utilizar os nossos serviços :)");
                 logout();
             }
         }
@@ -252,6 +281,4 @@ public class GestaoGinasio {
         }
         return null; // Retorna null se nenhum usuário com esse ID foi encontrado
     }
-
-
 }
