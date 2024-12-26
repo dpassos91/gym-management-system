@@ -36,7 +36,7 @@ public class Recepcionista extends Utilizador {
             System.out.println(aula.toString());
             System.out.print("Alunos Inscritos: ");
             System.out.println();
-            for (Aluno aluno : aula.getAlunosInscritos(ginasio.getUtilizadorActual())) {
+            for (Aluno aluno : aula.getAlunosInscritos(GestaoGinasio.getInstance().getUtilizadorActual())) {
                 System.out.print(aluno.getNome() + ", ");
             }
             System.out.println();  // Nova linha após listar alunos
@@ -48,7 +48,7 @@ public class Recepcionista extends Utilizador {
         boolean continua = true;
 
         System.out.printf("Bem-vindo(a) %s!%n", this.getNome());
-        System.out.println(ginasio.getUtilizadorActual().getID());
+        System.out.println(GestaoGinasio.getInstance().getUtilizadorActual().getID());
 
         while (continua) {
             System.out.println("O que deseja fazer?");
@@ -105,7 +105,7 @@ public class Recepcionista extends Utilizador {
             }
 
             // Condição para voltar ao início do menu ou para sair do programa
-            System.out.println("\n" + ginasio.getUtilizadorActual().getNome() + ", deseja efectuar mais alguma operação?");
+            System.out.println("\n" + GestaoGinasio.getInstance().getUtilizadorActual().getNome() + ", deseja efectuar mais alguma operação?");
             System.out.println("1. Sim");
             System.out.println("2. Não");
             System.out.print("Escolha uma opção: ");
@@ -176,7 +176,7 @@ public class Recepcionista extends Utilizador {
         List<Aluno> alunosList = new ArrayList<>();
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
-        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+        HashMap<String, Utilizador> utilizadores = GestaoGinasio.getInstance().getUtilizadores();
 
         // Itera sobre todos os utilizadores e filtrar apenas os alunos
         for (Utilizador utilizador : utilizadores.values()) {
@@ -265,7 +265,7 @@ public class Recepcionista extends Utilizador {
         boolean encontrado = false;
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
-        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+        HashMap<String, Utilizador> utilizadores = GestaoGinasio.getInstance().getUtilizadores();
 
         System.out.println();
         for (Utilizador utilizador : utilizadores.values()) {
@@ -295,7 +295,7 @@ public class Recepcionista extends Utilizador {
         boolean encontrado = false;
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
-        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+        HashMap<String, Utilizador> utilizadores = GestaoGinasio.getInstance().getUtilizadores();
 
         System.out.println();
         for (Utilizador utilizador : utilizadores.values()) {
@@ -356,8 +356,8 @@ public class Recepcionista extends Utilizador {
         String alunoID = sc.nextLine();
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
-        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
-        Utilizador aluno = ginasio.encontrarUtilizadorPorID(alunoID);
+        HashMap<String, Utilizador> utilizadores = GestaoGinasio.getInstance().getUtilizadores();
+        Utilizador aluno = GestaoGinasio.getInstance().encontrarUtilizadorPorID(alunoID);
         System.out.println();
         if (aluno instanceof Aluno) {
             System.out.println("Nome: " + aluno.getNome());
@@ -368,7 +368,7 @@ public class Recepcionista extends Utilizador {
             System.out.println("ID: " + aluno.getID());
 
             // Listar as subscrições disponíveis
-            ArrayList<Subscricao> subs = ginasio.getSubs();
+            ArrayList<Subscricao> subs = GestaoGinasio.getInstance().getSubs();
             System.out.println();
             System.out.println("Subscrições disponíveis:");
             for (int i = 0; i < subs.size(); i++) {
@@ -397,8 +397,8 @@ public class Recepcionista extends Utilizador {
         String alunoID = sc.nextLine();
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
-        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
-        Utilizador aluno = ginasio.encontrarUtilizadorPorID(alunoID);
+        HashMap<String, Utilizador> utilizadores = GestaoGinasio.getInstance().getUtilizadores();
+        Utilizador aluno = GestaoGinasio.getInstance().encontrarUtilizadorPorID(alunoID);
         System.out.println();
         if (aluno instanceof Aluno) {
             System.out.println("Nome: " + aluno.getNome());
@@ -434,7 +434,7 @@ public class Recepcionista extends Utilizador {
         String username = sc.nextLine();
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
-        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+        HashMap<String, Utilizador> utilizadores = GestaoGinasio.getInstance().getUtilizadores();
         Utilizador aluno = utilizadores.get(username);
         System.out.println();
         if (aluno instanceof Aluno) {
@@ -472,7 +472,7 @@ public class Recepcionista extends Utilizador {
     // Mét0do para criar Utilizador
     public void criarUtilizador() {
         // Acesso ao hashmap de utilizadores para encontrar o aluno
-        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+        HashMap<String, Utilizador> utilizadores = GestaoGinasio.getInstance().getUtilizadores();
 
         System.out.print("Introduza o nome do Utilizador: ");
         String nome = sc.nextLine();
@@ -503,7 +503,7 @@ public class Recepcionista extends Utilizador {
 
         switch (opcao) {
             case 1:
-                ArrayList<Subscricao> subs = ginasio.getSubs();
+                ArrayList<Subscricao> subs = GestaoGinasio.getInstance().getSubs();
                 System.out.println("Subscrições disponíveis:");
                 for (int i = 0; i < subs.size(); i++) {
                     System.out.println((i + 1) + ". " + subs.get(i).getNome());
@@ -539,7 +539,7 @@ public class Recepcionista extends Utilizador {
         List<Professor> profsList = new ArrayList<>();
 
         // Acesso ao hashmap de utilizadores para encontrar o professor
-        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+        HashMap<String, Utilizador> utilizadores = GestaoGinasio.getInstance().getUtilizadores();
 
         // Itera sobre todos os utilizadores e filtrar apenas os alunos
         for (Utilizador utilizador : utilizadores.values()) {
@@ -584,7 +584,7 @@ public class Recepcionista extends Utilizador {
         String username = sc.nextLine();
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
-        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+        HashMap<String, Utilizador> utilizadores = GestaoGinasio.getInstance().getUtilizadores();
         Utilizador utilizador = utilizadores.get(username);
         System.out.println();
         if (utilizador instanceof Aluno) {
@@ -719,7 +719,7 @@ public class Recepcionista extends Utilizador {
         }
 
         //Adiciona o horário à lista de horários após a verificação
-        ginasio.getHorarios().add(horario);
+        GestaoGinasio.getInstance().getHorarios().add(horario);
 
         // Criar o tipo de aula
         TipoAula tipoAula = criarTipoAula();
@@ -730,10 +730,14 @@ public class Recepcionista extends Utilizador {
         }
 
         // Adicionar o tipo de aula ao arraylist dos tipos de aula
-        ginasio.getTipoAulas().add(tipoAula);
+        GestaoGinasio.getInstance().getTipoAulas().add(tipoAula);
 
         // Associar um professor a cada aula
         String professorID = associarProfessor(horario);
+        Professor professor;
+
+        //TODO TERMINAR
+        GestaoGinasio.getInstance().getUtilizadores().values().stream().findFirst(utilizador -> (Professor) utilizador);
         if (professorID == null) {
             GestaoGinasio.clearScreen();
             menuGerirAulas();
@@ -757,7 +761,7 @@ public class Recepcionista extends Utilizador {
         } while (limiteParticipantes < 10 || limiteParticipantes > 30);
 
         // Criar aula
-        ginasio.getAulas().add(new Aula(ginasio, horario, tipoAula, professorID, limiteParticipantes));
+        GestaoGinasio.getInstance().getAulas().add(new Aula(horario, tipoAula, , limiteParticipantes));
 
         System.out.println();
         System.out.print("Aula criada com sucesso!");
@@ -941,22 +945,16 @@ public class Recepcionista extends Utilizador {
         System.out.print("Defina a intensidade da aula: ");
 
         int escolhaIntensidade = leOpcao(sc, 4);
-        String intensidade = "";
+        String intensidade = null;
 
         switch (escolhaIntensidade) {
-            case 1:
-                intensidade = "Acessível";
-                break;
-            case 2:
-                intensidade = "Moderado";
-                break;
-            case 3:
-                intensidade = "Desafiante";
-                break;
-            case 4:
-                intensidade = "Intensivo";
-                break;
+            case 1 -> intensidade = "Acessível";
+            case 2 -> intensidade = "Moderado";
+            case 3 -> intensidade = "Desafiante";
+            case 4 -> intensidade = "Intensivo";
         }
+
+        assert intensidade != null; // Verifica se intensidade tem valor diferente de null
 
         // Criação e retorno do tipo de aula
         System.out.println();
@@ -980,29 +978,28 @@ public class Recepcionista extends Utilizador {
 
         List<Professor> professoresDisponiveis = new ArrayList<>();
 
-        // Verifica disponibilidade dos professores
-        for (Utilizador usuario : ginasio.getUtilizadores().values()) {
-            if (usuario instanceof Professor) {
-                Professor professor = (Professor) usuario;
-                boolean disponivel = true; // Assume que o professor está disponível
+        // Este código utiliza a Stream API para buscar um objeto do tipo Professor entre os utilizadores do sistema.
+        // Ele filtra os utilizadores que são instâncias de Professor e, em seguida, verifica se não existem aulas existentes
+        // que conflitam com um novo horário usando noneMatch().
+        // O resultado é um Optional<Professor>, que pode conter um professor disponível ou estar vazio.
+        // Se um professor disponível for encontrado, ele é adicionado à lista 'professoresDisponiveis'.
+        Optional<Professor> professorOptional = GestaoGinasio.getInstance().getUtilizadores().values().stream()
+                .filter(utilizador -> utilizador instanceof Professor)
+                .map(utilizador -> (Professor) utilizador)
+                .filter(prof ->
+                        GestaoGinasio.getInstance().getAulas().stream()
+                                .noneMatch(aulaExistente ->
+                                        aulaExistente.getProfessor().getID().equals(prof.getID()) &&
+                                                horariosConflitam(aulaExistente.getHorario(), novoHorario)))
+                .findFirst();
 
-                // Verifica conflito de horários com as aulas já agendadas
-                for (Aula aula : ginasio.getAulas()) {
-                    if (aula.getProfessor().getID().equals(professor.getID()) && horariosConflitam(aula.getHorario(), novoHorario)) {
-                        disponivel = false;
-                        break;
-                    }
-                }
-
-                if (disponivel) {
-                    professoresDisponiveis.add(professor);
-                }
-            }
-        }
+        professorOptional.ifPresent(professoresDisponiveis::add);
 
         // Listar e escolher o professor
         if (!professoresDisponiveis.isEmpty()) {
 
+            //TODO
+            // Verificar este compare!!
             // Ordenar professores por nome de forma alfabética
             Collections.sort(professoresDisponiveis, new Comparator<Professor>() {
                 @Override
@@ -1059,7 +1056,7 @@ public class Recepcionista extends Utilizador {
             System.out.print("Digite o ID da aula que deseja cancelar: ");
             aulaID = sc.next();
 
-            for (Aula aula : ginasio.getAulas()) {
+            for (Aula aula : GestaoGinasio.getInstance().getAulas()) {
                 if (aula.getIDAula().equals(aulaID)) {
                     ginasio.getAulas().remove(aula);
                     System.out.println("Aula removida com sucesso!");

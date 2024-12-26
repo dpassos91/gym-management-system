@@ -40,7 +40,7 @@ public class GestaoGinasio {
     private ArrayList<TipoAula> tipoAulas;
 
     @Getter
-    private Utilizador utilizadorActual;
+    private Utilizador utilizadorActual = null;
 
     @Getter
     private static final GestaoGinasio instance = new GestaoGinasio();

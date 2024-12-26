@@ -11,6 +11,7 @@ import java.util.Scanner;
 
 public abstract class Utilizador {
     private static final Map<String, Integer> contadorIDPorClasse = new HashMap<>();
+    @Getter
     private String id;
     @Getter
     @Setter

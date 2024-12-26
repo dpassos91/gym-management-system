@@ -29,27 +29,20 @@ public class Aula {
     @Getter
     private int limiteParticipantes;
     private final ArrayList<Aluno> alunosInscritos;
-    private final GestaoGinasio gestaoGinasio;
 
-    public Aula(GestaoGinasio gestaoGinasio, Horario horario, TipoAula tipoAula, String IDProf, int limiteParticipantes) {
+    public Aula(Horario horario, TipoAula tipoAula, Professor professor, int limiteParticipantes) {
         this.horario = horario;
-
-        Utilizador utilizador = gestaoGinasio.encontrarUtilizadorPorID(IDProf);
-        if (utilizador instanceof Professor) {
-            this.professor = (Professor) utilizador;  // Cast seguro após a verificação
-        } //else {
-        // throw new IllegalArgumentException("Nenhum professor encontrado com o ID fornecido ou o utilizador não é um professor");
-        //}
-
+        this.professor = professor;
         this.tipoAula = tipoAula;
         this.limiteParticipantes = limiteParticipantes;
         this.alunosInscritos = new ArrayList<>();
-        this.gestaoGinasio = gestaoGinasio;
+
         this.idAula = gerarIdAula();
     }
 
-    public Aula(JSONObject jsonObject, Scanner sc) {
+    public Aula(JSONObject jsonObject, Scanner sc, ArrayList<Aluno> alunosInscritos, GestaoGinasio gestaoGinasio) {
         super();
+        this.alunosInscritos = alunosInscritos;
 
     }
 
@@ -79,18 +72,16 @@ public class Aula {
     }
 
     // Mét0do para inscrever um aluno
-    public boolean inscreverAluno(String ID) {
+    public boolean inscreverAluno(Aluno aluno) {
         if (alunosInscritos.size() < limiteParticipantes) {
-            Utilizador utilizador = gestaoGinasio.encontrarUtilizadorPorID(ID);
-            if (utilizador instanceof Aluno aluno) { // Verificar se o utilizador é realmente um Aluno
-                // Cast seguro após verificar com instanceof
-                if (!alunosInscritos.contains(aluno)) {
-                    alunosInscritos.add(aluno); // Adicionar o Aluno à lista
-                    System.out.println("Inscrição efectuada com sucesso!");
-                    return true; // Inscrição bem-sucedida
-                }
+
+            if (!alunosInscritos.contains(aluno)) {
+                alunosInscritos.add(aluno); // Adicionar o Aluno à lista
+                System.out.println("Inscrição efectuada com sucesso!");
+                return true; // Inscrição bem-sucedida
             }
         }
+
         System.out.println("Não é possível realizar a inscrição nesta aula.");
         return false; // Falha na inscrição
     }
