@@ -9,14 +9,18 @@ import static Os.Maiores.GestaoGinasio.logger;
 
 public class Ginasio {
 
-    // A classe mãe tem de ser serializável com implements Serialized
+    private static GestaoGinasio instance;
 
-    // Esta frase está aqui para garantir que o merge foi bem feito_2
+    public static GestaoGinasio getInstance() {
+        if (instance == null) {
+            instance = new GestaoGinasio();
+        }
+        return instance;
+    }
 
     public static void main(String[] args) {
-
-        GestaoGinasio ginasio = new GestaoGinasio();
+        instance = new GestaoGinasio();
         logger.info("Ginásio aberto");
-        ginasio.exibirLogin();
+        instance.exibirLogin();
     }
 }

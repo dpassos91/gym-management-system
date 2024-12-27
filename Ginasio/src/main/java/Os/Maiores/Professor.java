@@ -15,37 +15,32 @@ public class Professor extends Utilizador {
     // USAR BIGDECIMAL em vez de double, permite usar com exatidão duas casas decimais
     //double premio = nº de alunos * 0.50;
 
-    public Professor(String username, String password, String tipo, String nome, String NIF, GestaoGinasio ginasio, Scanner sc) {
-        super(username, password, tipo, nome, NIF, sc);
-        salarioBase = 2400.00;
-        this.ginasio = ginasio;
-    }
-
-    public Professor(JSONObject jsonObject, Scanner sc) {
-        super(jsonObject, sc);
+    public Professor(JSONObject jsonObject) {
+        super(jsonObject);
         this.salarioBase = 2400d;
     }
 
     // Mét0do EXPERIMENTAL para consulta de aulas mediante a classe
     @Override
     public void consultaGeralAulas() {
-        List<Aula> aulas = GestaoGinasio.getInstance().getAulas();
+        List<Aula> aulas = Ginasio.getInstance().getAulas();
         for (Aula aula : aulas) {
             System.out.println(aula.toString());
             System.out.print("Alunos Inscritos: ");
             System.out.println();
-            for (Aluno aluno : aula.getAlunosInscritos(GestaoGinasio.getInstance().getUtilizadorActual())) {
+            for (Aluno aluno : aula.getAlunosInscritos(Ginasio.getInstance().getUtilizadorActual())) {
                 System.out.print(aluno.getNome() + ", ");
             }
             System.out.println();  // Nova linha após listar alunos
         }
     }
 
-    protected void menuProfessor(GestaoGinasio ginasio) {
+    protected void menuProfessor() {
+        GestaoGinasio ginasio = Ginasio.getInstance();
         boolean continua = true;
 
         System.out.printf("Bem-vindo(a) %s!%n", this.getNome());
-        System.out.println(ginasio.getUtilizadorActual().getID());
+        System.out.println(ginasio.getUtilizadorActual().getId());
 
         while (continua) {
             System.out.println("O que deseja fazer?");
@@ -55,7 +50,7 @@ public class Professor extends Utilizador {
             System.out.println("4. Logout");
             System.out.print("Escolha uma opção: ");
 
-            int opcao = leOpcao(sc, 4);
+            int opcao = leOpcao(4);
 
 
             switch (opcao) {
@@ -84,7 +79,7 @@ public class Professor extends Utilizador {
             System.out.println("1. Sim");
             System.out.println("2. Não");
             System.out.print("Escolha uma opção: ");
-            int resposta = leOpcao(sc, 2);
+            int resposta = leOpcao(2);
 
             if (resposta == 2) {
                 ginasio.logout();
@@ -106,7 +101,7 @@ public class Professor extends Utilizador {
         System.out.println();
         System.out.print("Escolha uma opção: ");
 
-        int opcao = leOpcao(sc, 2);
+        int opcao = leOpcao(2);
 
         switch (opcao) {
             case 1:
@@ -116,7 +111,7 @@ public class Professor extends Utilizador {
             case 2:
                 System.out.println("A voltar atrás...");
                 GestaoGinasio.clearScreen();
-                menuProfessor(ginasio);
+                menuProfessor();
                 break;
         }
     }
@@ -130,7 +125,7 @@ public class Professor extends Utilizador {
         System.out.println();
         System.out.print("Escolha uma opção: ");
 
-        int opcao = leOpcao(sc, 4);
+        int opcao = leOpcao(4);
 
         switch (opcao) {
             case 1:
@@ -149,7 +144,7 @@ public class Professor extends Utilizador {
             case 3:
                 GestaoGinasio.clearScreen();
                 System.out.println("A voltar atrás...");
-                menuProfessor(ginasio);
+                menuProfessor();
                 break;
 
         }
@@ -163,7 +158,7 @@ public class Professor extends Utilizador {
         System.out.println();
         System.out.print("Escolha uma opção: ");
 
-        int opcao = leOpcao(sc, 2);
+        int opcao = leOpcao(2);
 
         switch (opcao) {
             case 1:
@@ -173,7 +168,7 @@ public class Professor extends Utilizador {
             case 2:
                 System.out.println("A voltar atrás...");
                 GestaoGinasio.clearScreen();
-                menuProfessor(ginasio);
+                menuProfessor();
                 break;
         }
     }

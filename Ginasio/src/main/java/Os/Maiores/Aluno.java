@@ -5,9 +5,7 @@ import lombok.Setter;
 import org.json.JSONObject;
 
 import java.time.format.TextStyle;
-import java.util.List;
-import java.util.Locale;
-import java.util.Scanner;
+import java.util.*;
 
 import static Os.Maiores.Aula.formatarDiaSemana;
 
@@ -17,23 +15,16 @@ public class Aluno extends Utilizador {
     @Setter
     @Getter
     private Subscricao subscricao;
-    protected GestaoGinasio ginasio;
 
-    public Aluno(String username, String password, String tipo, String nome, String NIF, Subscricao subscricao, GestaoGinasio ginasio ,Scanner sc) {
-        super(username, password, tipo, nome, NIF, sc);
+    //TODO alterar o construtor
+    public Aluno(JSONObject jsonObject, Subscricao subscricao){
+        super(jsonObject);
         this.subscricao = subscricao;
-        this.ginasio = ginasio;
-    }
-
-    public Aluno(JSONObject jsonObject, Subscricao subscricao, GestaoGinasio ginasio, Scanner sc){
-        super(jsonObject, sc);
-        this.subscricao = subscricao;
-        this.ginasio = ginasio;
     }
 
     @Override
     public void consultaGeralAulas() {
-        List<Aula> aulas = ginasio.getAulas();
+        List<Aula> aulas = Ginasio.getInstance().getAulas();
         for (Aula aula : aulas) {
             System.out.println(aulaDetalhes(aula));
             System.out.println();
@@ -53,12 +44,12 @@ public class Aluno extends Utilizador {
     }
 
     // Mét0do de Menu de Aluno
-    protected void menuAluno(GestaoGinasio ginasio) {
-        Scanner sc = new Scanner(System.in);
+    protected void menuAluno() {
+        GestaoGinasio ginasio = Ginasio.getInstance();
         boolean continua = true;
 
         System.out.println("Bem-vindo(a) " + ginasio.getUtilizadorActual().getNome() + "!");
-        System.out.println(ginasio.getUtilizadorActual().getID());
+        System.out.println(ginasio.getUtilizadorActual().getId());
 
         while (continua) {
             System.out.println("O que deseja fazer?");
@@ -68,7 +59,7 @@ public class Aluno extends Utilizador {
             System.out.println("4. Logout\n");
             System.out.print("Escolha uma opção: ");
 
-            int opcao = leOpcao(sc, 4);
+            int opcao = leOpcao(4);
 
             switch (opcao) {
                 case 1:
@@ -95,7 +86,7 @@ public class Aluno extends Utilizador {
             System.out.println("1. Sim");
             System.out.println("2. Não");
             System.out.print("Escolha uma opção: ");
-            int resposta = leOpcao(sc, 2);
+            int resposta = leOpcao(2);
 
             if (resposta == 2) {
                 ginasio.logout();
@@ -121,7 +112,7 @@ public class Aluno extends Utilizador {
         System.out.println();
         System.out.print("Escolha uma opção: ");
 
-        int opcao = leOpcao(sc, 2);
+        int opcao = leOpcao(2);
 
         switch (opcao) {
             case 1:
@@ -131,7 +122,7 @@ public class Aluno extends Utilizador {
             case 2:
                 System.out.println("A voltar atrás...");
                 GestaoGinasio.clearScreen();
-                menuAluno(ginasio);
+                menuAluno();
                 break;
         }
     }
@@ -147,42 +138,50 @@ public class Aluno extends Utilizador {
         System.out.println();
         System.out.print("Escolha uma opção: ");
 
-        int opcao = leOpcao(sc, 4);
+        int opcao = leOpcao( 4);
 
         switch (opcao) {
-            case 1:
+            case 1 -> {
                 GestaoGinasio.clearScreen();
                 System.out.println("== Agendar Sessões de Aulas ==");
                 System.out.println(); // Verificar subscrição do aluno para saber se pode inscrever-se em aulas
                 System.out.println(); // Inserir mét0do para ver aulas com vagas disponíveis
                 System.out.println(); // Pedir escolha da aula em que se quer inscrever
                 System.out.println(); // Caso não tenha atingido o limite da aulas inscrito, prosseguir com a inscrição
-                break;
-
-            case 2:
+            }
+            case 2 -> {
                 GestaoGinasio.clearScreen();
                 System.out.println("Aulas em que está inscrito");
                 System.out.println(); // Mét0d0 que lista aulas em que o aluno está inscrito
                 System.out.println(); // Met0do Perguntar se quer cancelar alguma inscrição
-                break;
-
-            case 3:
+            }
+            case 3 -> {
                 GestaoGinasio.clearScreen();
                 System.out.println("Consulta Geral de Aulas");
                 System.out.println();
                 consultaGeralAulas();
                 System.out.println(); // Met0do que lista todas as aulas no sistema (Ponderar se mostra a disponibilidade de vagas à frente)
                 System.out.println(); // (Implementar?) Questionar se deseja inscrever em alguma aula livre
-                break;
-
-            case 4:
+            }
+            case 4 -> {
                 System.out.println("A voltar atrás...");
                 GestaoGinasio.clearScreen();
-                menuAluno(ginasio);
-                break;
-
-
+                menuAluno();
+            }
         }
+    }
 
+    public static JSONObject criarAluno(String username, String password, String nome, String NIF){
+        if(!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")){
+            throw new RuntimeException("Querias batatinhas com enguias! :)");
+        } else {
+            return new JSONObject(Map.of(
+                    "username", username,
+                    "password", password,
+                    "tipo", "aluno",
+                    "nome", nome,
+                    "NIF", NIF
+            ));
+        }
     }
 }

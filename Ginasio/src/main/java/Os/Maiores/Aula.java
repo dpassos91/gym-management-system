@@ -15,12 +15,15 @@ public class Aula {
     private String idAula; // ID único para cada aula
     // Getter para horário
     @Getter
+    @Setter
     public Horario horario;
     // Getter para professor
     @Getter
+    @Setter
     public Professor professor;
     // Getter para tipo de aula
     @Getter
+    @Setter
     public TipoAula tipoAula;
     // Setter para limite de participantes
     // A REVER SE PRECISAMOS DISTO AQUI
@@ -43,7 +46,6 @@ public class Aula {
     public Aula(JSONObject jsonObject, Scanner sc, ArrayList<Aluno> alunosInscritos, GestaoGinasio gestaoGinasio) {
         super();
         this.alunosInscritos = alunosInscritos;
-
     }
 
     // Mét0do para gerar um ID de aula

@@ -6,9 +6,7 @@ import java.nio.file.Files;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Scanner;
+import java.util.*;
 
 import lombok.Getter;
 import org.apache.logging.log4j.LogManager;
@@ -27,7 +25,6 @@ public class GestaoGinasio {
 
     private String username;
     private String password;
-    Scanner sc = new Scanner(System.in);
     @Getter
     protected HashMap<String, Utilizador> utilizadores;
     @Getter
@@ -41,9 +38,6 @@ public class GestaoGinasio {
 
     @Getter
     private Utilizador utilizadorActual = null;
-
-    @Getter
-    private static final GestaoGinasio instance = new GestaoGinasio();
 
     public GestaoGinasio() {
         this.utilizadores = new HashMap<>();
@@ -93,7 +87,7 @@ public class GestaoGinasio {
             jsonArray.forEach(jsonObject -> {
                 if (jsonObject instanceof JSONObject alunoJsonObject) {
                     Subscricao subscricao = new Subscricao(alunoJsonObject.getJSONObject("subscricao"));
-                    Utilizador utilizador = new Aluno(alunoJsonObject, subscricao, this, sc);
+                    Utilizador utilizador = new Aluno(alunoJsonObject, subscricao);
                     adicionarUtilizador(utilizador);
                 }
             });
@@ -120,7 +114,7 @@ public class GestaoGinasio {
         if (!jsonArray.isEmpty()) {
             jsonArray.forEach(jsonObject -> {
                 if (jsonObject instanceof JSONObject professorJsonObject) {
-                    Utilizador utilizador = new Professor(professorJsonObject, sc);
+                    Utilizador utilizador = new Professor(professorJsonObject);
                     adicionarUtilizador(utilizador);
                 }
             });
@@ -147,7 +141,7 @@ public class GestaoGinasio {
         if (!jsonArray.isEmpty()) {
             jsonArray.forEach(jsonObject -> {
                 if (jsonObject instanceof JSONObject recepcionistaJsonObject) {
-                    Utilizador utilizador = new Recepcionista(recepcionistaJsonObject, sc);
+                    Utilizador utilizador = new Recepcionista(recepcionistaJsonObject);
                     adicionarUtilizador(utilizador);
                 }
             });
@@ -174,7 +168,7 @@ public class GestaoGinasio {
         if (!jsonArray.isEmpty()) {
             jsonArray.forEach(jsonObject -> {
                 if (jsonObject instanceof JSONObject aulasJsonObject) {
-                    Aula aula = new Aula(aulasJsonObject, sc);
+                    Aula aula = new Aula(aulasJsonObject);
                     aulas.add(new Aula(this, horario, aulaYoga, "P001", 10));
                 }
             });
@@ -187,10 +181,34 @@ public class GestaoGinasio {
         Horario horario = new Horario(DayOfWeek.MONDAY, LocalTime.of(17, 0), LocalTime.of(18, 0), LocalDate.of(2024, 1, 1),
                 LocalDate.of(2025, 12, 31));
         TipoAula aulaYoga = new TipoAula("Yoga", "Yoga para iniciantes", "Acessível");
-        aulas.add(new Aula(this, horario, aulaYoga, "P001", 10));
+
+        Random random = new Random();
+
+        List<Professor> professorList = new ArrayList<>();
+        List<Integer> posicoesUsadas = new ArrayList<>();
+
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Professor) {
+                professorList.add((Professor) utilizador);
+            }
+        }
+
+        if (professorList.isEmpty()) {
+            logger.error("Não houve nenhum professor encontrado.");
+            throw new RuntimeException();
+        }
+
+        int randomInt = random.nextInt(professorList.size());
+        posicoesUsadas.add(randomInt);
+
+        aulas.add(new Aula(horario, aulaYoga, professorList.get(randomInt), 10));
 
         TipoAula aulaPilates = new TipoAula("Pilates", "Pilates para iniciantes", "Acessível");
-        aulas.add(new Aula(this, horario, aulaPilates, "P002", 18));
+
+        do {
+            randomInt = random.nextInt(professorList.size());
+        } while (posicoesUsadas.contains(randomInt));
+        aulas.add(new Aula(horario, aulaPilates, professorList.get(randomInt), 18));
     }
 
     private void inicializarSubscricoes() {
@@ -200,16 +218,16 @@ public class GestaoGinasio {
     }
 
     public void exibirLogin() {
-
+        VerificadorInputs verificadorInputs = new VerificadorInputs();
         System.out.println("Bem-vindo ao Ginásio");
         System.out.print("Credenciais existentes:" + utilizadores + "\n");
         System.out.println("Introduza as suas credenciais");
 
         System.out.print("Username: ");
-        username = sc.nextLine();
+        username = verificadorInputs.verificaInputString();
 
         System.out.print("Password: ");
-        password = sc.nextLine();
+        password = verificadorInputs.verificaInputString();
 
         // TODO REFAZER O MENU
 
@@ -222,28 +240,27 @@ public class GestaoGinasio {
                 clearScreen();
                 logger.info("Login de Recepcionista efetuado --> User: " + utilizador.getUsername());
                 Recepcionista recepcionistaActual = (Recepcionista) utilizadorActual;
-                recepcionistaActual.menuRecepcionista(this);
+                recepcionistaActual.menuRecepcionista();
                 //((Recepcionista) utilizadorActual).menuRecepcionista();
             }
             if (utilizadorActual instanceof Professor) {
                 clearScreen();
                 logger.info("Login de Professor efetuado --> User: " + utilizador.getUsername());
                 Professor professorActual = (Professor) utilizadorActual;
-                professorActual.menuProfessor(this);
             }
             if (utilizadorActual instanceof Aluno) {
                 clearScreen();
                 logger.info("Login de Aluno efetuado --> User: " + utilizador.getUsername());
-                ((Aluno) utilizadorActual).menuAluno(this);
+                ((Aluno) utilizadorActual).menuAluno();
             }
         } else {
             logger.error("Credenciais inválidas --> User: " + username);
             System.out.print("Credenciais inválidas. Deseja tentar novamente? (sim/não): ");
-            String resposta = sc.nextLine().toLowerCase();
+            String resposta = verificadorInputs.verificaInputString().toLowerCase();
 
             while (!resposta.equals("não") && !resposta.equals("sim")) {
                 System.out.print("Resposta inválida. Por favor, responda com 'sim' ou 'não': ");
-                resposta = sc.nextLine().toLowerCase();
+                resposta = verificadorInputs.verificaInputString().toLowerCase();
             }
             if (resposta.equals("sim")) {
                 clearScreen();
@@ -262,6 +279,8 @@ public class GestaoGinasio {
     public void logout() {
         if (utilizadorActual != null) {
             System.out.println("Logout efetuado com sucesso. Até breve, " + utilizadorActual.getNome() + "!");
+            logger.info("Programa a terminar, utilizador %s a fazer logout.".formatted(utilizadorActual.getId()));
+            System.exit(0);
 //            logger.info("Logout: --> User: " + username);
 //            utilizadorActual = null;
         }
@@ -275,7 +294,7 @@ public class GestaoGinasio {
 
     public Utilizador encontrarUtilizadorPorID(String ID) {
         for (Utilizador u : utilizadores.values()) {
-            if (u.getID().equals(ID)) {
+            if (u.getId().equals(ID)) {
                 return u;
             }
         }

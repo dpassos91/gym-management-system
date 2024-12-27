@@ -2,6 +2,8 @@ package Os.Maiores;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.json.JSONObject;
 
 import java.util.HashMap;
@@ -25,26 +27,26 @@ public abstract class Utilizador {
     private String nome;
     @Getter
     private int NIF;
-    protected Scanner sc;
+
+
     //private static int contadorID = 0;
 
-    public Utilizador(String username, String password, String tipo, String nome, String NIF, Scanner sc) {
-        this.username = username;
-        this.password = password;
-        this.tipo = tipo;
-        this.nome = nome;
-        this.NIF = Integer.parseInt(NIF);
-        this.sc = sc;
-        this.id = gerarID();
-    }
+//    public Utilizador(String username, String password, String tipo, String nome, String NIF, Scanner sc) {
+//        this.username = username;
+//        this.password = password;
+//        this.tipo = tipo;
+//        this.nome = nome;
+//        this.NIF = Integer.parseInt(NIF);
+//        this.sc = sc;
+//        this.id = gerarID();
+//    }
 
-    public Utilizador(JSONObject jsonObject, Scanner sc){
+    public Utilizador(JSONObject jsonObject){
         this.username = jsonObject.getString("username");
         this.password = jsonObject.getString("password");
         this.tipo = jsonObject.getString("tipo");
         this.nome = jsonObject.getString("nome");
         this.NIF = jsonObject.getInt("NIF");
-        this.sc = sc;
         this.id = gerarID();
     }
 
@@ -58,37 +60,38 @@ public abstract class Utilizador {
         return prefix + String.format("%03d", novoId);
     }
 
-    public String getID() {
-        return id;
-    }
-
     // Mét0do para ler e validar a opção escolhida
-    public int leOpcao(Scanner sc, int maxOpcao) {
-        int opcao = 0;
-        while (true) {
-            try {
-                opcao = new VerificadorInputs().verificaInputInt(sc);
-                //sc.nextLine();  // Limpa buffer de entrada após ler o número
-                if (opcao >= 1 && opcao <= maxOpcao) {
-                    return opcao;
-                } else {
-                    System.out.println("Opção inválida. Por favor, escolha uma opção entre 1 e " + maxOpcao + ":");
+    public int leOpcao(int maxOpcao) {
+        try (Scanner sc = new Scanner(System.in)) {
+            int opcao;
+            int vezesLidas = 0;
+            while (true) {
+                try {
+                    vezesLidas++;
+                    System.out.println("Vezes lidas: "+vezesLidas);
+                    opcao = new VerificadorInputs().verificaInputInt();
+                    if (opcao >= 1 && opcao <= maxOpcao) {
+                        return opcao;
+                    } else {
+                        System.out.println("Opção inválida. Por favor, escolha uma opção entre 1 e " + maxOpcao + ":");
+                    }
+                } catch (InputMismatchException e) {
+                    System.out.println("Entrada inválida. Por favor, escolha uma opção entre 1 e " + maxOpcao + ":");
+                    sc.nextLine();  // Descarta a entrada incorreta
                 }
-            } catch (InputMismatchException e) {
-                System.out.println("Entrada inválida. Por favor, escolha uma opção entre 1 e " + maxOpcao + ":");
-                sc.nextLine();  // Descarta a entrada incorreta
             }
         }
+
     }
 
     // Mét0do para ler e validar horas
-    public int leHoraAula(Scanner sc) {
+    public int leHoraAula() {
         int hora = 0;
         boolean entradaValida = false;
 
         while (!entradaValida) {
             try {
-                hora = sc.nextInt();  // Tenta ler a entrada como um inteiro
+                hora = new VerificadorInputs().verificaInputInt();;  // Tenta ler a entrada como um inteiro
                 if (hora >= 7 && hora <= 21) {
                     entradaValida = true;  // A entrada é válida, sai do loop
                 } else {
@@ -98,7 +101,6 @@ public abstract class Utilizador {
                 }
             } catch (InputMismatchException e) {
                 System.out.println("Entrada inválida.");
-                sc.next();  // Consome a entrada incorreta para limpar o buffer
                 System.out.print("Por favor, insira uma hora válida: ");
             }
         }
@@ -122,25 +124,32 @@ public abstract class Utilizador {
     // Mét0do para alteração de própria password
     public void alterarPassword() {
         System.out.print("Digite a sua password actual: ");
-        String password = sc.nextLine();
+        final Logger logger =
+                LogManager.getLogger("LoggerGinasio");
+        try(Scanner scanner = new Scanner(System.in)){
+            String password = scanner.nextLine();
 
-        // Confirmação da password actual
-        if (password.equals(this.password)) {
-            System.out.println("Password actual confirmada.");
-            System.out.print("Digite a sua nova password: ");
-            String novaPassword = sc.nextLine();
+            // Confirmação da password actual
+            if (password.equals(this.password)) {
+                System.out.println("Password actual confirmada.");
+                System.out.print("Digite a sua nova password: ");
+                String novaPassword = scanner.nextLine();
 
-            // Confirmação nova password
-            System.out.print("Confirme a nova password: ");
-            String confirmaPassword = sc.nextLine();
-            if (novaPassword.equals(confirmaPassword)) {
-                this.password = novaPassword;
-                System.out.println("Password alterada com sucesso.");
+                // Confirmação nova password
+                System.out.print("Confirme a nova password: ");
+                String confirmaPassword = scanner.nextLine();
+                if (novaPassword.equals(confirmaPassword)) {
+                    this.password = novaPassword;
+                    System.out.println("Password alterada com sucesso.");
+                } else {
+                    System.out.println("As passwords introduzidas não são coincidentes.");
+                }
             } else {
-                System.out.println("As passwords introduzidas não são coincidentes.");
+                System.out.println("Password actual incorreta.");
             }
-        } else {
-            System.out.println("Password actual incorreta.");
+        } catch(Exception e){
+            logger.error("Erro ao ler da consola");
+            throw new RuntimeException();
         }
     }
 
