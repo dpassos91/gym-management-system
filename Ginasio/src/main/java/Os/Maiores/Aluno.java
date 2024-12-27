@@ -171,7 +171,7 @@ public class Aluno extends Utilizador {
         }
     }
 
-    public static JSONObject criarAluno(String username, String password, String nome, String NIF){
+    public static JSONObject criarAluno(String username, String password, String nome, int NIF){
         if(!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")){
             throw new RuntimeException("Querias batatinhas com enguias! :)");
         } else {

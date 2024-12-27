@@ -6,10 +6,9 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.*;
+import java.util.regex.Pattern;
 
 public class Recepcionista extends Utilizador {
-    //protected GestaoGinasio ginasio;
-    private final VerificadorInputs verificadorInputs = new VerificadorInputs();
 
     public Recepcionista(JSONObject jsonObject) {
         super(jsonObject);
@@ -217,7 +216,7 @@ public class Recepcionista extends Utilizador {
         while (coluna < alunosInfo.size()) {
             for (int i = coluna; i < coluna + 5 && i < alunosInfo.size(); i++) {
                 for (String info : alunosInfo.get(i)) {
-                    System.out.printf("%-18s", info);
+                    System.out.printf("%-22s", info);
                 }
                 System.out.println();
             }
@@ -257,7 +256,7 @@ public class Recepcionista extends Utilizador {
         listarAlunos();
         System.out.print("Digite o nome do aluno: ");
 
-        String nome = verificadorInputs.verificaInputString();
+        String nome = new VerificadorInputs().verificaInputString();
         boolean encontrado = false;
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
@@ -287,7 +286,7 @@ public class Recepcionista extends Utilizador {
         listarAlunos();
         System.out.print("Digite o NIF do aluno: ");
 
-        String NIF = verificadorInputs.verificaInputString();
+        int NIF = new VerificadorInputs().verificaInputInt();
         boolean encontrado = false;
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
@@ -295,8 +294,8 @@ public class Recepcionista extends Utilizador {
 
         System.out.println();
         for (Utilizador utilizador : utilizadores.values()) {
-            if (utilizador instanceof Aluno && NIF.equals(utilizador.getNIF())) {
-                if (NIF.equals(utilizador.getNIF())) {
+            if (utilizador instanceof Aluno aluno) {
+                if (aluno.getNIF() == NIF) {
                     System.out.println("Nome: " + utilizador.getNome());
                     System.out.println("NIF: " + utilizador.getNIF());
                     System.out.println("Username: " + utilizador.getUsername());
@@ -326,27 +325,28 @@ public class Recepcionista extends Utilizador {
         int opcao = leOpcao(4);
 
         switch (opcao) {
-            case 1:
+            case 1 -> {
                 GestaoGinasio.clearScreen();
                 alterarSubscricao();
-                break;
-            case 2:
+            }
+            case 2 -> {
                 GestaoGinasio.clearScreen();
                 alterarUsernameAluno();
-                break;
-            case 3:
+            }
+            case 3 -> {
                 GestaoGinasio.clearScreen();
                 cancelarContaAluno();
-                break;
-            case 4:
+            }
+            case 4 -> {
                 GestaoGinasio.clearScreen();
                 menuRecepcionistaMenuGestaoUtilizadores();
-                break;
+            }
         }
     }
 
     // Mét0do para alterar subscrição
     public void alterarSubscricao() {
+        VerificadorInputs verificadorInputs = new VerificadorInputs();
         GestaoGinasio ginasio = Ginasio.getInstance();
         listarAlunos();
         System.out.print("Digite o ID do aluno cuja subscrição deseja alterar: ");
@@ -389,6 +389,7 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para alterar username
     public void alterarUsernameAluno() {
+        VerificadorInputs verificadorInputs = new VerificadorInputs();
         GestaoGinasio ginasio = Ginasio.getInstance();
         listarAlunos();
         System.out.print("Digite o ID do aluno cujo username deseja alterar: ");
@@ -429,7 +430,7 @@ public class Recepcionista extends Utilizador {
     public void cancelarContaAluno() {
         listarAlunos();
         System.out.print("Digite o username do aluno cuja conta deseja cancelar: ");
-        String username = verificadorInputs.verificaInputString();
+        String username = new VerificadorInputs().verificaInputString();
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
         HashMap<String, Utilizador> utilizadores = Ginasio.getInstance().getUtilizadores();
@@ -470,14 +471,44 @@ public class Recepcionista extends Utilizador {
     // Mét0do para criar Utilizador
     public void criarUtilizador() {
         GestaoGinasio ginasio = Ginasio.getInstance();
+        VerificadorInputs verificadorInputs = new VerificadorInputs();
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
         HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
 
-        System.out.print("Introduza o nome do Utilizador: ");
-        String nome = verificadorInputs.verificaInputString();
-        System.out.print("Introduza o NIF do Utilizador: ");
-        String NIF = verificadorInputs.verificaInputString();
+        Pattern pattern = Pattern.compile("^[a-zA-Záéíóúãâêîôûçãáàâêô\\s]+$");
+        String nome;
+        do {
+            System.out.print("Introduza o nome do Utilizador: ");
+            nome = verificadorInputs.verificaInputString();
+
+            // Verifica se o nome é válido
+            if (nome.length() < 3 || nome.length() > 15 || !pattern.matcher(nome).matches()) {
+                System.out.println("Nome inválido! O nome deve ter entre 3 e 15 caracteres e conter apenas letras do alfabeto PT-PT.");
+            }
+        } while (nome.length() < 3 || nome.length() > 15 || !pattern.matcher(nome).matches());
+
+        // INSERI AQUI
+
+        int nif;
+        boolean nifValido = false;
+
+        do {
+            System.out.print("Introduza o NIF (9 dígitos): ");
+            nif = verificadorInputs.verificaInputInt();
+
+            // Verifica se a entrada é um número inteiro e tem exatamente 9 dígitos
+            if (String.valueOf(nif).length() == 9) {
+                System.out.println("O NIF tem exatamente 9 dígitos.");
+                nifValido = true;
+            } else {
+                System.out.println("O NIF não tem exatamente 9 dígitos.");
+            }
+        } while (!nifValido);
+
+
+        // PAREI DE INSERIR AQUI
+
 
         String username;
         while (true) {
@@ -499,7 +530,7 @@ public class Recepcionista extends Utilizador {
         System.out.print("Escolha uma opção: ");
         int opcao = leOpcao(3);
 
-        Utilizador novoUtilizador = null;
+        Utilizador novoUtilizador;
 
         switch (opcao) {
             case 1 -> {
@@ -512,7 +543,7 @@ public class Recepcionista extends Utilizador {
                 int escolha = Integer.parseInt(verificadorInputs.verificaInputString()); // Capturar possível NumberFormatException em produção
                 if (escolha > 0 && escolha <= subs.size()) {
                     Subscricao subEscolhida = subs.get(escolha - 1);
-                    JSONObject aluno = Aluno.criarAluno(username,password, nome, NIF);
+                    JSONObject aluno = Aluno.criarAluno(username, password, nome, nif);
                     novoUtilizador = new Aluno(aluno, subEscolhida);
                 } else {
                     System.out.println("Opção inválida de subscrição.");
@@ -525,12 +556,12 @@ public class Recepcionista extends Utilizador {
                         "password", password,
                         "tipo", "professor",
                         "nome", nome,
-                        "NIF", NIF
+                        "NIF", nif
                 ));
                 novoUtilizador = new Professor(jsonObject);
             }
             case 3 -> {
-                JSONObject recepcionista = criarRecepcionista(username, password, nome, NIF);
+                JSONObject recepcionista = criarRecepcionista(username, password, nome, nif);
                 novoUtilizador = new Recepcionista(recepcionista);
             }
             default -> {
@@ -543,8 +574,8 @@ public class Recepcionista extends Utilizador {
         System.out.println("Utilizador adicionado com sucesso!");
     }
 
-    private static JSONObject criarRecepcionista(String username, String password, String nome, String NIF) {
-        if(!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")){
+    private static JSONObject criarRecepcionista(String username, String password, String nome, int NIF) {
+        if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
             throw new RuntimeException("Querias batatinhas com enguias! :)");
         } else {
             return new JSONObject(Map.of(
@@ -603,6 +634,7 @@ public class Recepcionista extends Utilizador {
 
     // Mét0d0 para alterar password de outros utilizadores
     public void alterarPasswordUtilizadores() {
+        VerificadorInputs verificadorInputs = new VerificadorInputs();
         listarAlunos();
         System.out.print("Digite o username do utilizador cuja conta deseja alterar a password: ");
         String username = verificadorInputs.verificaInputString();
@@ -789,7 +821,7 @@ public class Recepcionista extends Utilizador {
         int limiteParticipantes;
         do {
             System.out.print("Defina o limite de participantes desta aula (10-30): ");
-            limiteParticipantes = verificadorInputs.verificaInputInt();
+            limiteParticipantes = new VerificadorInputs().verificaInputInt();
             if (limiteParticipantes < 10 || limiteParticipantes > 30) {
                 System.out.println("Por favor, insira um número entre 10 e 30.");
             }
@@ -812,6 +844,8 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do complementar para criar horario (parâmetro de aula)
     public Horario criarHorario() {
+        VerificadorInputs verificadorInputs = new VerificadorInputs();
+
         // Escolha de dia
         System.out.println();
         System.out.println("HORÁRIO");
@@ -949,6 +983,8 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do complementar para criar tipo de aula (parâmetro de aula)
     public TipoAula criarTipoAula() {
+        VerificadorInputs verificadorInputs = new VerificadorInputs();
+
         System.out.println();
         System.out.println("Deseja prosseguir?");
         System.out.println("1. Sim");
@@ -1054,7 +1090,7 @@ public class Recepcionista extends Utilizador {
             boolean professorSelecionado = false;
             while (!professorSelecionado) {
                 System.out.print("Digite o ID do professor escolhido: ");
-                profID = verificadorInputs.verificaInputString();
+                profID = new VerificadorInputs().verificaInputString();
 
                 for (Professor professor : professoresDisponiveis) {
                     if (professor.getId().equals(profID)) {
@@ -1090,7 +1126,7 @@ public class Recepcionista extends Utilizador {
         boolean aulaSelecionada = false;
         while (!aulaSelecionada) {
             System.out.print("Digite o ID da aula que deseja cancelar: ");
-            aulaID = verificadorInputs.verificaInputString();
+            aulaID = new VerificadorInputs().verificaInputString();
 
             GestaoGinasio ginasio = Ginasio.getInstance();
 

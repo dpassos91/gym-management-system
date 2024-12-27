@@ -39,6 +39,9 @@ public class GestaoGinasio {
     @Getter
     private Utilizador utilizadorActual = null;
 
+    @Getter
+    private final Scanner scanner = new Scanner(System.in);
+
     public GestaoGinasio() {
         this.utilizadores = new HashMap<>();
         this.aulas = new ArrayList<>();
@@ -280,6 +283,7 @@ public class GestaoGinasio {
         if (utilizadorActual != null) {
             System.out.println("Logout efetuado com sucesso. Até breve, " + utilizadorActual.getNome() + "!");
             logger.info("Programa a terminar, utilizador %s a fazer logout.".formatted(utilizadorActual.getId()));
+            scanner.close();
             System.exit(0);
 //            logger.info("Logout: --> User: " + username);
 //            utilizadorActual = null;

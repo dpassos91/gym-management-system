@@ -62,26 +62,20 @@ public abstract class Utilizador {
 
     // Mét0do para ler e validar a opção escolhida
     public int leOpcao(int maxOpcao) {
-        try (Scanner sc = new Scanner(System.in)) {
-            int opcao;
-            int vezesLidas = 0;
-            while (true) {
-                try {
-                    vezesLidas++;
-                    System.out.println("Vezes lidas: "+vezesLidas);
-                    opcao = new VerificadorInputs().verificaInputInt();
-                    if (opcao >= 1 && opcao <= maxOpcao) {
-                        return opcao;
-                    } else {
-                        System.out.println("Opção inválida. Por favor, escolha uma opção entre 1 e " + maxOpcao + ":");
-                    }
-                } catch (InputMismatchException e) {
-                    System.out.println("Entrada inválida. Por favor, escolha uma opção entre 1 e " + maxOpcao + ":");
-                    sc.nextLine();  // Descarta a entrada incorreta
+        int opcao;
+        while (true) {
+            try {
+                opcao = new VerificadorInputs().verificaInputInt();
+                if (opcao >= 1 && opcao <= maxOpcao) {
+                    return opcao;
+                } else {
+                    System.out.println("Opção inválida. Por favor, escolha uma opção entre 1 e " + maxOpcao + ":");
                 }
+            } catch (InputMismatchException e) {
+                System.out.println("Entrada inválida. Por favor, escolha uma opção entre 1 e " + maxOpcao + ":");
+                //sc.nextLine();  // Descarta a entrada incorreta
             }
         }
-
     }
 
     // Mét0do para ler e validar horas

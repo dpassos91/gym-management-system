@@ -3,30 +3,32 @@ package Os.Maiores;
 import java.util.Scanner;
 
 public class VerificadorInputs {
+    private final Scanner sc;
+
+    public VerificadorInputs(){
+        this.sc = Ginasio.getInstance().getScanner();
+    }
+
     public int verificaInputInt() {
-        try (Scanner sc = new Scanner(System.in)) {
-            while (true) {
-                String input = sc.nextLine();
-                try {
-                    return Integer.parseInt(input);
-                } catch (NumberFormatException e) {
-                    System.out.println("Por favor, digite um número inteiro.");
-                }
+        do {
+            String input = sc.nextLine();
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Por favor, digite um número inteiro.");
             }
-        }
+        } while (true);
     }
 
     public String verificaInputString() {
-        Scanner sc = new Scanner(System.in);
         String line;
         do {
-            line = sc.nextLine();
-            if (!line.isBlank()) {
-                sc.close();
-                return line;
-            } else {
-                System.out.println("A linha preenchida não pode estar vazia");
+            line = sc.nextLine().trim();
+            if (line.isEmpty()) {
+                System.out.println("A String não pode estar vazia ou só com espaços.");
             }
-        } while (true);
+        } while (line.isEmpty());
+
+        return line;
     }
 }
