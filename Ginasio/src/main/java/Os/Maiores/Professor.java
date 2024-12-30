@@ -5,7 +5,6 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Scanner;
 
 public class Professor extends Utilizador {
     double salarioBase;
@@ -28,7 +27,7 @@ public class Professor extends Utilizador {
             System.out.println(aula.toString());
             System.out.print("Alunos Inscritos: ");
             System.out.println();
-            for (Aluno aluno : aula.getAlunosInscritos(Ginasio.getInstance().getUtilizadorActual())) {
+            for (Aluno aluno : aula.getInscricoes()) {
                 System.out.print(aluno.getNome() + ", ");
             }
             System.out.println();  // Nova linha após listar alunos

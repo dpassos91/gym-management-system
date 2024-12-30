@@ -29,6 +29,7 @@ public class Aula {
     @Setter
     @Getter
     private int limiteParticipantes;
+    @Getter
     private final ArrayList<Aluno> alunosInscritos = new ArrayList<>();
 
     public Aula(Horario horario, TipoAula tipoAula, Professor professor, int limiteParticipantes) {
@@ -59,6 +60,8 @@ public class Aula {
         this.horario = horario;
         this.professor = professor;
         this.tipoAula = tipoAula;
+        // optString Lê id a partir do ficheiro, e se não houver aplica o mét0do para gerar
+        this.idAula = jsonObject.optString("idAula", gerarIdAula());
 
         if (jsonObject.has("alunos")) {
             JSONArray jsonArray = jsonObject.getJSONArray("alunos");
@@ -91,18 +94,14 @@ public class Aula {
     }
 
     // Mét0do seguro para acesso à lista de alunos inscritos (apenas por Recepcionista e Professor)
-    public List<Aluno> getAlunosInscritos(Utilizador utilizador) {
+    public List<Aluno> getInscricoes() {
+        Utilizador utilizador = Ginasio.getInstance().getUtilizadorActual();
         if (utilizador instanceof Recepcionista || utilizador instanceof Professor) {
             return new ArrayList<>(alunosInscritos); // Retorna uma cópia para proteger a lista original
         }
         return null;
     }
 
-    //TODO
-    // ????????????????????????????????
-    // A REVER SE PRECISAMOS DISTO AQUI
-    public void inicializarAulas() {
-    }
 
     // Mét0do para inscrever um aluno
     public boolean inscreverAluno(Aluno aluno) {

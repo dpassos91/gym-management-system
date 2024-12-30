@@ -16,6 +16,9 @@ public class Aluno extends Utilizador {
     @Getter
     private Subscricao subscricao;
 
+    @Getter
+    private List<Aula> aulas = new ArrayList<>();
+
     //TODO alterar o construtor
     public Aluno(JSONObject jsonObject, Subscricao subscricao){
         super(jsonObject);
@@ -145,6 +148,11 @@ public class Aluno extends Utilizador {
                 GestaoGinasio.clearScreen();
                 System.out.println("== Agendar Sessões de Aulas ==");
                 System.out.println(); // Verificar subscrição do aluno para saber se pode inscrever-se em aulas
+                System.out.println("== Aulas disponíveis ==");
+                List<Aula> aulas = Ginasio.getInstance().getAulas();
+                for(Aula aula : aulas){
+                    //if(aula.getTipoAula())
+                }
                 System.out.println(); // Inserir mét0do para ver aulas com vagas disponíveis
                 System.out.println(); // Pedir escolha da aula em que se quer inscrever
                 System.out.println(); // Caso não tenha atingido o limite da aulas inscrito, prosseguir com a inscrição

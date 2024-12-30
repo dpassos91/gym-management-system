@@ -28,7 +28,7 @@ public class Recepcionista extends Utilizador {
             System.out.println(aula.toString());
             System.out.print("Alunos Inscritos: ");
 //            System.out.println();
-            for (Aluno aluno : aula.getAlunosInscritos(gestaoGinasio.getUtilizadorActual())) {
+            for (Aluno aluno : aula.getInscricoes()) {
                 System.out.print(aluno.getNome() + ", ");
             }
             System.out.println("\n");  // Nova linha após listar alunos

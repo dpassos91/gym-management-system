@@ -1,18 +1,15 @@
 package Os.Maiores;
 
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.time.DayOfWeek;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.util.*;
-
 import lombok.Getter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.json.JSONArray;
 import org.json.JSONObject;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.util.*;
 
 public class GestaoGinasio {
     //TODO
@@ -62,7 +59,6 @@ public class GestaoGinasio {
         lerAlunos();
         lerProfessores();
         lerRecepcionistas();
-        //lerAulas();
 
     }
 
@@ -166,22 +162,33 @@ public class GestaoGinasio {
 
         logger.info("Tamanho do Json array: {}", jsonArray.length());
         if (!jsonArray.isEmpty()) {
+            GestaoGinasio ginasio = Ginasio.getInstance();
             final int[] i = {0};
 
             jsonArray.forEach(jsonObject -> {
                 if (jsonObject instanceof JSONObject aulasJsonObject) {
 
                     Aula aula = new Aula(aulasJsonObject);
+
                     aulas.add(aula);
                 }
             });
+        }
+
+        for (Utilizador utilizador : Ginasio.getInstance().getUtilizadores().values()) {
+            if (utilizador instanceof Aluno aluno) {
+                for (Aula aula : aulas) {
+                    if (aula.getAlunosInscritos().stream().anyMatch(student -> student.getId().equals(aluno.getId()))) {
+                        aluno.getAulas().add(aula);
+                    }
+                }
+            }
         }
     }
 
 
     void inicializarAulas() {
         lerAulas();
-
 
         Random random = new Random();
 
