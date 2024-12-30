@@ -49,9 +49,6 @@ public class GestaoGinasio {
         this.horarios = new ArrayList<>();
         this.tipoAulas = new ArrayList<>();
         configReader.initProp();
-        inicializarSubscricoes();
-        inicializarUtilizadores();
-        inicializarAulas();
     }
 
     public void adicionarUtilizador(Utilizador utilizador) {
@@ -61,7 +58,7 @@ public class GestaoGinasio {
     //TODO
     // Verificar privacidade dos métodos de inicialização de cenas abaixo
 
-    private void inicializarUtilizadores() {
+    void inicializarUtilizadores() {
         lerAlunos();
         lerProfessores();
         lerRecepcionistas();
@@ -151,7 +148,7 @@ public class GestaoGinasio {
         }
     }
 
-    /*private void lerAulas() {
+    private void lerAulas() {
         String AULAS_FILE_PATH = configReader.getProperty("caminhoAulas");
         File ficheiro = new LeitorFicheiros().readFile(AULAS_FILE_PATH);
 
@@ -169,21 +166,22 @@ public class GestaoGinasio {
 
         logger.info("Tamanho do Json array: {}", jsonArray.length());
         if (!jsonArray.isEmpty()) {
+            final int[] i = {0};
+
             jsonArray.forEach(jsonObject -> {
                 if (jsonObject instanceof JSONObject aulasJsonObject) {
+
                     Aula aula = new Aula(aulasJsonObject);
-                    aulas.add(new Aula(this, horario, aulaYoga, "P001", 10));
+                    aulas.add(aula);
                 }
             });
         }
     }
-*/
 
 
-    private void inicializarAulas() {
-        Horario horario = new Horario(DayOfWeek.MONDAY, LocalTime.of(17, 0), LocalTime.of(18, 0), LocalDate.of(2024, 1, 1),
-                LocalDate.of(2025, 12, 31));
-        TipoAula aulaYoga = new TipoAula("Yoga", "Yoga para iniciantes", "Acessível");
+    void inicializarAulas() {
+        lerAulas();
+
 
         Random random = new Random();
 
@@ -204,17 +202,17 @@ public class GestaoGinasio {
         int randomInt = random.nextInt(professorList.size());
         posicoesUsadas.add(randomInt);
 
-        aulas.add(new Aula(horario, aulaYoga, professorList.get(randomInt), 10));
+        //aulas.add(new Aula(horario, aulaYoga, professorList.get(randomInt), 10));
 
         TipoAula aulaPilates = new TipoAula("Pilates", "Pilates para iniciantes", "Acessível");
 
         do {
             randomInt = random.nextInt(professorList.size());
         } while (posicoesUsadas.contains(randomInt));
-        aulas.add(new Aula(horario, aulaPilates, professorList.get(randomInt), 18));
+        //aulas.add(new Aula(horario, aulaPilates, professorList.get(randomInt), 18));
     }
 
-    private void inicializarSubscricoes() {
+    void inicializarSubscricoes() {
         subs.add(new SubLivreTransito());
         subs.add(new SubRegular());
         subs.add(new SubOffPeak());

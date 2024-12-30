@@ -115,15 +115,15 @@ public class Aluno extends Utilizador {
         int opcao = leOpcao(2);
 
         switch (opcao) {
-            case 1:
+            case 1 -> {
                 GestaoGinasio.clearScreen();
                 alterarPassword();
-                break;
-            case 2:
+            }
+            case 2 -> {
                 System.out.println("A voltar atrás...");
                 GestaoGinasio.clearScreen();
                 menuAluno();
-                break;
+            }
         }
     }
 

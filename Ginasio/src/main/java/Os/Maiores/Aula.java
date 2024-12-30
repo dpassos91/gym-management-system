@@ -2,13 +2,11 @@ package Os.Maiores;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
-import java.util.Scanner;
 
 public class Aula {
     private static int contadorID = 0; // Contador estático para gerar IDs únicos automaticamente
@@ -31,21 +29,54 @@ public class Aula {
     @Setter
     @Getter
     private int limiteParticipantes;
-    private final ArrayList<Aluno> alunosInscritos;
+    private final ArrayList<Aluno> alunosInscritos = new ArrayList<>();
 
     public Aula(Horario horario, TipoAula tipoAula, Professor professor, int limiteParticipantes) {
         this.horario = horario;
         this.professor = professor;
         this.tipoAula = tipoAula;
         this.limiteParticipantes = limiteParticipantes;
-        this.alunosInscritos = new ArrayList<>();
-
         this.idAula = gerarIdAula();
     }
 
-    public Aula(JSONObject jsonObject, Scanner sc, ArrayList<Aluno> alunosInscritos, GestaoGinasio gestaoGinasio) {
-        super();
-        this.alunosInscritos = alunosInscritos;
+    public Aula(JSONObject jsonObject) {
+        this.limiteParticipantes = jsonObject.getInt("capacidade");
+        Horario horario = new Horario(jsonObject.getJSONObject("horario"));
+        String profId = jsonObject.getString("professorId");
+        Professor professor = null;
+        for (Utilizador utilizador : Ginasio.getInstance().getUtilizadores().values()) {
+            if (utilizador instanceof Professor prof) {
+                if (prof.getId().equals(profId)) {
+                    professor = (Professor) utilizador;
+                    break;
+                }
+            }
+        }
+
+        assert professor != null;
+        TipoAula tipoAula = new TipoAula(jsonObject.getJSONObject("tipoAula"));
+
+        this.horario = horario;
+        this.professor = professor;
+        this.tipoAula = tipoAula;
+
+        if (jsonObject.has("alunos")) {
+            JSONArray jsonArray = jsonObject.getJSONArray("alunos");
+            List<Utilizador> users = new ArrayList<>(Ginasio.getInstance().getUtilizadores().values());
+            for (Object object : jsonArray) {
+                if (object instanceof JSONObject json) {
+                    for (Utilizador utilizador : users) {
+                        if (utilizador instanceof Aluno aluno && aluno.getId().equals(json.getString("id"))) {
+                            if (aluno.getSubscricao() != null) {
+                                alunosInscritos.add(aluno);
+                            }
+                        }
+                    }
+                } else {
+                    throw new RuntimeException("Tipo não previsto");
+                }
+            }
+        }
     }
 
     // Mét0do para gerar um ID de aula
@@ -120,20 +151,16 @@ public class Aula {
         return diaFormatado.toString();
     }
 
-    // Mét0do toString para apresentação de dados de aulas (usado na consulta geral de aulas por Recepcionista + Prof)
     @Override
     public String toString() {
-        return String.format("ID: %s, Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
-                getIDAula(),
-                tipoAula.getNomeAula(),
-                formatarDiaSemana(horario.getDiaSemana().getDisplayName(TextStyle.FULL, Locale.forLanguageTag("pt-PT"))),
-                horario.getHoraInicio(),
-                horario.getHoraFim(),
-                getLimiteParticipantes(),// - alunosInscritos.size(),
-                professor.getNome(),
-                tipoAula.getDescricaoAula(),
-                tipoAula.getIntensidadeAula());
+        return "Aula{" +
+                "idAula='" + idAula + '\'' +
+                ", horario=" + horario +
+                ", professor=" + professor +
+                ", tipoAula=" + tipoAula +
+                ", limiteParticipantes=" + limiteParticipantes +
+                ", alunosInscritos=" + alunosInscritos +
+                '}';
     }
-
 }
 

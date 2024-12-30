@@ -27,11 +27,11 @@ public class Recepcionista extends Utilizador {
         for (Aula aula : aulas) {
             System.out.println(aula.toString());
             System.out.print("Alunos Inscritos: ");
-            System.out.println();
+//            System.out.println();
             for (Aluno aluno : aula.getAlunosInscritos(gestaoGinasio.getUtilizadorActual())) {
                 System.out.print(aluno.getNome() + ", ");
             }
-            System.out.println();  // Nova linha após listar alunos
+            System.out.println("\n");  // Nova linha após listar alunos
         }
     }
 
@@ -488,8 +488,7 @@ public class Recepcionista extends Utilizador {
             }
         } while (nome.length() < 3 || nome.length() > 15 || !pattern.matcher(nome).matches());
 
-        // INSERI AQUI
-
+        // Verifica se a entrada é um número inteiro e tem exatamente 9 dígitos
         int nif;
         boolean nifValido = false;
 
@@ -497,7 +496,6 @@ public class Recepcionista extends Utilizador {
             System.out.print("Introduza o NIF (9 dígitos): ");
             nif = verificadorInputs.verificaInputInt();
 
-            // Verifica se a entrada é um número inteiro e tem exatamente 9 dígitos
             if (String.valueOf(nif).length() == 9) {
                 System.out.println("O NIF tem exatamente 9 dígitos.");
                 nifValido = true;
@@ -507,9 +505,7 @@ public class Recepcionista extends Utilizador {
         } while (!nifValido);
 
 
-        // PAREI DE INSERIR AQUI
-
-
+        // Validação de username
         String username;
         while (true) {
             System.out.print("Escolha um username para o Utilizador: ");

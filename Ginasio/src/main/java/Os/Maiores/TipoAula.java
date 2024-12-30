@@ -1,5 +1,7 @@
 package Os.Maiores;
 
+import org.json.JSONObject;
+
 public class TipoAula {
     public String nome;
     public String descricao;
@@ -9,6 +11,12 @@ public class TipoAula {
         this.nome = nome;
         this.descricao = descricao;
         this.intensidade = intensidade;
+    }
+
+    public TipoAula(JSONObject jsonObject) {
+        this.nome = jsonObject.optString("nome");
+        this.descricao = jsonObject.getString("descricao");
+        this.intensidade = jsonObject.getString("intensidade");
     }
 
     public String getNomeAula() {
