@@ -15,7 +15,7 @@ public class VerificadorInputs {
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Por favor, digite um número inteiro.");
+                System.out.println("Por favor, escolha um número inteiro entre as opções disponíveis.");
             }
         } while (true);
     }
