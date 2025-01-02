@@ -255,11 +255,14 @@ public class GestaoGinasio {
                 clearScreen();
                 logger.info("Login de Professor efetuado --> User: " + utilizador.getUsername());
                 Professor professorActual = (Professor) utilizadorActual;
+                professorActual.menuProfessor();
             }
             if (utilizadorActual instanceof Aluno) {
                 clearScreen();
                 logger.info("Login de Aluno efetuado --> User: " + utilizador.getUsername());
-                ((Aluno) utilizadorActual).menuAluno();
+                Aluno alunoActual = (Aluno) utilizadorActual;
+                alunoActual.menuAluno();
+                //((Aluno) utilizadorActual).menuAluno();
             }
         } else {
             logger.error("Credenciais inválidas --> User: " + username);
