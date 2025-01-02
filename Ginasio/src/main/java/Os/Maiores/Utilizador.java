@@ -116,7 +116,7 @@ public abstract class Utilizador {
     public abstract void consultaGeralAulas();
 
     // Mét0do para alteração de própria password
-    public void alterarPassword() {
+    /*public void alterarPassword() {
         System.out.print("Digite a sua password actual: ");
         final Logger logger =
                 LogManager.getLogger("LoggerGinasio");
@@ -145,7 +145,40 @@ public abstract class Utilizador {
             logger.error("Erro ao ler da consola");
             throw new RuntimeException();
         }
+    }*/
+
+    public void alterarPassword() {
+        System.out.print("Digite a sua password atual: ");
+        final Logger logger =
+                LogManager.getLogger("LoggerGinasio");
+        Scanner scanner = Ginasio.getInstance().getScanner();
+        try {
+            String password = scanner.nextLine();
+
+            // Confirmação da password atual
+            if (password.equals(this.password)) {
+                System.out.println("Password atual confirmada.");
+                System.out.print("Digite a sua nova password: ");
+                String novaPassword = scanner.nextLine();
+
+                // Confirmação nova password
+                System.out.print("Confirme a nova password: ");
+                String confirmaPassword = scanner.nextLine();
+                if (novaPassword.equals(confirmaPassword)) {
+                    this.password = novaPassword;
+                    System.out.println("Password alterada com sucesso.");
+                } else {
+                    System.out.println("As passwords introduzidas não são coincidentes.");
+                }
+            } else {
+                System.out.println("Password atual incorreta.");
+            }
+        } catch(Exception e){
+            logger.error("Erro ao ler da consola", e);
+            throw new RuntimeException("Erro ao tentar alterar a password.", e);
+        }
     }
+
 
     @Override
     public String toString() {
