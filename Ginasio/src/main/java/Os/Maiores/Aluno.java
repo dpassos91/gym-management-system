@@ -20,7 +20,7 @@ public class Aluno extends Utilizador {
     private List<Aula> aulas = new ArrayList<>();
 
     //TODO alterar o construtor
-    public Aluno(JSONObject jsonObject, Subscricao subscricao){
+    public Aluno(JSONObject jsonObject, Subscricao subscricao) {
         super(jsonObject);
         this.subscricao = subscricao;
     }
@@ -37,7 +37,7 @@ public class Aluno extends Utilizador {
     private String aulaDetalhes(Aula aula) {
         return String.format("Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
                 aula.getTipoAula().getNomeAula(),
-                formatarDiaSemana(aula.getHorario().getDiaSemana().getDisplayName(TextStyle.FULL,  Locale.forLanguageTag("pt-PT"))),
+                formatarDiaSemana(aula.getHorario().getDiaSemana().getDisplayName(TextStyle.FULL, Locale.forLanguageTag("pt-PT"))),
                 aula.getHorario().getHoraInicio(),
                 aula.getHorario().getHoraFim(),
                 aula.getLimiteParticipantes(), //- aula.getAlunosInscritos(ginasio.utilizadorActual).size(),
@@ -108,14 +108,12 @@ public class Aluno extends Utilizador {
         System.out.println(" == GESTÃO DE CONTA == ");
         System.out.println();
         System.out.println("1. Alterar Password");
-                                                    // Alterar subscrição?
-                                                    // Se sim, tem que se recorrer à validação da password para o processo
-                                                    // Ou seja, não deixar alterar susbcrição sem garantir que é mesmo isso que o aluno pretende
-        System.out.println("2. Voltar atrás");
+        System.out.println("2. Alterar Subscrição");
+        System.out.println("3. Voltar atrás");
         System.out.println();
         System.out.print("Escolha uma opção: ");
 
-        int opcao = leOpcao(2);
+        int opcao = leOpcao(3);
 
         switch (opcao) {
             case 1 -> {
@@ -123,11 +121,61 @@ public class Aluno extends Utilizador {
                 alterarPassword();
             }
             case 2 -> {
+                GestaoGinasio.clearScreen();
+                alterarSubscricao();
+            }
+            case 3 -> {
                 System.out.println("A voltar atrás...");
                 GestaoGinasio.clearScreen();
                 menuAluno();
             }
         }
+    }
+
+    // Mét0do para alterar a própria subscrição do aluno
+    protected void alterarSubscricao() {
+        System.out.println(getNome() + ", a sua subscrição atual é: " + getSubscricao().getNome() + ".");
+        System.out.println();
+        System.out.println("Tem a certeza que deseja alterar a sua subscrição atual?");
+        System.out.println("1. Sim");
+        System.out.println("2. Não");
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(2);
+
+        if (opcao == 2) {
+            menuAluno();
+            return; // Evita a execução do código seguinte
+        }
+
+        ArrayList<Subscricao> subs = Ginasio.getInstance().getSubs();
+        int opcao2 = 0;
+        Subscricao escolha;
+
+        do {
+            System.out.println();
+            System.out.println("Os tipos de subscrições disponíveis são:");
+            for (int i = 0; i < subs.size(); i++) {
+                System.out.println((i + 1) + ". " + subs.get(i).getNome() + " | Limite de aulas: "
+                        + subs.get(i).getLimiteAulas() + " | Custo Mensal: " + subs.get(i).getCustoMensal()
+                        + "€");
+            }
+            System.out.println();
+            System.out.print("Escolha uma opção: ");
+            opcao2 = leOpcao(subs.size());
+
+            escolha = subs.get(opcao2 - 1); // Porque os índices começam em 0
+
+            if (escolha.getNome().equals(getSubscricao().getNome())) {
+                System.out.println("A subscrição escolhida é igual à sua subscrição atual.");
+                System.out.println("Se deseja mudar o tipo de subscrição, escolha uma das outras opções providenciadas.");
+            }
+        } while (escolha.getNome().equals(getSubscricao().getNome())); // Continua enquanto a escolha for igual à atual
+
+        // Atualize a subscrição do aluno aqui
+        this.subscricao = escolha;
+        System.out.println();
+        System.out.println("Subscrição alterada com sucesso para: " + escolha.getNome() + ".");
     }
 
     // Mét0do de Menu de Gestão de Aulas do Aluno
@@ -141,7 +189,7 @@ public class Aluno extends Utilizador {
         System.out.println();
         System.out.print("Escolha uma opção: ");
 
-        int opcao = leOpcao( 4);
+        int opcao = leOpcao(4);
 
         switch (opcao) {
             case 1 -> {
@@ -150,7 +198,7 @@ public class Aluno extends Utilizador {
                 System.out.println(); // Verificar subscrição do aluno para saber se pode inscrever-se em aulas
                 System.out.println("== Aulas disponíveis ==");
                 List<Aula> aulas = Ginasio.getInstance().getAulas();
-                for(Aula aula : aulas){
+                for (Aula aula : aulas) {
                     //if(aula.getTipoAula())
                 }
                 System.out.println(); // Inserir mét0do para ver aulas com vagas disponíveis
@@ -179,8 +227,8 @@ public class Aluno extends Utilizador {
         }
     }
 
-    public static JSONObject criarAluno(String username, String password, String nome, int NIF){
-        if(!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")){
+    public static JSONObject criarAluno(String username, String password, String nome, int NIF) {
+        if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
             throw new RuntimeException("Querias batatinhas com enguias! :)");
         } else {
             return new JSONObject(Map.of(
@@ -192,4 +240,6 @@ public class Aluno extends Utilizador {
             ));
         }
     }
+
+
 }
