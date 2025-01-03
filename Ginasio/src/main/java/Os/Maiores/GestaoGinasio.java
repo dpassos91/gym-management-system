@@ -219,8 +219,8 @@ public class GestaoGinasio {
 
     void inicializarSubscricoes() {
         subs.add(new SubLivreTransito());
-        subs.add(new SubRegular());
         subs.add(new SubOffPeak());
+        subs.add(new SubRegular());
     }
 
     public void exibirLogin() {

@@ -4,10 +4,11 @@ import lombok.Getter;
 import lombok.Setter;
 import org.json.JSONObject;
 
-import java.time.format.TextStyle;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.temporal.TemporalAdjusters;
 import java.util.*;
-
-import static Os.Maiores.Horario.formatarDiaSemana;
 
 public class Aluno extends Utilizador {
     // Setter para a Subscricao, permite alterar a subscrição do aluno
@@ -16,6 +17,8 @@ public class Aluno extends Utilizador {
     @Getter
     private Subscricao subscricao;
 
+    private Set<Aula> aulasInscritas = new HashSet<>();
+
     @Getter
     private List<Aula> aulas = new ArrayList<>();
 
@@ -23,6 +26,7 @@ public class Aluno extends Utilizador {
     public Aluno(JSONObject jsonObject, Subscricao subscricao) {
         super(jsonObject);
         this.subscricao = subscricao;
+        this.aulasInscritas = new HashSet<>();
     }
 
     // Mét0do para consulta Geral de Aulas do ponto de vista do Aluno
@@ -237,16 +241,28 @@ public class Aluno extends Utilizador {
                 if (aulaEncontrada) {
                     System.out.println("Aula escolhida");
                     System.out.println(aulaSelecionada.aulaDetalhes());
+                    System.out.println();
+                    System.out.println("Confirma que pretende inscrever-se nesta aula de " + aulaSelecionada.getTipoAula().getNomeAula() + "?");
+                    System.out.println("1. Sim");
+                    System.out.println("2. Não");
+                    System.out.print("Escolha uma opção: ");
+
+                    int opcao3 = leOpcao(2);
+
+                    if (opcao3 == 2) {
+                        menuAluno();
+                        return;
+                    }
                     //TODO
                     // Aqui pode-se implementar a lógica de inscrição ou chamar um mét0do para inscrever o aluno
-                    // inscreverAlunoNaAula(aulaSelecionada);
+                    inscricaoAula(aulaSelecionada);
                     System.out.println("Inscrição realizada com sucesso!");
                 }
             }
             case 2 -> {
                 GestaoGinasio.clearScreen();
                 System.out.println("Aulas em que está inscrito");
-                System.out.println(); // Mét0d0 que lista aulas em que o aluno está inscrito
+                //getAulasInscritas(); Mét0do que mostre as aulas em que o aluno está inscrito
                 System.out.println(); // Met0do Perguntar se quer cancelar alguma inscrição
             }
             case 3 -> {
@@ -263,6 +279,98 @@ public class Aluno extends Utilizador {
                 menuAluno();
             }
         }
+    }
+
+    // Mét0do para inscrição em aulas
+    protected void inscricaoAula (Aula aula) {
+        ArrayList<Subscricao> subs = Ginasio.getInstance().getSubs();
+        verificarSubscricao(aula);
+        verificadorInscricao(aula);
+        aula.inscreverAluno(this);
+    }
+
+    // Mét0do para verificar o tipo de Subscrição
+    public boolean verificarSubscricao(Aula aula) {
+        Subscricao subscricaoDoAluno = this.getSubscricao();
+        LocalTime horaInicioAula = aula.getHorario().getHoraInicio();
+        LocalTime horaFimAula = aula.getHorario().getHoraFim();
+        DayOfWeek diaAula = aula.getHorario().getDiaSemana();
+        LocalDate hoje = LocalDate.now();  // Pega a data de hoje como referência
+        LocalDate dataAula = converterDayOfWeekParaLocalDate(diaAula, hoje);
+
+        // Livre-Trânsito - sem restrições
+        if (subscricaoDoAluno.equals(Ginasio.getInstance().getSubs().get(0))) {
+            return true;
+        }
+
+        // Off-Peak - restrição de horário
+        if (subscricaoDoAluno.equals(Ginasio.getInstance().getSubs().get(1))) {
+            if (!horaPonta(horaInicioAula, horaFimAula)) {
+                return true;
+            } else {
+                System.out.println("Não pode inscrever-se em aulas no horário de pico (17h às 20h).");
+                return false;
+            }
+        }
+
+        // Regular - máximo de duas aulas por semana
+        if (subscricaoDoAluno.equals(Ginasio.getInstance().getSubs().get(2))) {
+            if (contarAulasInscritasNaSemana(dataAula) < 2) {
+                return true;
+            } else {
+                System.out.println("Já atingiu o limite de duas aulas nesta semana.");
+                return false;
+            }
+        }
+
+        return false;
+    }
+
+    // Mét0do para verificar se a aula está ou não em período de hora de ponta
+    private boolean horaPonta(LocalTime inicio, LocalTime fim) {
+        LocalTime pontaInicio = LocalTime.of(17, 0);
+        LocalTime pontaFim = LocalTime.of(20, 0);
+        return !inicio.isBefore(pontaInicio) && !fim.isAfter(pontaFim);
+    }
+
+    // Mét0do para contar numero de aulas inscritas por semana
+    private int contarAulasInscritasNaSemana(LocalDate dataReferencia) {
+        LocalDate inicioDaSemana = dataReferencia.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+        LocalDate fimDaSemana = dataReferencia.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
+
+        return (int) this.aulasInscritas.stream()
+                .filter(aula -> {
+                    DayOfWeek diaAula = aula.getHorario().getDiaSemana();
+                    LocalDate dataDaAula = converterDayOfWeekParaLocalDate(diaAula, dataReferencia);
+                    return !dataDaAula.isBefore(inicioDaSemana) && !dataDaAula.isAfter(fimDaSemana);
+                })
+                .count();
+    }
+
+    private LocalDate converterDayOfWeekParaLocalDate(DayOfWeek dia, LocalDate referencia) {
+        LocalDate inicioDaSemana = referencia.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+        return inicioDaSemana.plusDays(dia.getValue() - DayOfWeek.MONDAY.getValue());
+    }
+
+    // Mét0do para verificar se é possível a inscrição na aula com base no conflito de horários
+    public boolean verificadorInscricao(Aula novaAula) {
+        // Verifica se o aluno já está inscrito nalguma aula que gere conflitos de horário
+        for (Aula aulaInscrita : this.aulasInscritas) {
+            if (aulaInscrita.getHorario().conflitoHorarios(novaAula.getHorario())) {
+                System.out.println("Não é possível se inscrever na aula: " + novaAula.getTipoAula().getNomeAula() +
+                        " devido a um conflito de horário com a aula: " + aulaInscrita.getTipoAula().getNomeAula());
+                return false; // Há um conflito de horário
+            }
+        }
+        return true;
+    }
+
+    public Set<Aula> getAulasInscritas() {
+        return this.aulasInscritas;
+    }
+
+    public void adicionarAula(Aula aula) {
+        this.aulasInscritas.add(aula); // Adiciona a aula ao conjunto de aulas inscritas
     }
 
     //TODO

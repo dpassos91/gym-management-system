@@ -25,7 +25,7 @@ public class Recepcionista extends Utilizador {
         //
         List<Aula> aulas = gestaoGinasio.getAulas();
         for (Aula aula : aulas) {
-            System.out.println();
+            System.out.println(aula.aulaDetalhes());
             System.out.print("Alunos Inscritos: ");
 //            System.out.println();
             for (Aluno aluno : aula.getInscricoes()) {
@@ -1060,7 +1060,7 @@ public class Recepcionista extends Utilizador {
                         ginasio.getAulas().stream()
                                 .noneMatch(aulaExistente ->
                                         aulaExistente.getProfessor().getId().equals(prof.getId()) &&
-                                                horariosConflitam(aulaExistente.getHorario(), novoHorario)))
+                                                aulaExistente.getHorario().conflitoHorarios(novoHorario)))
                 .findFirst();
 
         professorOptional.ifPresent(professoresDisponiveis::add);
@@ -1106,12 +1106,6 @@ public class Recepcionista extends Utilizador {
             System.out.println("Não há professores disponíveis para o horário escolhido.");
         }
         return null; // Retorna null se não houver professores disponíveis ou se nenhum ID válido for inserido
-    }
-
-    // Mét0do para aferir se os horários são compatíveis
-    private boolean horariosConflitam(Horario h1, Horario h2) {
-        if (h1.getDiaSemana() != h2.getDiaSemana()) return false;
-        return !h1.getHoraFim().isBefore(h2.getHoraInicio()) && !h1.getHoraInicio().isAfter(h2.getHoraFim());
     }
 
     // Mét0do para cancelar aula

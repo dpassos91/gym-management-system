@@ -110,7 +110,6 @@ public class Aula {
     // Mét0do para inscrever um aluno
     public boolean inscreverAluno(Aluno aluno) {
         if (alunosInscritos.size() < limiteParticipantes) {
-
             if (!alunosInscritos.contains(aluno)) {
                 alunosInscritos.add(aluno); // Adicionar o Aluno à lista
                 System.out.println("Inscrição efectuada com sucesso!");

@@ -89,6 +89,12 @@ public class Horario {
         return diaFormatado.toString();
     }
 
+    // Mét0do para aferir se os horários são compatíveis
+    public boolean conflitoHorarios(Horario outro) {
+        if (this.diaSemana != outro.diaSemana) return false;
+        return !this.horaFim.isBefore(outro.horaInicio) && !this.horaInicio.isAfter(outro.horaFim);
+    }
+
     @Override
     public String toString() {
         return "Horario{" +
