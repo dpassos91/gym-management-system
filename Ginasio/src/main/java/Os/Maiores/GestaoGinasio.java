@@ -59,7 +59,6 @@ public class GestaoGinasio {
         lerAlunos();
         lerProfessores();
         lerRecepcionistas();
-
     }
 
     private void lerAlunos() {
@@ -186,7 +185,6 @@ public class GestaoGinasio {
         }
     }
 
-
     void inicializarAulas() {
         lerAulas();
 
@@ -221,8 +219,8 @@ public class GestaoGinasio {
 
     void inicializarSubscricoes() {
         subs.add(new SubLivreTransito());
-        subs.add(new SubRegular());
         subs.add(new SubOffPeak());
+        subs.add(new SubRegular());
     }
 
     public void exibirLogin() {

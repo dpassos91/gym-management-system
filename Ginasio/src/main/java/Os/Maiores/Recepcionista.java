@@ -25,7 +25,7 @@ public class Recepcionista extends Utilizador {
         //
         List<Aula> aulas = gestaoGinasio.getAulas();
         for (Aula aula : aulas) {
-            System.out.println(aula.toString());
+            System.out.println(aula.aulaDetalhes());
             System.out.print("Alunos Inscritos: ");
 //            System.out.println();
             for (Aluno aluno : aula.getInscricoes()) {
@@ -570,6 +570,8 @@ public class Recepcionista extends Utilizador {
         System.out.println("Utilizador adicionado com sucesso!");
     }
 
+    //TODO
+    // O QUE É QUE ISTO FAZ?
     private static JSONObject criarRecepcionista(String username, String password, String nome, int NIF) {
         if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
             throw new RuntimeException("Querias batatinhas com enguias! :)");
@@ -1058,7 +1060,7 @@ public class Recepcionista extends Utilizador {
                         ginasio.getAulas().stream()
                                 .noneMatch(aulaExistente ->
                                         aulaExistente.getProfessor().getId().equals(prof.getId()) &&
-                                                horariosConflitam(aulaExistente.getHorario(), novoHorario)))
+                                                aulaExistente.getHorario().conflitoHorarios(novoHorario)))
                 .findFirst();
 
         professorOptional.ifPresent(professoresDisponiveis::add);
@@ -1106,12 +1108,6 @@ public class Recepcionista extends Utilizador {
         return null; // Retorna null se não houver professores disponíveis ou se nenhum ID válido for inserido
     }
 
-    // Mét0do para aferir se os horários são compatíveis
-    private boolean horariosConflitam(Horario h1, Horario h2) {
-        if (h1.getDiaSemana() != h2.getDiaSemana()) return false;
-        return !h1.getHoraFim().isBefore(h2.getHoraInicio()) && !h1.getHoraInicio().isAfter(h2.getHoraFim());
-    }
-
     // Mét0do para cancelar aula
     public void cancelarAula() {
         consultaGeralAulas();
@@ -1142,7 +1138,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para marcar presenças na aula
     public void marcarPresencas() {
-
     }
 
 }

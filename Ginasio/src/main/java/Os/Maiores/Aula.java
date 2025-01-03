@@ -5,33 +5,38 @@ import lombok.Setter;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+
+import static Os.Maiores.Horario.formatarDiaSemana;
 
 public class Aula {
     private static int contadorID = 0; // Contador estático para gerar IDs únicos automaticamente
     private String idAula; // ID único para cada aula
-    // Getter para horário
+    // Getter e Setter para horário
     @Getter
     @Setter
     public Horario horario;
-    // Getter para professor
+    // Getter e Setter para professor
     @Getter
     @Setter
     public Professor professor;
-    // Getter para tipo de aula
+    // Getter e Setter para tipo de aula
     @Getter
     @Setter
     public TipoAula tipoAula;
-    // Setter para limite de participantes
-    // A REVER SE PRECISAMOS DISTO AQUI
-    // Getter para limite de participantes
+    // Getter e Setter para limite de participantes
     @Setter
     @Getter
     private int limiteParticipantes;
+    // Getter para alunos inscritos
     @Getter
-    private final ArrayList<Aluno> alunosInscritos = new ArrayList<>();
+    protected final ArrayList<Aluno> alunosInscritos = new ArrayList<>();
 
+    //TODO
+    // Porque mantemos aqui os dois construtores?
     public Aula(Horario horario, TipoAula tipoAula, Professor professor, int limiteParticipantes) {
         this.horario = horario;
         this.professor = professor;
@@ -102,11 +107,9 @@ public class Aula {
         return null;
     }
 
-
     // Mét0do para inscrever um aluno
     public boolean inscreverAluno(Aluno aluno) {
         if (alunosInscritos.size() < limiteParticipantes) {
-
             if (!alunosInscritos.contains(aluno)) {
                 alunosInscritos.add(aluno); // Adicionar o Aluno à lista
                 System.out.println("Inscrição efectuada com sucesso!");
@@ -136,21 +139,27 @@ public class Aula {
     public void menuAula() {
     }
 
-    // Mét0do para formatar o dia da semana com upper case nas duas palavras ("Segunda-Feira", ...)
-    public static String formatarDiaSemana(String dia) {
-        String[] palavras = dia.split("-"); // Divide o nome em palavras, assumindo que podem usar hífen no futuro
-        StringBuilder diaFormatado = new StringBuilder();
-        for (String palavra : palavras) {
-            if (!diaFormatado.isEmpty()) {
-                diaFormatado.append("-"); // Adiciona hífen entre as palavras, se necessário
-            }
-            // Capitaliza a primeira letra de cada palavra
-            diaFormatado.append(Character.toUpperCase(palavra.charAt(0))).append(palavra.substring(1).toLowerCase());
-        }
-        return diaFormatado.toString();
+    @Override
+    public String toString() {
+        return "Aula: " + tipoAula.getNomeAula() + ", Horário: " + horario + ", Professor: " + professor.getNome()
+                + ", Vagas disponíveis: " + (limiteParticipantes - alunosInscritos.size());
     }
 
-    @Override
+    // Mét0do que deolve os detalhes de uma aula
+    public String aulaDetalhes() {
+        return String.format("Aula: %s, Dia: %s, Horário: %s - %s, Vagas disponíveis: %d, Professor: %s, Descrição: %s, Intensidade: %s, ID: %s ",
+                this.getTipoAula().getNomeAula(),
+                formatarDiaSemana(this.getHorario().getDiaSemana().getDisplayName(TextStyle.FULL, Locale.forLanguageTag("pt-PT"))),
+                this.getHorario().getHoraInicio(),
+                this.getHorario().getHoraFim(),
+                (this.getLimiteParticipantes() - this.getAlunosInscritos().size()),
+                this.getProfessor().getNome(),
+                this.getTipoAula().getDescricaoAula(),
+                this.getTipoAula().getIntensidadeAula(),
+                this.getIDAula());
+    }
+
+     /*@Override
     public String toString() {
         return "Aula{" +
                 "idAula='" + idAula + '\'' +
@@ -160,6 +169,6 @@ public class Aula {
                 ", limiteParticipantes=" + limiteParticipantes +
                 ", alunosInscritos=" + alunosInscritos +
                 '}';
-    }
+    }*/
 }
 
