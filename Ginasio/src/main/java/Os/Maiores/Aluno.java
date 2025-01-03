@@ -7,7 +7,7 @@ import org.json.JSONObject;
 import java.time.format.TextStyle;
 import java.util.*;
 
-import static Os.Maiores.Aula.formatarDiaSemana;
+import static Os.Maiores.Horario.formatarDiaSemana;
 
 public class Aluno extends Utilizador {
     // Setter para a Subscricao, permite alterar a subscrição do aluno
@@ -25,25 +25,14 @@ public class Aluno extends Utilizador {
         this.subscricao = subscricao;
     }
 
+    // Mét0do para consulta Geral de Aulas do ponto de vista do Aluno
     @Override
     public void consultaGeralAulas() {
         List<Aula> aulas = Ginasio.getInstance().getAulas();
         for (Aula aula : aulas) {
-            System.out.println(aulaDetalhes(aula));
+            System.out.println(aula.aulaDetalhes());
             System.out.println();
         }
-    }
-
-    private String aulaDetalhes(Aula aula) {
-        return String.format("Aula: %s, Dia: %s, Horário: %s - %s, Capacidade: %d, Professor: %s, Descrição: %s, Intensidade: %s",
-                aula.getTipoAula().getNomeAula(),
-                formatarDiaSemana(aula.getHorario().getDiaSemana().getDisplayName(TextStyle.FULL, Locale.forLanguageTag("pt-PT"))),
-                aula.getHorario().getHoraInicio(),
-                aula.getHorario().getHoraFim(),
-                aula.getLimiteParticipantes(), //- aula.getAlunosInscritos(ginasio.utilizadorActual).size(),
-                aula.getProfessor().getNome(),
-                aula.getTipoAula().getDescricaoAula(),
-                aula.getTipoAula().getIntensidadeAula());
     }
 
     // Mét0do de Menu de Aluno
@@ -67,11 +56,11 @@ public class Aluno extends Utilizador {
             switch (opcao) {
                 case 1:
                     GestaoGinasio.clearScreen();
-                    menuAlunoGestaoConta(ginasio);
+                    menuAlunoGestaoConta();
                     break;
                 case 2:
                     GestaoGinasio.clearScreen();
-                    menuAlunoGestaoAulas(ginasio);
+                    menuAlunoGestaoAulas();
                     break;
                 case 3:
                     System.out.println();
@@ -104,7 +93,7 @@ public class Aluno extends Utilizador {
     }
 
     // Mét0do de Menu de Gestão de Conta do Aluno
-    protected void menuAlunoGestaoConta(GestaoGinasio ginasio) {
+    protected void menuAlunoGestaoConta() {
         System.out.println(" == GESTÃO DE CONTA == ");
         System.out.println();
         System.out.println("1. Alterar Password");
@@ -179,7 +168,7 @@ public class Aluno extends Utilizador {
     }
 
     // Mét0do de Menu de Gestão de Aulas do Aluno
-    protected void menuAlunoGestaoAulas(GestaoGinasio ginasio) {
+    protected void menuAlunoGestaoAulas() {
         System.out.println(" == GESTÃO DE AULAS == ");
         System.out.println();
         System.out.println("1. Agendar sessões de Aulas");
@@ -197,13 +186,62 @@ public class Aluno extends Utilizador {
                 System.out.println("== Agendar Sessões de Aulas ==");
                 System.out.println(); // Verificar subscrição do aluno para saber se pode inscrever-se em aulas
                 System.out.println("== Aulas disponíveis ==");
+                System.out.println();
                 List<Aula> aulas = Ginasio.getInstance().getAulas();
                 for (Aula aula : aulas) {
-                    //if(aula.getTipoAula())
+                    if ((aula.getLimiteParticipantes() - aula.getAlunosInscritos().size()) > 0) {
+                        System.out.println(aula.aulaDetalhes());
+                        System.out.println();
+                    }
                 }
-                System.out.println(); // Inserir mét0do para ver aulas com vagas disponíveis
-                System.out.println(); // Pedir escolha da aula em que se quer inscrever
-                System.out.println(); // Caso não tenha atingido o limite da aulas inscrito, prosseguir com a inscrição
+                System.out.println();
+                System.out.println("Deseja inscrever-se em alguma aula?");
+                System.out.println("1. Sim");
+                System.out.println("2. Não");
+                System.out.print("Escolha uma opção: ");
+
+                int opcao2 = leOpcao(2);
+
+                if (opcao2 == 2) {
+                    menuAluno();
+                    return;
+                }
+
+                System.out.println();
+                System.out.print("Indique o ID da aula a que se gostaria de inscrever: ");
+                VerificadorInputs verificador = new VerificadorInputs();
+                String ID = verificador.verificaInputString();
+
+                // Verificação de ID de aula fornecido existe e se está disponível para inscrição
+                boolean aulaEncontrada = false;
+                Aula aulaSelecionada = null;
+                for (Aula aula : aulas) {
+                    if (aula.getIDAula().equals(ID)) {
+                        if ((aula.getLimiteParticipantes() - aula.getAlunosInscritos().size()) > 0) {
+                            aulaEncontrada = true;
+                            aulaSelecionada = aula;
+                            break;
+                        } else {
+                            System.out.println("Aula cheia. Por favor, escolha outra aula!");
+                            break; // Interrompe o loop pois encontrou a aula mas ela está cheia
+                        }
+                    }
+                }
+
+                // Caso não encontre o ID da aula fornecido
+                if (!aulaEncontrada && aulaSelecionada == null) {
+                    System.out.println("ID de aula não encontrado. Por favor, escolha outra aula!");
+                }
+
+                // Caso encontre o ID da aula fornecido
+                if (aulaEncontrada) {
+                    System.out.println("Aula escolhida");
+                    System.out.println(aulaSelecionada.aulaDetalhes());
+                    //TODO
+                    // Aqui pode-se implementar a lógica de inscrição ou chamar um mét0do para inscrever o aluno
+                    // inscreverAlunoNaAula(aulaSelecionada);
+                    System.out.println("Inscrição realizada com sucesso!");
+                }
             }
             case 2 -> {
                 GestaoGinasio.clearScreen();
@@ -227,6 +265,8 @@ public class Aluno extends Utilizador {
         }
     }
 
+    //TODO
+    // O que é que isto faz?
     public static JSONObject criarAluno(String username, String password, String nome, int NIF) {
         if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
             throw new RuntimeException("Querias batatinhas com enguias! :)");
@@ -240,6 +280,4 @@ public class Aluno extends Utilizador {
             ));
         }
     }
-
-
 }

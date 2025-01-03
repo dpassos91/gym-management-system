@@ -5,6 +5,7 @@ import org.json.JSONObject;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.TextStyle;
 
 public class Horario {
     private DayOfWeek diaSemana;
@@ -72,6 +73,20 @@ public class Horario {
 
     public void setDataFim(LocalDate dataFim) {
         this.dataFim = dataFim;
+    }
+
+    // Mét0do para formatar o dia da semana com upper case nas duas palavras ("Segunda-Feira", ...)
+    public static String formatarDiaSemana(String dia) {
+        String[] palavras = dia.split("-"); // Divide o nome em palavras, assumindo que podem usar hífen no futuro
+        StringBuilder diaFormatado = new StringBuilder();
+        for (String palavra : palavras) {
+            if (!diaFormatado.isEmpty()) {
+                diaFormatado.append("-"); // Adiciona hífen entre as palavras, se necessário
+            }
+            // Capitaliza a primeira letra de cada palavra
+            diaFormatado.append(Character.toUpperCase(palavra.charAt(0))).append(palavra.substring(1).toLowerCase());
+        }
+        return diaFormatado.toString();
     }
 
     @Override

@@ -25,7 +25,7 @@ public class Recepcionista extends Utilizador {
         //
         List<Aula> aulas = gestaoGinasio.getAulas();
         for (Aula aula : aulas) {
-            System.out.println(aula.toString());
+            System.out.println();
             System.out.print("Alunos Inscritos: ");
 //            System.out.println();
             for (Aluno aluno : aula.getInscricoes()) {
@@ -570,6 +570,8 @@ public class Recepcionista extends Utilizador {
         System.out.println("Utilizador adicionado com sucesso!");
     }
 
+    //TODO
+    // O QUE É QUE ISTO FAZ?
     private static JSONObject criarRecepcionista(String username, String password, String nome, int NIF) {
         if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
             throw new RuntimeException("Querias batatinhas com enguias! :)");
@@ -1142,7 +1144,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para marcar presenças na aula
     public void marcarPresencas() {
-
     }
 
 }

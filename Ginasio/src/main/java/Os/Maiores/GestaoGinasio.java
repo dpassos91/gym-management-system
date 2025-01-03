@@ -59,7 +59,6 @@ public class GestaoGinasio {
         lerAlunos();
         lerProfessores();
         lerRecepcionistas();
-
     }
 
     private void lerAlunos() {
@@ -185,7 +184,6 @@ public class GestaoGinasio {
             }
         }
     }
-
 
     void inicializarAulas() {
         lerAulas();
