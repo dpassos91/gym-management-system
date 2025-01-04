@@ -2,6 +2,8 @@ package Os.Maiores;
 
 import org.json.JSONObject;
 
+import java.util.Objects;
+
 public class Subscricao {
 
     private String nome;
@@ -43,6 +45,20 @@ public class Subscricao {
 
     public void setLimiteAulas(int limiteAulas) {
         this.limiteAulas = limiteAulas;
+    }
+
+    // Mét0do equals para verificação da subscrição de alunos
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Subscricao that = (Subscricao) obj;
+        return Objects.equals(nome, that.nome);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nome);
     }
 
 }
