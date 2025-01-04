@@ -112,7 +112,6 @@ public class Aula {
         if (alunosInscritos.size() < limiteParticipantes) {
             if (!alunosInscritos.contains(aluno)) {
                 alunosInscritos.add(aluno); // Adicionar o Aluno à lista
-                System.out.println("Inscrição efectuada com sucesso!");
                 return true; // Inscrição bem-sucedida
             }
         }
@@ -120,12 +119,6 @@ public class Aula {
         System.out.println("Não é possível realizar a inscrição nesta aula.");
         return false; // Falha na inscrição
     }
-
-    // Mét0do para adicionar aluno à lista de inscritos
-    //public void adicionarAluno(Aluno aluno) {
-    // alunosInscritos.add(aluno);
-    // }
-    // ACHO QUE O INSCREVER ALUNO É MAIS COMPLETO
 
     // Mét0do para remover aluno da lista de inscritos
     // A REVER SE PRECISAMOS DISTO AQUI

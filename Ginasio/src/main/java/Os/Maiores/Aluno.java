@@ -17,12 +17,17 @@ public class Aluno extends Utilizador {
     @Getter
     private Subscricao subscricao;
 
+    //TODO
+    // O que faz isto aqui?
     private Set<Aula> aulasInscritas = new HashSet<>();
 
+    //TODO
+    // O que faz isto aqui?
     @Getter
     private List<Aula> aulas = new ArrayList<>();
 
-    //TODO alterar o construtor
+    //TODO
+    // Alterar o construtor
     public Aluno(JSONObject jsonObject, Subscricao subscricao) {
         super(jsonObject);
         this.subscricao = subscricao;
@@ -256,13 +261,15 @@ public class Aluno extends Utilizador {
                     //TODO
                     // Aqui pode-se implementar a lógica de inscrição ou chamar um mét0do para inscrever o aluno
                     inscricaoAula(aulaSelecionada);
-                    System.out.println("Inscrição realizada com sucesso!");
                 }
             }
             case 2 -> {
                 GestaoGinasio.clearScreen();
+
                 System.out.println("Aulas em que está inscrito");
-                //getAulasInscritas(); Mét0do que mostre as aulas em que o aluno está inscrito
+                System.out.println();
+                //getAulasInscritas();
+                getAulasInscritas().forEach(aula -> System.out.println(aula.aulaDetalhes()));
                 System.out.println(); // Met0do Perguntar se quer cancelar alguma inscrição
             }
             case 3 -> {
@@ -283,9 +290,9 @@ public class Aluno extends Utilizador {
 
     // Mét0do para inscrição em aulas
     protected void inscricaoAula (Aula aula) {
-        ArrayList<Subscricao> subs = Ginasio.getInstance().getSubs();
         verificarSubscricao(aula);
         verificadorInscricao(aula);
+        adicionarAula(aula);
         aula.inscreverAluno(this);
     }
 
@@ -347,6 +354,8 @@ public class Aluno extends Utilizador {
                 .count();
     }
 
+    //TODO
+    // O que faz este método?
     private LocalDate converterDayOfWeekParaLocalDate(DayOfWeek dia, LocalDate referencia) {
         LocalDate inicioDaSemana = referencia.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
         return inicioDaSemana.plusDays(dia.getValue() - DayOfWeek.MONDAY.getValue());
