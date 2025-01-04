@@ -397,4 +397,19 @@ public class Aluno extends Utilizador {
             ));
         }
     }
+
+    public JSONObject toJSONObject() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("id", this.getId());
+        jsonObject.put("username", this.getUsername());
+        jsonObject.put("password", this.getPassword()); // Se necessário
+        jsonObject.put("nome", this.getNome());
+        jsonObject.put("NIF", this.getNIF());
+        jsonObject.put("subscricao", this.getSubscricao().toJSONObject()); // Supondo que Subscricao também tem um método toJSONObject()
+
+        // Adicione outros atributos conforme necessário
+
+        return jsonObject;
+    }
+
 }

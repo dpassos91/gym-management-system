@@ -45,5 +45,14 @@ public class Subscricao {
         this.limiteAulas = limiteAulas;
     }
 
+    public JSONObject toJSONObject() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("nome", this.getNome());
+        jsonObject.put("limiteAulas", this.getLimiteAulas());
+        jsonObject.put("custoMensal", this.getCustoMensal());
+
+        return jsonObject;
+    }
+
 }
 

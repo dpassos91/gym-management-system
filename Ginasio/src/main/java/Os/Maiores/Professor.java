@@ -196,4 +196,14 @@ public class Professor extends Utilizador {
         System.out.println("Salário final: " + salarioFinal + "€"); // Met0do de consulta de salário
         System.out.println();
     }
+
+    public JSONObject toJSONObject() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("username", this.getUsername());
+        jsonObject.put("password", this.getPassword()); // Se necessário
+        jsonObject.put("nome", this.getNome());
+        // Adicionar outros atributos conforme necessário
+        return jsonObject;
+    }
+
 }

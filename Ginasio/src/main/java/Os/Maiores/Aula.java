@@ -163,5 +163,40 @@ public class Aula {
                 ", alunosInscritos=" + alunosInscritos +
                 '}';
     }*/
+
+    public JSONObject toJSONObject() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("idAula", this.idAula);
+
+        // Adicionando o horário
+        JSONObject horarioJson = new JSONObject();
+        horarioJson.put("dia", this.horario.getDiaSemana()); // Supondo que você tenha um método getDia()
+        horarioJson.put("inicio", this.horario.getHoraInicio().toString()); // Supondo que você tenha métodos para obter hora
+        horarioJson.put("fim", this.horario.getHoraFim().toString());
+        horarioJson.put("dataInicio", this.horario.getDataInicio().toString()); // Supondo que você tenha um método getDataInicio()
+        horarioJson.put("dataFim", this.horario.getDataFim().toString()); // Supondo que você tenha um método getDataFim()
+        jsonObject.put("horario", horarioJson);
+
+        // Adicionando o tipo de aula
+        JSONObject tipoAulaJson = new JSONObject();
+        tipoAulaJson.put("nome", this.tipoAula.getNomeAula());
+        tipoAulaJson.put("descricao", this.tipoAula.getDescricaoAula());
+        tipoAulaJson.put("intensidade", this.tipoAula.getIntensidadeAula());
+        jsonObject.put("tipoAula", tipoAulaJson);
+
+        jsonObject.put("professorId", this.getProfessor());
+        jsonObject.put("capacidade", this.getLimiteParticipantes());
+
+        // Adicionando alunos inscritos
+        JSONArray alunosArray = new JSONArray();
+        for (Aluno aluno : this.getInscricoes()) {
+            //
+            alunosArray.put(aluno.toJSONObject()); // Supondo que Aluno também tem um método toJSONObject()
+        }
+        jsonObject.put("alunos", alunosArray);
+
+        return jsonObject;
+    }
+
 }
 

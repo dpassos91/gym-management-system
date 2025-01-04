@@ -310,4 +310,49 @@ public class GestaoGinasio {
         }
         return null; // Retorna null se nenhum usuário com esse ID foi encontrado
     }
+
+    public void atualizarTudo() {
+        atualizarAlunos();
+        atualizarAulas();
+        atualizarProfessores();
+        atualizarRecepcionistas();
+    }
+
+    public void atualizarAlunos() {
+        JSONArray jsonArray = new JSONArray();
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Aluno) {
+                jsonArray.put(((Aluno) utilizador).toJSONObject());
+            }
+        }
+        GravaFicheiros.gravarAlteracoes("Alunos", jsonArray);
+    }
+
+    public void atualizarProfessores() {
+        JSONArray jsonArray = new JSONArray();
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Professor) {
+                jsonArray.put(((Professor) utilizador).toJSONObject());
+            }
+        }
+        GravaFicheiros.gravarAlteracoes("Professores", jsonArray);
+    }
+
+    public void atualizarRecepcionistas() {
+        JSONArray jsonArray = new JSONArray();
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Recepcionista) {
+                jsonArray.put(((Recepcionista) utilizador).toJSONObject());
+            }
+        }
+        GravaFicheiros.gravarAlteracoes("Recepcionistas", jsonArray);
+    }
+
+    public void atualizarAulas() {
+        JSONArray jsonArray = new JSONArray();
+        for (Aula aula : aulas) {
+            jsonArray.put(aula.toJSONObject());
+        }
+        GravaFicheiros.gravarAlteracoes("Aulas", jsonArray);
+    }
 }

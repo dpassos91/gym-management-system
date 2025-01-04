@@ -1135,4 +1135,17 @@ public class Recepcionista extends Utilizador {
     public void marcarPresencas() {
     }
 
+    // toJSONObject para gravação em ficheiro
+    public JSONObject toJSONObject() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("username", this.getUsername());
+        jsonObject.put("password", this.getPassword());
+        jsonObject.put("tipo", this.getTipo());
+        jsonObject.put("nome", this.getNome());
+        jsonObject.put("NIF", this.getNIF());
+        // Adicione outros atributos conforme necessário
+        return jsonObject;
+    }
+
+
 }
