@@ -2,14 +2,14 @@ package Os.Maiores;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.json.JSONObject;
 
 import java.util.HashMap;
-import java.util.Map;
 import java.util.InputMismatchException;
+import java.util.Map;
 import java.util.Scanner;
+
+import static Os.Maiores.GestaoGinasio.logger;
 
 public abstract class Utilizador {
     private static final Map<String, Integer> contadorIDPorClasse = new HashMap<>();
@@ -149,10 +149,6 @@ public abstract class Utilizador {
 
     public void alterarPassword() {
         System.out.print("Digite a sua password atual: ");
-        //TODO
-        // O que é este Logger logger?
-        final Logger logger =
-                LogManager.getLogger("LoggerGinasio");
         Scanner scanner = Ginasio.getInstance().getScanner();
         try {
             String password = scanner.nextLine();

@@ -289,7 +289,7 @@ public class Aluno extends Utilizador {
     }
 
     // Mét0do para inscrição em aulas
-    protected void inscricaoAula (Aula aula) {
+    protected void inscricaoAula(Aula aula) {
         verificarSubscricao(aula);
         verificadorInscricao(aula);
         adicionarAula(aula);
@@ -404,8 +404,9 @@ public class Aluno extends Utilizador {
         jsonObject.put("username", this.getUsername());
         jsonObject.put("password", this.getPassword()); // Se necessário
         jsonObject.put("nome", this.getNome());
+        jsonObject.put("tipo", this.getTipo());
         jsonObject.put("NIF", this.getNIF());
-        jsonObject.put("subscricao", this.getSubscricao().toJSONObject()); // Supondo que Subscricao também tem um método toJSONObject()
+        jsonObject.put("subscricao", this.getSubscricao().toJSONObject());
 
         // Adicione outros atributos conforme necessário
 

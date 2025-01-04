@@ -321,10 +321,12 @@ public class GestaoGinasio {
     public void atualizarAlunos() {
         JSONArray jsonArray = new JSONArray();
         for (Utilizador utilizador : utilizadores.values()) {
-            if (utilizador instanceof Aluno) {
-                jsonArray.put(((Aluno) utilizador).toJSONObject());
+            if (utilizador instanceof Aluno aluno) {
+                System.out.println("Convertendo aluno: " + utilizador.getNome()); // Log para verificar
+                jsonArray.put(aluno.toJSONObject());
             }
         }
+        System.out.println(jsonArray.toString(4)); // Imprime o JSON gerado antes de gravar
         GravaFicheiros.gravarAlteracoes("Alunos", jsonArray);
     }
 

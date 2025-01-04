@@ -425,6 +425,7 @@ public class Recepcionista extends Utilizador {
         } else {
             System.out.println("Nenhum aluno encontrado com o ID fornecido.");
         }
+        Ginasio.getInstance().atualizarAlunos();
     }
 
     // Mét0do para cancelar conta de aluno
@@ -1136,6 +1137,7 @@ public class Recepcionista extends Utilizador {
     }
 
     // toJSONObject para gravação em ficheiro
+
     public JSONObject toJSONObject() {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("username", this.getUsername());
@@ -1146,6 +1148,4 @@ public class Recepcionista extends Utilizador {
         // Adicione outros atributos conforme necessário
         return jsonObject;
     }
-
-
 }

@@ -1,93 +1,93 @@
 [
-  {
-    "id": "A001",
-    "username": "camilo",
-    "password": "789",
-    "tipo": "aluno",
-    "nome": "Camilo",
-    "NIF": 23456,
-    "subscricao": {
-      "nome": "Livre Trânsito",
-      "custoMensal": 69,
-      "limiteAulas": -1
+    {
+        "subscricao": {
+            "limiteAulas": -1,
+            "nome": "Livre Trânsito",
+            "custoMensal": 69
+        },
+        "password": "543",
+        "tipo": "aluno",
+        "nome": "Olivia",
+        "NIF": 90909,
+        "id": "A007",
+        "username": "teste999"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": -1,
+            "nome": "Livre Trânsito",
+            "custoMensal": 69
+        },
+        "password": "789",
+        "tipo": "aluno",
+        "nome": "Camilo",
+        "NIF": 23456,
+        "id": "A001",
+        "username": "camilo"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": -1,
+            "nome": "Livre Trânsito",
+            "custoMensal": 69
+        },
+        "password": "876",
+        "tipo": "aluno",
+        "nome": "Mariana",
+        "NIF": 66666,
+        "id": "A003",
+        "username": "melo"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": 2,
+            "nome": "Regular",
+            "custoMensal": 59
+        },
+        "password": "543",
+        "tipo": "aluno",
+        "nome": "Paulo",
+        "NIF": 99999,
+        "id": "A004",
+        "username": "pinto"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": 2,
+            "nome": "Regular",
+            "custoMensal": 59
+        },
+        "password": "210",
+        "tipo": "aluno",
+        "nome": "Felipe",
+        "NIF": 33333,
+        "id": "A002",
+        "username": "freitas"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": 2,
+            "nome": "Regular",
+            "custoMensal": 59
+        },
+        "password": "876",
+        "tipo": "aluno",
+        "nome": "Lara",
+        "NIF": 60606,
+        "id": "A006",
+        "username": "lopes"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": -1,
+            "nome": "Livre Trânsito",
+            "custoMensal": 69
+        },
+        "password": "109",
+        "tipo": "aluno",
+        "nome": "Carlos",
+        "NIF": 30303,
+        "id": "A005",
+        "username": "correia"
     }
-  },
-  {
-    "id": "A002",
-    "username": "freitas",
-    "password": "210",
-    "tipo": "aluno",
-    "nome": "Felipe",
-    "NIF": 33333,
-    "subscricao": {
-      "nome": "Regular",
-      "custoMensal": 59,
-      "limiteAulas": 2
-    }
-  },
-  {
-    "id": "A003",
-    "username": "melo",
-    "password": "876",
-    "tipo": "aluno",
-    "nome": "Mariana",
-    "NIF": 66666,
-    "subscricao": {
-      "nome": "Livre Trânsito",
-      "custoMensal": 69,
-      "limiteAulas": -1
-    }
-  },
-  {
-    "id": "A004",
-    "username": "pinto",
-    "password": "543",
-    "tipo": "aluno",
-    "nome": "Paulo",
-    "NIF": 99999,
-    "subscricao": {
-      "nome": "Regular",
-      "custoMensal": 59,
-      "limiteAulas": 2
-    }
-  },
-  {
-    "id": "A005",
-    "username": "correia",
-    "password": "109",
-    "tipo": "aluno",
-    "nome": "Carlos",
-    "NIF": 30303,
-    "subscricao": {
-      "nome": "Livre Trânsito",
-      "custoMensal": 69,
-      "limiteAulas": -1
-    }
-  },
-  {
-    "id": "A006",
-    "username": "lopes",
-    "password": "876",
-    "tipo": "aluno",
-    "nome": "Lara",
-    "NIF": 60606,
-    "subscricao": {
-      "nome": "Regular",
-      "custoMensal": 59,
-      "limiteAulas": 2
-    }
-  },
-  {
-    "id": "A007",
-    "username": "oliveira",
-    "password": "543",
-    "tipo": "aluno",
-    "nome": "Olivia",
-    "NIF": 90909,
-    "subscricao": {
-      "nome": "Livre Trânsito",
-      "custoMensal": 69,
-      "limiteAulas": -1
-    }
-  }
 ]
