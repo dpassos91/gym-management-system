@@ -294,6 +294,7 @@ public class Aluno extends Utilizador {
         verificadorInscricao(aula);
         adicionarAula(aula);
         aula.inscreverAluno(this);
+        //ESCREVI ISTO AQUI PARA RESOLVER O MERGE
     }
 
     // Mét0do para verificar o tipo de Subscrição
