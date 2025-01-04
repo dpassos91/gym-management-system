@@ -6,6 +6,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.*;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Recepcionista extends Utilizador {
@@ -506,18 +507,9 @@ public class Recepcionista extends Utilizador {
 
 
         // Validação de username
-        String username;
-        while (true) {
-            System.out.print("Escolha um username para o Utilizador: ");
-            username = verificadorInputs.verificaInputString();
-            if (!utilizadores.containsKey(username)) {
-                break;
-            }
-            System.out.println("Erro: O username '" + username + "' já existe. Escolha outro.");
-        }
+        String username = verificadorInputs.verificaUsername();
 
-        System.out.print("Escolha uma password para o Utilizador: ");
-        String password = verificadorInputs.verificaInputString();
+        String password = verificadorInputs.verificaPassword();
 
         System.out.println("Que tipo de utilizador deseja criar?");
         System.out.println("1. Aluno");
@@ -634,51 +626,54 @@ public class Recepcionista extends Utilizador {
     public void alterarPasswordUtilizadores() {
         VerificadorInputs verificadorInputs = new VerificadorInputs();
         listarAlunos();
-        System.out.print("Digite o username do utilizador cuja conta deseja alterar a password: ");
-        String username = verificadorInputs.verificaInputString();
+        listarProfs();
+        //TODO
+        // listarReceps();
+        String username = verificadorInputs.verificaUsername();
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
         HashMap<String, Utilizador> utilizadores = Ginasio.getInstance().getUtilizadores();
         Utilizador utilizador = utilizadores.get(username);
         System.out.println();
-        if (utilizador instanceof Aluno) {
-            System.out.println("Nome: " + utilizador.getNome());
-            System.out.println("NIF: " + utilizador.getNIF());
-            System.out.println("Username: " + utilizador.getUsername());
-            System.out.println("Password: " + utilizador.getPassword());
-            System.out.println("ID: " + utilizador.getId());
-            System.out.println("Tipo de Subscrição: " + ((Aluno) utilizador).getSubscricao().getNome());
-        }
-        if (utilizador instanceof Professor) {
-            System.out.println("Nome: " + utilizador.getNome());
-            System.out.println("NIF: " + utilizador.getNIF());
-            System.out.println("Username: " + utilizador.getUsername());
-            System.out.println("Password: " + utilizador.getPassword());
-            System.out.println("ID: " + utilizador.getId());
-        }
-        if (utilizador instanceof Recepcionista) {
-            System.out.println("Nome: " + utilizador.getNome());
-            System.out.println("NIF: " + utilizador.getNIF());
-            System.out.println("Username: " + utilizador.getUsername());
-            System.out.println("Password: " + utilizador.getPassword());
-            System.out.println("ID: " + utilizador.getId());
+
+        switch (utilizador.getClass().getSimpleName()) {
+            case "Aluno" -> {
+                System.out.println("Nome: " + utilizador.getNome());
+                System.out.println("NIF: " + utilizador.getNIF());
+                System.out.println("Username: " + utilizador.getUsername());
+                System.out.println("Password: " + utilizador.getPassword());
+                System.out.println("ID: " + utilizador.getId());
+                System.out.println("Tipo de Subscrição: " + ((Aluno) utilizador).getSubscricao().getNome());
+            }
+            case "Professor", "Recepcionista" -> {
+                System.out.println("Nome: " + utilizador.getNome());
+                System.out.println("NIF: " + utilizador.getNIF());
+                System.out.println("Username: " + utilizador.getUsername());
+                System.out.println("Password: " + utilizador.getPassword());
+                System.out.println("ID: " + utilizador.getId());
+            }
+            default -> System.out.println("Tipo de utilizador desconhecido.");
         }
 
         // Escolher uma nova password
+        boolean passwordIgual = false;
         System.out.println();
-        System.out.print("Escolha uma nova password: ");
-        String novaPassword = verificadorInputs.verificaInputString();
 
-        // Confirmar escolha da password
-        System.out.print("Confirme a nova password. Esta password deve ser igual à nova password que acabou de introduzir: ");
-        String confirmaPassword = verificadorInputs.verificaInputString();
+        do {
+            System.out.println("REPLACEMENT AQUI PARA PRIMEIRA PASSWORD");
+            String novaPassword = verificadorInputs.verificaPassword();
 
-        if (novaPassword.equals(confirmaPassword)) {
-            utilizador.setPassword(novaPassword);
-            System.out.println("Password alterada com sucesso!");
-        } else {
-            System.out.println("As passwords introduzidas não são coincidentes");
-        }
+            // Confirmar escolha da password
+            System.out.println("Confirme a nova password. Esta password deve ser igual à nova password que acabou de introduzir.");
+            String confirmaPassword = verificadorInputs.verificaPassword();
+            if (novaPassword.equals(confirmaPassword)) {
+                utilizador.setPassword(novaPassword);
+                System.out.println("Password alterada com sucesso!");
+                passwordIgual = true;
+            } else {
+                System.out.println("As passwords introduzidas não são coincidentes. Por favor volte a reintroduzir.");
+            }
+        } while (!passwordIgual);
     }
 
     // Mét0do Menu de Gestão de Aulas

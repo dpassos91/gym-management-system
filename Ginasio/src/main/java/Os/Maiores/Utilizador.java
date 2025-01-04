@@ -149,6 +149,8 @@ public abstract class Utilizador {
 
     public void alterarPassword() {
         System.out.print("Digite a sua password atual: ");
+        //TODO
+        // O que é este Logger logger?
         final Logger logger =
                 LogManager.getLogger("LoggerGinasio");
         Scanner scanner = Ginasio.getInstance().getScanner();

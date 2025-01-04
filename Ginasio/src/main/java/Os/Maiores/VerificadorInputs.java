@@ -1,6 +1,9 @@
 package Os.Maiores;
 
 import java.util.Scanner;
+import java.util.regex.MatchResult;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class VerificadorInputs {
     private final Scanner sc;
@@ -30,5 +33,58 @@ public class VerificadorInputs {
         } while (line.isEmpty());
 
         return line;
+    }
+
+    public String verificaInputID() {
+        Pattern pattern = Pattern.compile("^[APR]\\d{3}$");
+        Matcher matcher;
+        String input;
+
+        do {
+            System.out.println("Por favor, insira o ID (A, P ou R seguido de 3 números):");
+            input = sc.nextLine().trim();
+            matcher = pattern.matcher(input);
+
+            if (!matcher.matches()) {
+                System.out.println("ID inválido. O formato deve ser A, P ou R seguido de 3 números (ex: A001, P123, R999).");
+            }
+        } while (!matcher.matches());
+
+        return input;
+    }
+
+    public String verificaUsername(){
+        String username;
+        Pattern pattern = Pattern.compile("^[a-z]{5,12}$");
+        Matcher matcher;
+        do{
+            System.out.print("Escolha um username para o Utilizador: ");
+            username = new VerificadorInputs().verificaInputString();
+            assert username != null;
+            matcher = pattern.matcher(username);
+
+            if (!matcher.matches()) {
+                System.out.println("Username inválido. Deve ter entre 5 a 12 caracteres e letras de \"a\" a \"z\", minúsculas.");
+            }
+        } while(!matcher.matches() && !Ginasio.getInstance().getUtilizadores().containsKey(username));
+        return username;
+    }
+
+    public String verificaPassword(){
+        String password;
+        Pattern pattern = Pattern.compile("^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.{6,12}$).*$");
+        Matcher matcher;
+        do{
+            System.out.print("Escolha uma password para o Utilizador: ");
+            password = new VerificadorInputs().verificaInputString();
+            assert password != null;
+            matcher = pattern.matcher(password);
+
+            if (!matcher.matches()) {
+                System.out.println("Password inválida. Deve ter entre 6 a 12 caracteres, letras de \"a\" a \"z\" minúsculas ou minúsculas e pelo menos um número.");
+            }
+        } while(!matcher.matches() && !Ginasio.getInstance().getUtilizadores().containsKey(password));
+
+        return password;
     }
 }
