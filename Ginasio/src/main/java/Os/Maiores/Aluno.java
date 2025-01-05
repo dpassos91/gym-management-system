@@ -197,51 +197,8 @@ public class Aluno extends Utilizador {
             }
             case 2 -> {
                 GestaoGinasio.clearScreen();
-                System.out.println("Aulas em que está inscrito");
-                System.out.println();
-                if (getAulasInscritas().isEmpty()) {
-                    System.out.println("Ainda não está inscrito em nenhuma aula!");
-                    System.out.println("Está uma boa hora para se inscrever :)");
-                    System.out.println();
-                    System.out.println("Deseja inscrever-se numa aula?");
-                    System.out.println("1. Sim");
-                    System.out.println("2. Não");
-                    System.out.print("Escolha uma opção: ");
-
-                    int opcao2 = leOpcao(2);
-
-                    if (opcao2 == 1) {
-                        agendarSessaoAula();
-                    }
-
-                    if (opcao2 == 2) {
-                        System.out.println("A voltar ao menu principal...");
-                        menuAluno();
-                        return;
-                    }
-                }
-                if (!getAulasInscritas().isEmpty()) {
-                    getAulasInscritas().forEach(aula -> System.out.println(aula.aulaDetalhes()));
-                    System.out.println();
-                    System.out.println("Deseja cancelar alguma das aulas a que está inscrito(a)?");
-                    System.out.println("1. Sim");
-                    System.out.println("2. Não");
-                    System.out.print("Escolha uma opção: ");
-
-                    int opcao3 = leOpcao(2);
-
-                    if (opcao3 == 1) {
-                        //removerInscrição
-                        System.out.println("Remover inscrição em manutenção.");
-                    }
-
-                    if (opcao3 == 2) {
-                        System.out.println("A voltar ao menu principal...");
-                        menuAluno();
-                        //return;
-                    }
-                }
-                //System.out.println(); // Met0do Perguntar se quer cancelar alguma inscrição
+                gerirInscricoesAula();
+                verificarAulasInscritas();
             }
             case 3 -> {
                 GestaoGinasio.clearScreen();
@@ -341,7 +298,8 @@ public class Aluno extends Utilizador {
         if (subscricaoValida && inscricaoValida) {
             adicionarAula(aula);  // Adiciona a aula à lista de aulas inscritas do aluno
             aula.inscreverAluno(this);  // Inscreve o aluno na lista de alunos inscritos da aula
-            System.out.println("Inscrição realizada com sucesso na aula: " + aula.getTipoAula().getNomeAula());
+            System.out.println("Inscrição realizada com sucesso na aula: " + aula.getIDAula() +
+                    " | " + aula.getTipoAula().getNomeAula() + ".");
         } else {
             if (!subscricaoValida) {
                 System.out.println("Inscrição falhou devido a uma subscrição inválida.");
@@ -408,7 +366,7 @@ public class Aluno extends Utilizador {
         LocalDate inicioDaSemana = dataReferencia.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
         LocalDate fimDaSemana = dataReferencia.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
 
-        long longretornado =  this.aulasInscritas.stream()
+        long longretornado = this.aulasInscritas.stream()
                 .filter(aula -> {
                     DayOfWeek diaAula = aula.getHorario().getDiaSemana();
                     LocalDate dataDaAula = converterDayOfWeekParaLocalDate(diaAula, dataReferencia);
@@ -447,6 +405,103 @@ public class Aluno extends Utilizador {
     // Mét0do para adicionar uma aula à lista de aulas a que um aluno está inscrito
     public void adicionarAula(Aula aula) {
         this.aulasInscritas.add(aula); // Adiciona a aula ao conjunto de aulas inscritas
+    }
+
+    // Mét0do para gerir as inscrições numa aula
+    // Mostra as aulas inscritas do aluno e caso nao esteja inscrito a nenhuma permite a inscrição
+    public void gerirInscricoesAula() {
+        System.out.println("Aulas em que está inscrito");
+        System.out.println();
+
+        if (getAulasInscritas().isEmpty()) {
+            System.out.println("Ainda não está inscrito em nenhuma aula!");
+            System.out.println("Está uma boa hora para se inscrever :)");
+            System.out.println();
+            System.out.println("Deseja inscrever-se numa aula?");
+            System.out.println("1. Sim");
+            System.out.println("2. Não");
+            System.out.print("Escolha uma opção: ");
+
+            int opcao = leOpcao(2);
+
+            if (opcao == 1) {
+                agendarSessaoAula();
+            } else {
+                System.out.println("A voltar ao menu principal...");
+                menuAluno();
+            }
+        } else {
+            verificarAulasInscritas();
+            System.out.println();
+        }
+    }
+
+    // Mét0do caso o aluno esteja inscrito a uma ou mais aula e queira proceder ao seu cancelamento
+    public void verificarAulasInscritas() {
+        if (!getAulasInscritas().isEmpty()) {
+            // Exibir detalhes das aulas inscritas
+            getAulasInscritas().forEach(aula -> System.out.println(aula.aulaDetalhes()));
+
+            // Perguntar se deseja cancelar alguma aula
+            System.out.println();
+            System.out.println("Deseja cancelar alguma das aulas a que está inscrito(a)?");
+            System.out.println("1. Sim");
+            System.out.println("2. Não");
+            System.out.print("Escolha uma opção: ");
+
+            int opcao = leOpcao(2);
+
+            if (opcao == 1) {
+                // Selecionar a aula para cancelar a inscrição
+                System.out.println();
+                System.out.print("Indique o ID da aula de que deseja cancelar a inscrição: ");
+                VerificadorInputs verificador = new VerificadorInputs();
+                String ID = verificador.verificaInputString();
+
+                Aula aulaSelecionada = null;
+                for (Aula aula : getAulasInscritas()) {
+                    if (aula.getIDAula().equals(ID)) {
+                        aulaSelecionada = aula;
+                        break;
+                    }
+                }
+
+                if (aulaSelecionada != null) {
+                    removerInscricaoAula(aulaSelecionada);
+                } else {
+                    System.out.println("ID de aula não encontrado. Por favor, escolha outra aula!");
+                }
+            } else {
+                System.out.println("Não foi feita nenhuma ação de cancelamento.");
+            }
+        } else {
+            System.out.println("De momento não está inscrito em nenhuma aula.");
+        }
+    }
+
+    // Mét0do que remove as aulas dos arraylists de aulas inscritas (Aluno) e alunos inscritos(Aula)
+    protected void removerInscricaoAula(Aula aula) {
+        System.out.println("Aula escolhida");
+        System.out.println(aula.aulaDetalhes());
+        System.out.println();
+        System.out.println("Confirma que pretende cancelar a inscrição na aula de " + aula.getTipoAula().getNomeAula() +
+                " com o ID " + aula.getIDAula() + "?");
+        System.out.println("1. Sim");
+        System.out.println("2. Não");
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(2);
+
+        if (opcao == 2) {
+            menuAluno();
+            return;
+        }
+
+        // Mét0do para proceder ao cancelamento de inscrição numa aula
+        this.aulasInscritas.remove(aula);
+        aula.removerAluno(this);
+        System.out.println();
+        System.out.println("Inscrição na aula de " + aula.getTipoAula().getNomeAula() + " cancelada com sucesso!");
     }
 
     //TODO
