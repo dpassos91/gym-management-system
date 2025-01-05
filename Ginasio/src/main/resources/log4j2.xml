@@ -4,7 +4,7 @@
     </Properties>
     <Appenders>
         <Console name="Console" target="SYSTEM_OUT">
-            <LevelRangeFilter minLevel="ERROR" maxLevel="ERROR" onMatch="ACCEPT" onMismatch="DENY"/>
+            <LevelRangeFilter minLevel="INFO" maxLevel="ERROR" onMatch="ACCEPT" onMismatch="DENY"/>
             <PatternLayout pattern="${layout}"/>
         </Console>
         <File name="LogFile" fileName="app.log">
@@ -16,6 +16,7 @@
     <Loggers>
         <Logger name="LoggerGinasio" level="info" additivity="false">
             <AppenderRef ref="LogFile"/>
+            <AppenderRef ref="Console"/>
         </Logger>
         <Root level="error">
             <AppenderRef ref="Console"/>

@@ -323,7 +323,6 @@ public class GestaoGinasio {
 
         for (Utilizador utilizador : utilizadores.values()) {
             if (utilizador instanceof Aluno aluno) {
-                logger.info("A converter %s".formatted(aluno.getNome()));
                 JSONObject jsonObject = aluno.toJSONObject();
                 jsonArray.put(jsonObject);
             }
@@ -334,9 +333,9 @@ public class GestaoGinasio {
         } catch (Exception e) {
             logger.error("Erro ao serializar a lista de alunos para gravar.");
         }
-        if(jsonString == null){
+        if (jsonString == null) {
             logger.error("Erro ao converter a String.");
-         System.exit(1);
+            System.exit(1);
         }
 
         GravaFicheiros.gravarAlteracoes("Alunos", jsonArray);
