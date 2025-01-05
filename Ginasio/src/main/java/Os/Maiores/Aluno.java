@@ -271,7 +271,7 @@ public class Aluno extends Utilizador {
                 System.out.println();
                 //getAulasInscritas();
                 getAulasInscritas().forEach(aula -> System.out.println(aula.aulaDetalhes()));
-                System.out.println(); // Met0do Perguntar se quer cancelar alguma inscrição
+                //System.out.println(); // Met0do Perguntar se quer cancelar alguma inscrição
             }
             case 3 -> {
                 GestaoGinasio.clearScreen();
@@ -291,15 +291,36 @@ public class Aluno extends Utilizador {
 
     // Mét0do para inscrição em aulas
     protected void inscricaoAula(Aula aula) {
+        boolean subscricaoValida = verificarSubscricao(aula);
+        boolean inscricaoValida = verificadorInscricao(aula);
+
+        if (subscricaoValida && inscricaoValida) {
+            adicionarAula(aula);  // Adiciona a aula à lista de aulas inscritas do aluno
+            aula.inscreverAluno(this);  // Inscreve o aluno na lista de alunos inscritos da aula
+            System.out.println("Inscrição realizada com sucesso na aula: " + aula.getTipoAula().getNomeAula());
+        } else {
+            if (!subscricaoValida) {
+                System.out.println("Inscrição falhou devido a uma subscrição inválida.");
+            }
+            if (!inscricaoValida) {
+                System.out.println("Inscrição falhou devido a uma incompatibilidade de horário.");
+            }
+        }
+    }
+
+    //TODO
+    // Método antigo para inscrição a uma aula, a eliminar assim que o novo método esteja a funcionar
+    /*protected void inscricaoAula (Aula aula) {
         verificarSubscricao(aula);
         verificadorInscricao(aula);
         adicionarAula(aula);
         aula.inscreverAluno(this);
-    }
+    }*/
 
     // Mét0do para verificar o tipo de Subscrição
     public boolean verificarSubscricao(Aula aula) {
         Subscricao subscricaoDoAluno = this.getSubscricao();
+        System.out.println("Subscrição do aluno: " + subscricaoDoAluno.getNome());
         LocalTime horaInicioAula = aula.getHorario().getHoraInicio();
         LocalTime horaFimAula = aula.getHorario().getHoraFim();
         DayOfWeek diaAula = aula.getHorario().getDiaSemana();
@@ -307,12 +328,14 @@ public class Aluno extends Utilizador {
         LocalDate dataAula = converterDayOfWeekParaLocalDate(diaAula, hoje);
 
         // Livre-Trânsito - sem restrições
+        System.out.println("Comparando com Livre-Trânsito: " + Ginasio.getInstance().getSubs().get(0).getNome());
         if (subscricaoDoAluno.equals(Ginasio.getInstance().getSubs().get(0))) {
+            System.out.println("Livre-Trânsito");
             return true;
         }
 
         // Off-Peak - restrição de horário
-        if (subscricaoDoAluno.equals(Ginasio.getInstance().getSubs().get(1))) {
+        if (subscricaoDoAluno == (Ginasio.getInstance().getSubs().get(1))) {
             if (!horaPonta(horaInicioAula, horaFimAula)) {
                 return true;
             } else {
@@ -331,6 +354,7 @@ public class Aluno extends Utilizador {
             }
         }
 
+        System.out.println("Não estou a comparar a subscrição");
         return false;
     }
 
@@ -377,10 +401,12 @@ public class Aluno extends Utilizador {
         return true;
     }
 
+    // Mét0do para retornar as aulas que o aluno está inscrito
     public Set<Aula> getAulasInscritas() {
         return this.aulasInscritas;
     }
 
+    // Mét0do para adicionar uma aula à lista de aulas a que um aluno está inscrito
     public void adicionarAula(Aula aula) {
         this.aulasInscritas.add(aula); // Adiciona a aula ao conjunto de aulas inscritas
     }

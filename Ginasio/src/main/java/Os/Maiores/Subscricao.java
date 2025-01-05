@@ -5,6 +5,8 @@ import org.json.JSONObject;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import java.util.Objects;
+
 public class Subscricao {
 
     private String nome;
@@ -48,27 +50,19 @@ public class Subscricao {
         this.limiteAulas = limiteAulas;
     }
 
-    public JSONObject toJSONObject() {
-        Map<String, Object> map = new LinkedHashMap<>();
-        map.put("nome", this.getNome());
-        map.put("custoMensal", this.getCustoMensal());
-        map.put("limiteAulas", this.getLimiteAulas());
-
-        return new JSONObject(map);
+    // Mét0do equals para verificação da subscrição de alunos
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Subscricao that = (Subscricao) obj;
+        return Objects.equals(nome, that.nome);
     }
 
-    /*
-
-    public JSONObject toJSONObject() {
-        JSONObject jsonObject = new JSONObject();
-        jsonObject.put("nome", this.getNome());
-        jsonObject.put("limiteAulas", this.getLimiteAulas());
-        jsonObject.put("custoMensal", this.getCustoMensal());
-
-        return jsonObject;
+    @Override
+    public int hashCode() {
+        return Objects.hash(nome);
     }
-
-     */
 
 }
 
