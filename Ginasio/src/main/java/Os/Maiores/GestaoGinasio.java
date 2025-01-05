@@ -77,7 +77,7 @@ public class GestaoGinasio {
             throw new RuntimeException(e);
         }
 
-        logger.info("Tamanho do Json array: {}", jsonArray.length());
+        logger.info("A criar " + jsonArray.length() + " alunos...");
         if (!jsonArray.isEmpty()) {
             jsonArray.forEach(jsonObject -> {
                 if (jsonObject instanceof JSONObject alunoJsonObject) {
@@ -87,6 +87,7 @@ public class GestaoGinasio {
                 }
             });
         }
+
     }
 
     private void lerProfessores() {
@@ -105,7 +106,7 @@ public class GestaoGinasio {
             throw new RuntimeException(e);
         }
 
-        logger.info("Tamanho do Json array: {}", jsonArray.length());
+        logger.info("A criar " + jsonArray.length() + " professores...");
         if (!jsonArray.isEmpty()) {
             jsonArray.forEach(jsonObject -> {
                 if (jsonObject instanceof JSONObject professorJsonObject) {
@@ -132,7 +133,7 @@ public class GestaoGinasio {
             throw new RuntimeException(e);
         }
 
-        logger.info("Tamanho do Json array: {}", jsonArray.length());
+        logger.info("A criar " + jsonArray.length() + " Recepcionistas...");
         if (!jsonArray.isEmpty()) {
             jsonArray.forEach(jsonObject -> {
                 if (jsonObject instanceof JSONObject recepcionistaJsonObject) {
@@ -159,7 +160,7 @@ public class GestaoGinasio {
             throw new RuntimeException(e);
         }
 
-        logger.info("Tamanho do Json array: {}", jsonArray.length());
+        logger.info("A criar " + jsonArray.length() + " aulas...");
         if (!jsonArray.isEmpty()) {
             GestaoGinasio ginasio = Ginasio.getInstance();
             final int[] i = {0};
