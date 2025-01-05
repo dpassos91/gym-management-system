@@ -37,7 +37,7 @@ public class LeitorFicheiros {
                 log.info("Ficheiro de estudantes vazio. Criado: {}", filePath);
             }
         }
-        log.info("Ficheiro de alunos lido com sucesso. A criar alunos...");
+        log.info("Ficheiro lido com sucesso. A criar ...");
         return file;
 
     }
