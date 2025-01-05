@@ -2,6 +2,9 @@ package Os.Maiores;
 
 import org.json.JSONObject;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 public class Subscricao {
 
     private String nome;
@@ -44,6 +47,28 @@ public class Subscricao {
     public void setLimiteAulas(int limiteAulas) {
         this.limiteAulas = limiteAulas;
     }
+
+    public JSONObject toJSONObject() {
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("nome", this.getNome());
+        map.put("custoMensal", this.getCustoMensal());
+        map.put("limiteAulas", this.getLimiteAulas());
+
+        return new JSONObject(map);
+    }
+
+    /*
+
+    public JSONObject toJSONObject() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("nome", this.getNome());
+        jsonObject.put("limiteAulas", this.getLimiteAulas());
+        jsonObject.put("custoMensal", this.getCustoMensal());
+
+        return jsonObject;
+    }
+
+     */
 
 }
 

@@ -6,8 +6,9 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.*;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import static Os.Maiores.GestaoGinasio.logger;
 
 public class Recepcionista extends Utilizador {
 
@@ -127,8 +128,9 @@ public class Recepcionista extends Utilizador {
         System.out.println("3. Gerir Alunos");
         System.out.println("4. Registo de Novos Utilizadores");
         System.out.println("5. Listar Professores");
-        System.out.println("6. Actualizar Password Utilizadores");
-        System.out.println("7. Voltar atrás");
+        System.out.println("6. Listar Recepcionistas");
+        System.out.println("7. Actualizar Password Utilizadores");
+        System.out.println("8. Voltar atrás");
         System.out.print("Escolha uma opção: ");
 
 
@@ -157,9 +159,13 @@ public class Recepcionista extends Utilizador {
             }
             case 6 -> {
                 GestaoGinasio.clearScreen();
-                alterarPasswordUtilizadores();
+                listarReceps();
             }
             case 7 -> {
+                GestaoGinasio.clearScreen();
+                alterarPasswordUtilizadores();
+            }
+            case 8 -> {
                 GestaoGinasio.clearScreen();
                 menuRecepcionista();
             }
@@ -205,10 +211,9 @@ public class Recepcionista extends Utilizador {
         imprimirColunas(alunosInfo);
 
         // Imprimir total de alunos
-        System.out.println();
         System.out.println("Total de alunos: " + utilizadores.values().stream()
                 .filter(u -> u instanceof Aluno)
-                .count());
+                .count() + "\n\n");
     }
 
     // Mét0do para imprimir as informações em colunas de 5 alunos
@@ -379,13 +384,19 @@ public class Recepcionista extends Utilizador {
             int escolha = Integer.parseInt(verificadorInputs.verificaInputString()); // Capturar possível NumberFormatException em produção
             if (escolha > 0 && escolha <= subs.size()) {
                 ((Aluno) aluno).setSubscricao(subs.get(escolha - 1));
-                System.out.println("Subscrição alterada com sucesso para: " + ((Aluno) aluno).getSubscricao().getNome());
+
+                // TODO
+                // verificar porque não apresenta a mensagem de sucesso na consola
+
+                logger.info("Subscrição alterada com sucesso para: %s".formatted(((Aluno) aluno).getSubscricao().getNome()));
+                ginasio.atualizarAlunos();
             } else {
                 System.out.println("Opção inválida.");
             }
         } else {
             System.out.println("Nenhum aluno encontrado com o ID fornecido.");
         }
+
     }
 
     // Mét0do para alterar username
@@ -420,11 +431,14 @@ public class Recepcionista extends Utilizador {
             } else {
                 // Atualiza o username
                 aluno.setUsername(novoUsername);
-                System.out.println("Username alterado com sucesso. Novo username: " + novoUsername);
+                System.out.printf("Username alterado com sucesso. Novo username: %s%n", novoUsername);
+                logger.info("Username alterado com sucesso. Novo username: %s".formatted(novoUsername));
+                ginasio.atualizarAlunos();
             }
         } else {
             System.out.println("Nenhum aluno encontrado com o ID fornecido.");
         }
+        Ginasio.getInstance().atualizarAlunos();
     }
 
     // Mét0do para cancelar conta de aluno
@@ -455,9 +469,10 @@ public class Recepcionista extends Utilizador {
 
             if (opcao == 1) {
                 utilizadores.remove(username);
-                System.out.println("Conta cancelada com sucesso.");
                 if (!utilizadores.containsKey(username)) {
+                    logger.info("Aluno com username %s foi removido.".formatted(username));
                     System.out.println("O aluno foi removido com sucesso.");
+                    Ginasio.getInstance().atualizarAlunos();
                 } else {
                     System.out.println("Falha ao remover o aluno.");
                 }
@@ -549,7 +564,7 @@ public class Recepcionista extends Utilizador {
                 novoUtilizador = new Professor(jsonObject);
             }
             case 3 -> {
-                JSONObject recepcionista = criarRecepcionista(username, password, nome, nif);
+                JSONObject recepcionista = retornaJSONRecepcionista(username, password, nome, nif);
                 novoUtilizador = new Recepcionista(recepcionista);
             }
             default -> {
@@ -560,13 +575,31 @@ public class Recepcionista extends Utilizador {
 
         ginasio.adicionarUtilizador(novoUtilizador);
         System.out.println("Utilizador adicionado com sucesso!");
+
+        switch (novoUtilizador.getClass().getSimpleName()) {
+            case "Aluno" -> {
+                ginasio.atualizarAlunos();
+            }
+            case "Professor" -> {
+                ginasio.atualizarProfessores();
+            }
+            case "Recepcionista" -> {
+                ginasio.atualizarRecepcionistas();
+            }
+            default -> {
+                logger.error("Tipo de Utilizador não válido ao salvar");
+                throw new RuntimeException();
+            }
+        }
     }
 
     //TODO
     // O QUE É QUE ISTO FAZ?
-    private static JSONObject criarRecepcionista(String username, String password, String nome, int NIF) {
+    private static JSONObject retornaJSONRecepcionista(String username, String password, String nome, int NIF) {
         if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
-            throw new RuntimeException("Querias batatinhas com enguias! :)");
+            logger.error("Tentativa de utilização do método sem permissões");
+            logger.info("Tentativa de utilização do método sem permissões");
+            throw new RuntimeException();
         } else {
             return new JSONObject(Map.of(
                     "username", username,
@@ -579,7 +612,7 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do para listar todos os Profs
-    public void listarProfs() {
+    private void listarProfs() {
         // Cria uma lista para armazenar apenas os objetos Professor
         List<Professor> profsList = new ArrayList<>();
 
@@ -616,19 +649,89 @@ public class Recepcionista extends Utilizador {
         imprimirColunas(profsInfo);
 
         // Imprimir total de professores
-        System.out.println();
         System.out.println("Total de professores: " + utilizadores.values().stream()
                 .filter(u -> u instanceof Professor)
-                .count());
+                .count() + "\n\n");
+    }
+
+    // Mét0do para listar todos os Recepcionistas
+    private void listarReceps() {
+        // Cria uma lista para armazenar apenas os objetos Recepcionista
+        List<Recepcionista> recepsList = new ArrayList<>();
+
+        // Acesso ao hashmap de utilizadores para encontrar o recepcionista
+        HashMap<String, Utilizador> utilizadores = Ginasio.getInstance().getUtilizadores();
+
+        // Itera sobre todos os utilizadores e filtrar apenas os alunos
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Recepcionista) {
+                recepsList.add((Recepcionista) utilizador);
+            }
+        }
+
+        // Ordena a lista de recepcionistas alfabeticamente
+        recepsList.sort((a1, a2) -> a1.getNome().compareToIgnoreCase(a2.getNome()));
+
+        // Prepara as informações de cada recepcionista para serem exibidas em colunas
+        List<List<String>> recepsInfo = new ArrayList<>();
+        for (Recepcionista recep : recepsList) {
+            List<String> info = new ArrayList<>();
+            info.add("Nome: " + recep.getNome());
+            info.add("NIF: " + recep.getNIF());
+            info.add("Username: " + recep.getUsername());
+            info.add("Password: " + recep.getPassword());
+            info.add("ID: " + recep.getId());
+            recepsInfo.add(info);
+        }
+
+        imprimirColunas(recepsInfo);
+
+        // Imprimir total de recepcionistas
+        System.out.println("Total de recepcionistas: " + utilizadores.values().stream()
+                .filter(u -> u instanceof Recepcionista)
+                .count() + "\n\n");
     }
 
     // Mét0d0 para alterar password de outros utilizadores
     public void alterarPasswordUtilizadores() {
         VerificadorInputs verificadorInputs = new VerificadorInputs();
-        listarAlunos();
-        listarProfs();
-        //TODO
-        // listarReceps();
+
+        System.out.println("Atualizar a password para que tipo de utilizador?");
+        String tipoUtilizador = "";
+
+        List<String> usersValidos = Arrays.asList("Aluno", "Professor", "Recepcionista", "Cancelar");
+        boolean contains = false;
+
+        do {
+            System.out.println("1- Aluno");
+            System.out.println("2- Professor");
+            System.out.println("3- Recepcionista");
+            System.out.println("4- Cancelar");
+            String opcao = verificadorInputs.verificaInputString();
+            if (usersValidos.contains(usersValidos.get(Integer.parseInt(opcao) + 1))) {
+                System.out.println("Opção não válida");
+            } else {
+                tipoUtilizador = usersValidos.get(Integer.parseInt(opcao) + 1);
+                contains = true;
+            }
+        } while (!contains);
+
+        switch (tipoUtilizador) {
+            case "Aluno" -> {
+                listarAlunos();
+            }
+            case "Professor" -> {
+                listarProfs();
+            }
+            case "Recepcionista" -> {
+                listarReceps();
+            }
+            case "Cancelar" -> {
+                menuRecepcionistaMenuGestaoUtilizadores();
+                return;
+            }
+        }
+
         String username = verificadorInputs.verificaUsername();
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
@@ -655,12 +758,15 @@ public class Recepcionista extends Utilizador {
             default -> System.out.println("Tipo de utilizador desconhecido.");
         }
 
-        // Escolher uma nova password
+        // Escolher uma nova passwordgetU
         boolean passwordIgual = false;
         System.out.println();
 
+        GestaoGinasio ginasio = Ginasio.getInstance();
+
+        System.out.println("-X- SUBSTITUIÇÃO DA PASSWORD -X-");
         do {
-            System.out.println("REPLACEMENT AQUI PARA PRIMEIRA PASSWORD");
+
             String novaPassword = verificadorInputs.verificaPassword();
 
             // Confirmar escolha da password
@@ -669,6 +775,12 @@ public class Recepcionista extends Utilizador {
             if (novaPassword.equals(confirmaPassword)) {
                 utilizador.setPassword(novaPassword);
                 System.out.println("Password alterada com sucesso!");
+                logger.info("Password do utilizador %s alterada com sucesso!".formatted(utilizador.getNome()));
+                switch (tipoUtilizador) {
+                    case "Aluno" -> ginasio.atualizarAlunos();
+                    case "Professor" -> ginasio.atualizarProfessores();
+                    case "Recepcionista" -> ginasio.atualizarRecepcionistas();
+                }
                 passwordIgual = true;
             } else {
                 System.out.println("As passwords introduzidas não são coincidentes. Por favor volte a reintroduzir.");
@@ -1135,4 +1247,15 @@ public class Recepcionista extends Utilizador {
     public void marcarPresencas() {
     }
 
+    // toJSONObject para gravação em ficheiro
+    public JSONObject toJSONObject() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("username", this.getUsername());
+        jsonObject.put("password", this.getPassword());
+        jsonObject.put("tipo", this.getTipo());
+        jsonObject.put("nome", this.getNome());
+        jsonObject.put("NIF", this.getNIF());
+        // Adicione outros atributos conforme necessário
+        return jsonObject;
+    }
 }

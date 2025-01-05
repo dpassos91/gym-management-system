@@ -310,4 +310,62 @@ public class GestaoGinasio {
         }
         return null; // Retorna null se nenhum usuário com esse ID foi encontrado
     }
+
+    public void atualizarTudo() {
+        atualizarAlunos();
+        atualizarAulas();
+        atualizarProfessores();
+        atualizarRecepcionistas();
+    }
+
+    public void atualizarAlunos() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Aluno aluno) {
+                JSONObject jsonObject = aluno.toJSONObject();
+                jsonArray.put(jsonObject);
+            }
+        }
+        String jsonString = null;
+        try {
+            jsonString = jsonArray.toString();
+        } catch (Exception e) {
+            logger.error("Erro ao serializar a lista de alunos para gravar.");
+        }
+        if (jsonString == null) {
+            logger.error("Erro ao converter a String.");
+            System.exit(1);
+        }
+
+        GravaFicheiros.gravarAlteracoes("Alunos", jsonArray);
+    }
+
+    public void atualizarProfessores() {
+        JSONArray jsonArray = new JSONArray();
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Professor) {
+                jsonArray.put(((Professor) utilizador).toJSONObject());
+            }
+        }
+        GravaFicheiros.gravarAlteracoes("Professores", jsonArray);
+    }
+
+    public void atualizarRecepcionistas() {
+        JSONArray jsonArray = new JSONArray();
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Recepcionista) {
+                jsonArray.put(((Recepcionista) utilizador).toJSONObject());
+            }
+        }
+        GravaFicheiros.gravarAlteracoes("Recepcionistas", jsonArray);
+    }
+
+    public void atualizarAulas() {
+        JSONArray jsonArray = new JSONArray();
+        for (Aula aula : aulas) {
+            jsonArray.put(aula.toJSONObject());
+        }
+        GravaFicheiros.gravarAlteracoes("Aulas", jsonArray);
+    }
 }

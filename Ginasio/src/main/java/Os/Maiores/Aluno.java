@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.json.JSONObject;
 
+import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -19,7 +20,7 @@ public class Aluno extends Utilizador {
 
     //TODO
     // O que faz isto aqui?
-    private Set<Aula> aulasInscritas = new HashSet<>();
+    private Set<Aula> aulasInscritas;
 
     //TODO
     // O que faz isto aqui?
@@ -289,7 +290,7 @@ public class Aluno extends Utilizador {
     }
 
     // Mét0do para inscrição em aulas
-    protected void inscricaoAula (Aula aula) {
+    protected void inscricaoAula(Aula aula) {
         verificarSubscricao(aula);
         verificadorInscricao(aula);
         adicionarAula(aula);
@@ -345,13 +346,15 @@ public class Aluno extends Utilizador {
         LocalDate inicioDaSemana = dataReferencia.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
         LocalDate fimDaSemana = dataReferencia.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
 
-        return (int) this.aulasInscritas.stream()
+        long longretornado =  this.aulasInscritas.stream()
                 .filter(aula -> {
                     DayOfWeek diaAula = aula.getHorario().getDiaSemana();
                     LocalDate dataDaAula = converterDayOfWeekParaLocalDate(diaAula, dataReferencia);
                     return !dataDaAula.isBefore(inicioDaSemana) && !dataDaAula.isAfter(fimDaSemana);
                 })
                 .count();
+        //Método de retorno mais robusto, sem recurso a object type casting
+        return new BigDecimal(longretornado).intValueExact();
     }
 
     //TODO
@@ -397,4 +400,20 @@ public class Aluno extends Utilizador {
             ));
         }
     }
+
+    public JSONObject toJSONObject() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("id", this.getId());
+        jsonObject.put("username", this.getUsername());
+        jsonObject.put("password", this.getPassword()); // Se necessário
+        jsonObject.put("nome", this.getNome());
+        jsonObject.put("tipo", this.getTipo());
+        jsonObject.put("NIF", this.getNIF());
+        jsonObject.put("subscricao", this.getSubscricao().toJSONObject());
+
+        // Adicione outros atributos conforme necessário
+
+        return jsonObject;
+    }
+
 }
