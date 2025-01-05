@@ -317,41 +317,44 @@ public class Aluno extends Utilizador {
         aula.inscreverAluno(this);
     }*/
 
-    // Mét0do para verificar o tipo de Subscrição
+    // Mét0do que verifica o tipo de subscrição do aluno
     public boolean verificarSubscricao(Aula aula) {
         Subscricao subscricaoDoAluno = this.getSubscricao();
         System.out.println("Subscrição do aluno: " + subscricaoDoAluno.getNome());
         LocalTime horaInicioAula = aula.getHorario().getHoraInicio();
         LocalTime horaFimAula = aula.getHorario().getHoraFim();
         DayOfWeek diaAula = aula.getHorario().getDiaSemana();
-        LocalDate hoje = LocalDate.now();  // Pega a data de hoje como referência
+        LocalDate hoje = LocalDate.now();
         LocalDate dataAula = converterDayOfWeekParaLocalDate(diaAula, hoje);
 
-        // Livre-Trânsito - sem restrições
-        System.out.println("Comparando com Livre-Trânsito: " + Ginasio.getInstance().getSubs().get(0).getNome());
-        if (subscricaoDoAluno.equals(Ginasio.getInstance().getSubs().get(0))) {
-            System.out.println("Livre-Trânsito");
-            return true;
-        }
-
-        // Off-Peak - restrição de horário
-        if (subscricaoDoAluno == (Ginasio.getInstance().getSubs().get(1))) {
-            if (!horaPonta(horaInicioAula, horaFimAula)) {
+        if (subscricaoDoAluno != null) {
+            // Livre-Trânsito
+            if ("Livre Trânsito".equals(subscricaoDoAluno.getNome())) {
+                System.out.println("Livre-Trânsito");
                 return true;
-            } else {
-                System.out.println("Não pode inscrever-se em aulas no horário de pico (17h às 20h).");
-                return false;
             }
-        }
 
-        // Regular - máximo de duas aulas por semana
-        if (subscricaoDoAluno.equals(Ginasio.getInstance().getSubs().get(2))) {
-            if (contarAulasInscritasNaSemana(dataAula) < 2) {
-                return true;
-            } else {
-                System.out.println("Já atingiu o limite de duas aulas nesta semana.");
-                return false;
+            // Off-Peak
+            if ("Off-Peak".equals(subscricaoDoAluno.getNome())) {
+                if (!horaPonta(horaInicioAula, horaFimAula)) {
+                    return true;
+                } else {
+                    System.out.println("Não pode inscrever-se em aulas no horário de pico (17h às 20h).");
+                    return false;
+                }
             }
+
+            // Regular
+            if ("Regular".equals(subscricaoDoAluno.getNome())) {
+                if (contarAulasInscritasNaSemana(dataAula) < 2) {
+                    return true;
+                } else {
+                    System.out.println("Já atingiu o limite de duas aulas nesta semana.");
+                    return false;
+                }
+            }
+        } else {
+            System.out.println("Subscrição do aluno é nula.");
         }
 
         System.out.println("Não estou a comparar a subscrição");
