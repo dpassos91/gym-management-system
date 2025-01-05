@@ -699,7 +699,7 @@ public class Recepcionista extends Utilizador {
         System.out.println("Atualizar a password para que tipo de utilizador?");
         String tipoUtilizador = "";
 
-        List<String> usersValidos = Arrays.asList("Aluno", "Professor", "Recepcionista", "Cancelar");
+        List<String> opcoesValidas = Arrays.asList("Aluno", "Professor", "Recepcionista", "Cancelar");
         boolean contains = false;
 
         do {
@@ -708,10 +708,10 @@ public class Recepcionista extends Utilizador {
             System.out.println("3- Recepcionista");
             System.out.println("4- Cancelar");
             String opcao = verificadorInputs.verificaInputString();
-            if (usersValidos.contains(usersValidos.get(Integer.parseInt(opcao) + 1))) {
+            if (!opcoesValidas.contains(opcoesValidas.get(Integer.parseInt(opcao) - 1))) {
                 System.out.println("Opção não válida");
             } else {
-                tipoUtilizador = usersValidos.get(Integer.parseInt(opcao) + 1);
+                tipoUtilizador = opcoesValidas.get(Integer.parseInt(opcao) - 1);
                 contains = true;
             }
         } while (!contains);

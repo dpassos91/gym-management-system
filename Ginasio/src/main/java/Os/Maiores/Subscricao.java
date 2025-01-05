@@ -4,7 +4,6 @@ import org.json.JSONObject;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-
 import java.util.Objects;
 
 public class Subscricao {
@@ -62,6 +61,15 @@ public class Subscricao {
     @Override
     public int hashCode() {
         return Objects.hash(nome);
+    }
+
+    public JSONObject toJSONObject() {
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("nome", this.getNome());
+        map.put("custoMensal", this.getCustoMensal());
+        map.put("limiteAulas", this.getLimiteAulas());
+
+        return new JSONObject(map);
     }
 
 }
