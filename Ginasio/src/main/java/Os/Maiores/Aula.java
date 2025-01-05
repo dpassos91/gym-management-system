@@ -138,9 +138,10 @@ public class Aula {
                 + ", Vagas disponíveis: " + (limiteParticipantes - alunosInscritos.size());
     }
 
-    // Mét0do que deolve os detalhes de uma aula
+    // Mét0do que devolve os detalhes de uma aula
     public String aulaDetalhes() {
-        return String.format("Aula: %s, Dia: %s, Horário: %s - %s, Vagas disponíveis: %d, Professor: %s, Descrição: %s, Intensidade: %s, ID: %s ",
+        return String.format("ID: %s | Aula: %s, Dia: %s, Horário: %s - %s, Vagas disponíveis: %d, Professor: %s, Descrição: %s, Intensidade: %s",
+                this.getIDAula(),
                 this.getTipoAula().getNomeAula(),
                 formatarDiaSemana(this.getHorario().getDiaSemana().getDisplayName(TextStyle.FULL, Locale.forLanguageTag("pt-PT"))),
                 this.getHorario().getHoraInicio(),
@@ -148,8 +149,7 @@ public class Aula {
                 (this.getLimiteParticipantes() - this.getAlunosInscritos().size()),
                 this.getProfessor().getNome(),
                 this.getTipoAula().getDescricaoAula(),
-                this.getTipoAula().getIntensidadeAula(),
-                this.getIDAula());
+                this.getTipoAula().getIntensidadeAula());
     }
 
      /*@Override
