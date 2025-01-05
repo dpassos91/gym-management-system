@@ -320,13 +320,25 @@ public class GestaoGinasio {
 
     public void atualizarAlunos() {
         JSONArray jsonArray = new JSONArray();
+
         for (Utilizador utilizador : utilizadores.values()) {
             if (utilizador instanceof Aluno aluno) {
-                System.out.println("Convertendo aluno: " + utilizador.getNome()); // Log para verificar
-                jsonArray.put(aluno.toJSONObject());
+                logger.info("A converter %s".formatted(aluno.getNome()));
+                JSONObject jsonObject = aluno.toJSONObject();
+                jsonArray.put(jsonObject);
             }
         }
-        System.out.println(jsonArray.toString(4)); // Imprime o JSON gerado antes de gravar
+        String jsonString = null;
+        try {
+            jsonString = jsonArray.toString();
+        } catch (Exception e) {
+            logger.error("Erro ao serializar a lista de alunos para gravar.");
+        }
+        if(jsonString == null){
+            logger.error("Erro ao converter a String.");
+         System.exit(1);
+        }
+
         GravaFicheiros.gravarAlteracoes("Alunos", jsonArray);
     }
 

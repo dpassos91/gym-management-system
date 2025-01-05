@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.json.JSONObject;
 
+import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -19,7 +20,7 @@ public class Aluno extends Utilizador {
 
     //TODO
     // O que faz isto aqui?
-    private Set<Aula> aulasInscritas = new HashSet<>();
+    private Set<Aula> aulasInscritas;
 
     //TODO
     // O que faz isto aqui?
@@ -345,13 +346,15 @@ public class Aluno extends Utilizador {
         LocalDate inicioDaSemana = dataReferencia.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
         LocalDate fimDaSemana = dataReferencia.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
 
-        return (int) this.aulasInscritas.stream()
+        long longretornado =  this.aulasInscritas.stream()
                 .filter(aula -> {
                     DayOfWeek diaAula = aula.getHorario().getDiaSemana();
                     LocalDate dataDaAula = converterDayOfWeekParaLocalDate(diaAula, dataReferencia);
                     return !dataDaAula.isBefore(inicioDaSemana) && !dataDaAula.isAfter(fimDaSemana);
                 })
                 .count();
+        //Método de retorno mais robusto, sem recurso a object type casting
+        return new BigDecimal(longretornado).intValueExact();
     }
 
     //TODO

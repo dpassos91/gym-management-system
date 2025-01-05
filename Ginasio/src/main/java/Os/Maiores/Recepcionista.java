@@ -386,6 +386,7 @@ public class Recepcionista extends Utilizador {
         } else {
             System.out.println("Nenhum aluno encontrado com o ID fornecido.");
         }
+
     }
 
     // Mét0do para alterar username
@@ -1137,7 +1138,6 @@ public class Recepcionista extends Utilizador {
     }
 
     // toJSONObject para gravação em ficheiro
-
     public JSONObject toJSONObject() {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("username", this.getUsername());
