@@ -327,7 +327,7 @@ public class GestaoGinasio {
         if (utilizadorActual != null) {
             System.out.println("Logout efetuado com sucesso. Até breve, " + utilizadorActual.getNome() + "!");
             logger.info("Programa a terminar, utilizador %s a fazer logout.".formatted(utilizadorActual.getId()));
-            atualizarTudo();
+//            atualizarTudo();
             scanner.close();
             System.exit(0);
 
