@@ -4,6 +4,8 @@ import java.io.FileInputStream;
 import java.util.Properties;
 import java.util.logging.Logger;
 
+//TODO
+// As mensagens não deveriam estar em PT?
 public class ConfigReader {
     private final Logger logger = Logger.getLogger(
             Thread.currentThread().getStackTrace()[0].getClassName());

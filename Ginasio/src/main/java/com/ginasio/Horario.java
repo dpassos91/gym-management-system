@@ -6,6 +6,9 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+//TODO
+// Lombok para getters e setters?
+
 public class Horario {
     private DayOfWeek diaSemana;
     private LocalTime horaInicio;
@@ -94,6 +97,8 @@ public class Horario {
         return !this.horaFim.isBefore(outro.horaInicio) && !this.horaInicio.isAfter(outro.horaFim);
     }
 
+    //TODO
+    // Porque precisamos disto aqui?
     @Override
     public String toString() {
         return "Horario{" +

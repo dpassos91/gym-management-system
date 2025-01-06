@@ -1,5 +1,9 @@
 package com.ginasio;
 
+//TODO
+// Esta subclasse está a funcionar como é suposto?
+// Rever subclasses em geral
+
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 //○ Só permite que o aluno se inscreva a aulas fora da hora de ponta (17-20h)

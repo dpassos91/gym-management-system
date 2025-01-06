@@ -12,22 +12,28 @@ import java.util.Scanner;
 import static com.ginasio.GestaoGinasio.logger;
 
 public abstract class Utilizador {
+    // Armazena contadores de ID por classe
     private static final Map<String, Integer> contadorIDPorClasse = new HashMap<>();
+    // Getter para id
     @Getter
     private String id;
+    // Getter e Setter para username
     @Getter
     @Setter
     private String username;
+    // Getter e Setter para password
     @Getter
     @Setter
     private String password;
+    // Getter para tipo de utilizador
     @Getter
     private String tipo;
+    // Getter para nome
     @Getter
     private String nome;
+    // Getter para NIF
     @Getter
     private int NIF;
-
 
     public Utilizador(JSONObject jsonObject) {
         this.username = jsonObject.getString("username");
@@ -39,6 +45,7 @@ public abstract class Utilizador {
         this.id = (jsonObject.has("id") && !jsonObject.isNull("id")) ? jsonObject.getString("id") : gerarID();
     }
 
+    // Mét0do que gera um ID único baseado no tipo de classe
     protected synchronized String gerarID() {
         String className = getClass().getSimpleName();
         // Incrementa o contador para a classe
@@ -91,8 +98,7 @@ public abstract class Utilizador {
         return hora;
     }
 
-
-    // Mét0do abstrato para ser sobrescrito
+    // Mét0do abstrato de consulta de aulas (diferente entre Aluno e Professor/Recepcionista)
     public abstract void consultaGeralAulas();
 
     // Mét0do para alteração de própria password
@@ -126,9 +132,7 @@ public abstract class Utilizador {
         }
     }
 
-
-
-
+    // Mét0do que retorna a representação em string do objeto Utilizador
     @Override
     public String toString() {
         return "Utilizador{" +

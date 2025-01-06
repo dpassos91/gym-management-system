@@ -487,20 +487,20 @@ public class Recepcionista extends Utilizador {
      * Este método realiza a validação dos dados de entrada do utilizador, incluindo nome, NIF, username e password,
      * e permite selecionar o tipo de utilizador a ser criado: Aluno, Professor ou Recepcionista.
      * Após uma escolha válida, o utilizador é criado e adicionado ao sistema.
-     *
+     * <p>
      * O comportamento do método inclui:
      * - Validação do nome, garantindo que tem entre 3 a 15 caracteres e contém apenas letras válidas.
      * - Verificação do NIF, que deve ser um número inteiro com exatamente 9 dígitos.
      * - Validação do username e password.
      * - Associação de um tipo de utilizador, dependendo da escolha:
-     *     - "Aluno": É necessário selecionar uma subscrição válida.
-     *     - "Professor" ou "Recepcionista": Informações relevantes são armazenadas no formato JSON.
+     * - "Aluno": É necessário selecionar uma subscrição válida.
+     * - "Professor" ou "Recepcionista": Informações relevantes são armazenadas no formato JSON.
      * - Adição do novo utilizador ao sistema do ginásio.
      * - Atualização da lista correspondente à classe do utilizador criado (Alunos, Professores ou Recepcionistas).
-     *
+     * <p>
      * Exceções potenciais:
      * - {@code RuntimeException}: Caso o tipo do utilizador criado não seja reconhecido ou válido durante o salvamento.
-     *
+     * <p>
      * Processos adicionais:
      * - Utiliza padrões e verificações regulares para garantir a integridade dos dados inseridos.
      * - Inclui interações no terminal solicitando as entradas do utilizador.
@@ -622,8 +622,8 @@ public class Recepcionista extends Utilizador {
      *
      * @param username the username of the receptionist
      * @param password the password of the receptionist
-     * @param nome the name of the receptionist
-     * @param NIF the NIF (Tax Identification Number) of the receptionist
+     * @param nome     the name of the receptionist
+     * @param NIF      the NIF (Tax Identification Number) of the receptionist
      * @return a {@code JSONObject} containing the receptionist's details
      * @throws RuntimeException if the current user's type is not "recepcionista"
      */
@@ -779,7 +779,7 @@ public class Recepcionista extends Utilizador {
         }
         System.out.println("ID: " + utilizador.getId());
 
-        if(utilizador.getClass().getSimpleName().equals("Aluno")){
+        if (utilizador.getClass().getSimpleName().equals("Aluno")) {
             System.out.println("Tipo de Subscrição: " + ((Aluno) utilizador).getSubscricao().getNome());
         }
 

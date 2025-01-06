@@ -11,6 +11,7 @@ public class VerificadorInputs {
         this.sc = Ginasio.getInstance().getScanner();
     }
 
+    // Mét0do que assegura que a entrada é um número inteiro válido
     public int verificaInputInt() {
         do {
             String input = sc.nextLine();
@@ -22,6 +23,7 @@ public class VerificadorInputs {
         } while (true);
     }
 
+    // Mét0do que assegura que a entrada de texto não está vazia
     public String verificaInputString() {
         String line;
         do {
@@ -34,6 +36,7 @@ public class VerificadorInputs {
         return line;
     }
 
+    // Mét0do que valida e recolhe um ID com formato específico
     public String verificaInputID() {
         Pattern pattern = Pattern.compile("^[APR]\\d{3}$");
         Matcher matcher;
@@ -52,6 +55,7 @@ public class VerificadorInputs {
         return input;
     }
 
+    // Mét0do que valida e recolhe um nome de utilizador conforme critérios específicos
     public String verificaUsername(){
         String username;
         Pattern pattern = Pattern.compile("^[a-z]{5,12}$");
@@ -69,6 +73,7 @@ public class VerificadorInputs {
         return username;
     }
 
+    // Mét0do que valida e recolhe uma palavra-passe de utilizador conforme critérios específicos.
     public String verificaPassword(){
         String password;
         Pattern pattern = Pattern.compile("^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.{6,12}$).*$");

@@ -1,5 +1,7 @@
 package com.ginasio;
 
+//TODO
+// Lombok?
 import org.json.JSONObject;
 
 import java.util.LinkedHashMap;
@@ -13,6 +15,8 @@ public class Subscricao {
     private int limiteAulas;
     protected double custo;
 
+    //TODO
+    // Porque temos dois construtores?
     public Subscricao(String nome, double custoMensal, int limiteAulas) {
         this.nome = nome;
         this.custoMensal = custoMensal;
@@ -58,19 +62,19 @@ public class Subscricao {
         return Objects.equals(nome, that.nome);
     }
 
+   // Mét0do que gera código hash baseado no nome
     @Override
     public int hashCode() {
         return Objects.hash(nome);
     }
 
+    // Mét0do que converte dados de subscrição para ficheiro JSON
     public JSONObject toJSONObject() {
         Map<String, Object> map = new LinkedHashMap<>();
         map.put("nome", this.getNome());
         map.put("custoMensal", this.getCustoMensal());
         map.put("limiteAulas", this.getLimiteAulas());
-
         return new JSONObject(map);
     }
-
 }
 

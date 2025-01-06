@@ -18,7 +18,7 @@ public class Professor extends Utilizador {
         this.salarioBase = 2400d;
     }
 
-    // Mét0do EXPERIMENTAL para consulta de aulas mediante a classe
+    // Mét0do para consulta de aulas mediante a classe
     @Override
     public void consultaGeralAulas() {
         List<Aula> aulas = Ginasio.getInstance().getAulas();
@@ -33,6 +33,7 @@ public class Professor extends Utilizador {
         }
     }
 
+    // Mét0do de menu geral de Professor
     protected void menuProfessor() {
         GestaoGinasio ginasio = Ginasio.getInstance();
         boolean continua = true;
@@ -91,7 +92,7 @@ public class Professor extends Utilizador {
         }
     }
 //TODO
-    //
+    // Mét0do de menu para gestão de conta
     protected void menuProfessorGestaoConta() {
         System.out.println("GESTÃO DE CONTA");
         System.out.println();
@@ -115,6 +116,7 @@ public class Professor extends Utilizador {
         }
     }
 
+    // Mét0do de menu para gestão de aulas
     protected void menuProfessorGestaoAulas() {
         System.out.println("GESTÃO DE AULAS");
         System.out.println();
@@ -149,6 +151,7 @@ public class Professor extends Utilizador {
         }
     }
 
+    // Mét0do de menu para gestão financeira
     protected void menuProfessorGestaoFinanceira() {
         GestaoGinasio ginasio = Ginasio.getInstance();
         System.out.println("GESTÃO FINANCEIRA");
@@ -173,6 +176,7 @@ public class Professor extends Utilizador {
         }
     }
 
+    // Mét0do para consulta de salário do Professor
     protected void consultaProfessorSalario() {
         GestaoGinasio ginasio = Ginasio.getInstance();
         List<Aluno> alunosList = new ArrayList<>();
@@ -187,6 +191,9 @@ public class Professor extends Utilizador {
             }
         }
 
+        //TODO
+        // Só pode assumir o prémio se a quantidade de alunos no ginásio for superior a 50.
+
         GestaoGinasio.clearScreen();
         double bonusSalarial = (double) ginasio.utilizadores.size() / 2; //Está a dividir por 2 por causa do par hashmap (String, Utilizador)
         double salarioFinal = salarioBase + bonusSalarial;
@@ -198,6 +205,7 @@ public class Professor extends Utilizador {
         System.out.println();
     }
 
+    // Mét0do que converte informações de Professor para formato JSON
     public JSONObject toJSONObject() {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("username", this.getUsername());
@@ -206,8 +214,6 @@ public class Professor extends Utilizador {
         jsonObject.put("nome", this.getNome());
         jsonObject.put("NIF", this.getNIF());
         jsonObject.put("id", this.getId());
-        // Adicionar outros atributos conforme necessário
         return jsonObject;
     }
-
 }

@@ -1,5 +1,6 @@
 package com.ginasio;
-
+//TODO
+// Lombok?
 import org.json.JSONObject;
 
 public class TipoAula {
@@ -12,6 +13,9 @@ public class TipoAula {
         this.descricao = descricao;
         this.intensidade = intensidade;
     }
+
+    //TODO
+    // Porque temos dois construtores?
 
     public TipoAula(JSONObject jsonObject) {
         this.nome = jsonObject.optString("nome");
@@ -31,6 +35,7 @@ public class TipoAula {
         return intensidade;
     }
 
+    // Mét0do que que retorna uma representação em String de TipoAula
     @Override
     public String toString() {
         return "TipoAula{" +
