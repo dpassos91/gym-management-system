@@ -23,20 +23,25 @@ public class GestaoGinasio {
 
     private String username;
     private String password;
+    // Getter para hashmap de utilizadores
     @Getter
     protected HashMap<String, Utilizador> utilizadores;
+    // Getter para aulas
     @Getter
     private ArrayList<Aula> aulas;
+    // Getter para subscrições
     @Getter
     private ArrayList<Subscricao> subs;
+    // Getter para horários
     @Getter
     private ArrayList<Horario> horarios;
+    // Getter para tipos de aula
     @Getter
     private ArrayList<TipoAula> tipoAulas;
-
+    // Getter para utilizadorActual
     @Getter
     private Utilizador utilizadorActual = null;
-
+    // Getter para scanner
     @Getter
     private final Scanner scanner = new Scanner(System.in);
 
@@ -56,12 +61,14 @@ public class GestaoGinasio {
     //TODO
     // Verificar privacidade dos métodos de inicialização de cenas abaixo
 
+    // Mét0do que inicializa utilizadores no sistema
     void inicializarUtilizadores() {
         lerAlunos();
         lerProfessores();
         lerRecepcionistas();
     }
 
+    // Mét0do para carregar e criar objectos Aluno a partir de um arquivo JSON
     private void lerAlunos() {
         String STUDENTS_FILE_PATH = configReader.getProperty("caminhoAlunos");
         File ficheiro = new LeitorFicheiros().readFile(STUDENTS_FILE_PATH);
@@ -97,6 +104,7 @@ public class GestaoGinasio {
 
     }
 
+    // Mét0do para carregar e criar objectos Professor a partir de um arquivo JSON
     private void lerProfessores() {
         String PROFESSORES_FILE_PATH = configReader.getProperty("caminhoProfessores");
         File ficheiro = new LeitorFicheiros().readFile(PROFESSORES_FILE_PATH);
@@ -131,6 +139,7 @@ public class GestaoGinasio {
         }
     }
 
+    // Mét0do para carregar e criar objectos Recepcionista partir de um arquivo JSON
     private void lerRecepcionistas() {
         String RECEPCIONISTAS_FILE_PATH = configReader.getProperty("caminhoRecepcionistas");
         File ficheiro = new LeitorFicheiros().readFile(RECEPCIONISTAS_FILE_PATH);
@@ -165,6 +174,7 @@ public class GestaoGinasio {
         }
     }
 
+    // Mét0do para carregar e criar objectos Aula a partir de um arquivo JSON
     private void lerAulas() {
         String AULAS_FILE_PATH = configReader.getProperty("caminhoAulas");
         File ficheiro = new LeitorFicheiros().readFile(AULAS_FILE_PATH);
@@ -207,6 +217,7 @@ public class GestaoGinasio {
         }
     }
 
+    // Mét0do que inicializa aulas no sistema
     void inicializarAulas() {
         lerAulas();
 
@@ -239,12 +250,14 @@ public class GestaoGinasio {
         //aulas.add(new Aula(horario, aulaPilates, professorList.get(randomInt), 18));
     }
 
+    // Mét0do que incializa subsrições no sistema
     void inicializarSubscricoes() {
         subs.add(new SubLivreTransito());
         subs.add(new SubOffPeak());
         subs.add(new SubRegular());
     }
 
+    // Mét0do para login no sistema
     public void exibirLogin() {
         VerificadorInputs verificadorInputs = new VerificadorInputs();
         System.out.println("Bem-vindo ao Ginásio");
@@ -313,6 +326,7 @@ public class GestaoGinasio {
         }
     }
 
+    // Mét0do para logout do sistema
     public void logout() {
         if (utilizadorActual != null) {
             System.out.println("Logout efetuado com sucesso. Até breve, " + utilizadorActual.getNome() + "!");
@@ -324,12 +338,14 @@ public class GestaoGinasio {
         }
     }
 
+    // Mét0do para limpar visor
     public static void clearScreen() {
         for (int i = 0; i < 50; i++) {
             System.out.println();
         }
     }
 
+    // Mét0do para encontrar utilizar por ID
     public Utilizador encontrarUtilizadorPorID(String ID) {
         for (Utilizador u : utilizadores.values()) {
             if (u.getId().equals(ID)) {
@@ -339,6 +355,7 @@ public class GestaoGinasio {
         return null; // Retorna null se nenhum usuário com esse ID foi encontrado
     }
 
+    // Mét0do para actualização geral de ficheiros
     public void atualizarTudo() {
         atualizarAulas();
         atualizarAlunos();
@@ -347,6 +364,8 @@ public class GestaoGinasio {
         //gravaSalvaguardaTxt();
     }
 
+    //TODO
+    // Encriptação?
     private void gravaSalvaguardaTxt() {
         JSONArray jsonArray = new JSONArray();
 
@@ -370,6 +389,7 @@ public class GestaoGinasio {
         }
     }
 
+    // Mét0do para actualizar o ficheiro de alunos
     public void atualizarAlunos() {
         JSONArray jsonArray = new JSONArray();
 
@@ -399,6 +419,7 @@ public class GestaoGinasio {
         GravaFicheiros.gravarAlteracoes("Alunos", jsonArray);
     }
 
+    // Mét0do para actualizar o ficheiro de professores
     public void atualizarProfessores() {
         JSONArray jsonArray = new JSONArray();
         for (Utilizador utilizador : utilizadores.values()) {
@@ -416,6 +437,7 @@ public class GestaoGinasio {
         GravaFicheiros.gravarAlteracoes("Professores", jsonArray);
     }
 
+    // Mét0do para actualizar o ficheiro de recepcionistas
     public void atualizarRecepcionistas() {
         JSONArray jsonArray = new JSONArray();
         for (Utilizador utilizador : utilizadores.values()) {
@@ -433,6 +455,7 @@ public class GestaoGinasio {
         GravaFicheiros.gravarAlteracoes("Recepcionistas", jsonArray);
     }
 
+    // Mét0do para actualizar o ficheiro de aulas
     public void atualizarAulas() {
         JSONArray jsonArray = new JSONArray();
         for (Aula aula : aulas) {

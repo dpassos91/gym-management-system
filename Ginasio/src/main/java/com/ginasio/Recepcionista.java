@@ -20,7 +20,7 @@ public class Recepcionista extends Utilizador {
     //TODO
     // Verificar no código t0do a necessidade de utilização de objecto macro ginasio
 
-    // Mét0do EXPERIMENTAL para consulta de aulas mediante a classe
+    // Mét0do para consulta de aulas mediante a classe
     @Override
     public void consultaGeralAulas() {
         GestaoGinasio gestaoGinasio = Ginasio.getInstance();

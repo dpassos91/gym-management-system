@@ -18,12 +18,10 @@ public class Aluno extends Utilizador {
     @Getter
     private Subscricao subscricao;
 
-    //TODO
-    // O que faz isto aqui?
+    // Armazena a coleção de aulas a que o aluno está inscrito
     private Set<Aula> aulasInscritas;
 
-    //TODO
-    // O que faz isto aqui?
+    // Armazena aulas disponíveis
     @Getter
     private List<Aula> aulas = new ArrayList<>();
 
@@ -373,12 +371,11 @@ public class Aluno extends Utilizador {
                     return !dataDaAula.isBefore(inicioDaSemana) && !dataDaAula.isAfter(fimDaSemana);
                 })
                 .count();
-        //Método de retorno mais robusto, sem recurso a object type casting
+        //Mét0do de retorno mais robusto, sem recurso a object type casting
         return new BigDecimal(longretornado).intValueExact();
     }
 
-    //TODO
-    // O que faz este método?
+    // Mét0do que converte objecto DayOfWeek para LocalDate
     private LocalDate converterDayOfWeekParaLocalDate(DayOfWeek dia, LocalDate referencia) {
         LocalDate inicioDaSemana = referencia.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
         return inicioDaSemana.plusDays(dia.getValue() - DayOfWeek.MONDAY.getValue());
@@ -534,5 +531,4 @@ public class Aluno extends Utilizador {
 
         return jsonObject;
     }
-
 }
