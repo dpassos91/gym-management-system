@@ -5,7 +5,7 @@
     "tipo": "prof",
     "nome": "Ana",
     "NIF": "12345",
-    "ginasio": "this"
+    "id": "P001"
   },
   {
     "username": "matos",
@@ -13,7 +13,7 @@
     "tipo": "prof",
     "nome": "Miguel",
     "NIF": "22222",
-    "ginasio": "this"
+    "id": "P002"
   },
   {
     "username": "silva",
@@ -21,7 +21,7 @@
     "tipo": "prof",
     "nome": "Simão",
     "NIF": "55555",
-    "ginasio": "this"
+    "id": "P003"
   },
   {
     "username": "costa",
@@ -29,7 +29,7 @@
     "tipo": "prof",
     "nome": "Clara",
     "NIF": "88888",
-    "ginasio": "this"
+    "id": "P004"
   },
   {
     "username": "rocha",
@@ -37,7 +37,7 @@
     "tipo": "prof",
     "nome": "Rita",
     "NIF": "20202",
-    "ginasio": "this"
+    "id": "P005"
   },
   {
     "username": "mendes",
@@ -45,7 +45,7 @@
     "tipo": "prof",
     "nome": "Marco",
     "NIF": "50505",
-    "ginasio": "this"
+    "id": "P006"
   },
   {
     "username": "ferreira",
@@ -53,7 +53,7 @@
     "tipo": "prof",
     "nome": "Fábio",
     "NIF": "80808",
-    "ginasio": "this"
+    "id": "P007"
   },
   {
     "username": "cardoso",
@@ -61,6 +61,6 @@
     "tipo": "prof",
     "nome": "Carla",
     "NIF": "21312",
-    "ginasio": "this"
+    "id": "P008"
   }
 ]

@@ -1,66 +1,66 @@
 [
-  {
-    "username": "baratheon",
-    "password": "123",
-    "tipo": "recepcionista",
-    "nome": "Diogo",
-    "NIF": "09876",
-    "ginasio": "this"
-  },
-  {
-    "username": "sousa",
-    "password": "432",
-    "tipo": "recepcionista",
-    "nome": "Sofia",
-    "NIF": "11111",
-    "ginasio": "this"
-  },
-  {
-    "username": "dias",
-    "password": "654",
-    "tipo": "recepcionista",
-    "nome": "Diana",
-    "NIF": "44444",
-    "ginasio": "this"
-  },
-  {
-    "username": "lima",
-    "password": "765",
-    "tipo": "recepcionista",
-    "nome": "Luís",
-    "NIF": "77777",
-    "ginasio": "this"
-  },
-  {
-    "username": "nunes",
-    "password": "321",
-    "tipo": "recepcionista",
-    "nome": "Nuno",
-    "NIF": "10101",
-    "ginasio": "this"
-  },
-  {
-    "username": "luz",
-    "password": "098",
-    "tipo": "recepcionista",
-    "nome": "Laura",
-    "NIF": "40404",
-    "ginasio": "this"
-  },
-  {
-    "username": "santos",
-    "password": "765",
-    "tipo": "recepcionista",
-    "nome": "Sérgio",
-    "NIF": "70707",
-    "ginasio": "this"
-  },
-  {
-    "username": "ribeiro",
-    "password": "432",
-    "tipo": "recepcionista",
-    "nome": "Ricardo",
-    "NIF": "11211",
-    "ginasio": "this"
-  }
+    {
+        "password": "765",
+        "tipo": "recepcionista",
+        "nome": "Luís",
+        "NIF": 77777,
+        "id": "R001",
+        "username": "lima"
+    },
+    {
+        "password": "Baratheon123",
+        "tipo": "recepcionista",
+        "nome": "Diogo",
+        "NIF": 9876,
+        "id": "R002",
+        "username": "baratheon"
+    },
+    {
+        "password": "432",
+        "tipo": "recepcionista",
+        "nome": "Ricardo",
+        "NIF": 11211,
+        "id": "R003",
+        "username": "ribeiro"
+    },
+    {
+        "password": "432",
+        "tipo": "recepcionista",
+        "nome": "Sofia",
+        "NIF": 11111,
+        "id": "R004",
+        "username": "sousa"
+    },
+    {
+        "password": "098",
+        "tipo": "recepcionista",
+        "nome": "Laura",
+        "NIF": 40404,
+        "id": "R005",
+        "username": "luz"
+    },
+    {
+        "password": "321",
+        "tipo": "recepcionista",
+        "nome": "Nuno",
+        "NIF": 10101,
+        "id": "R006",
+        "username": "nunes"
+    },
+    {
+        "password": "654",
+        "tipo": "recepcionista",
+        "nome": "Diana",
+        "NIF": 44444,
+        "id": "R007",
+        "username": "dias"
+    },
+    {
+        "password": "765",
+        "tipo": "recepcionista",
+        "nome": "Sérgio",
+        "NIF": 70707,
+        "id": "R009",
+        "username": "santos"
+    }
 ]

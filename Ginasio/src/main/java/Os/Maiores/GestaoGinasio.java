@@ -290,10 +290,10 @@ public class GestaoGinasio {
         if (utilizadorActual != null) {
             System.out.println("Logout efetuado com sucesso. Até breve, " + utilizadorActual.getNome() + "!");
             logger.info("Programa a terminar, utilizador %s a fazer logout.".formatted(utilizadorActual.getId()));
+            atualizarTudo();
             scanner.close();
             System.exit(0);
-//            logger.info("Logout: --> User: " + username);
-//            utilizadorActual = null;
+
         }
     }
 
@@ -313,8 +313,8 @@ public class GestaoGinasio {
     }
 
     public void atualizarTudo() {
-        atualizarAlunos();
         atualizarAulas();
+        atualizarAlunos();
         atualizarProfessores();
         atualizarRecepcionistas();
     }

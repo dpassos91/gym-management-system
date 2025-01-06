@@ -8,7 +8,6 @@ import java.util.List;
 
 public class Professor extends Utilizador {
     double salarioBase;
-    protected GestaoGinasio ginasio;
 
     //TODO
     // USAR BIGDECIMAL em vez de double, permite usar com exatidão duas casas decimais
@@ -55,15 +54,15 @@ public class Professor extends Utilizador {
             switch (opcao) {
                 case 1 -> {
                     GestaoGinasio.clearScreen();
-                    menuProfessorGestaoConta(ginasio);
+                    menuProfessorGestaoConta();
                 }
                 case 2 -> {
                     GestaoGinasio.clearScreen();
-                    menuProfessorGestaoAulas(ginasio);
+                    menuProfessorGestaoAulas();
                 }
                 case 3 -> {
                     GestaoGinasio.clearScreen();
-                    menuProfessorGestaoFinanceira(ginasio);
+                    menuProfessorGestaoFinanceira();
                 }
                 case 4 -> {
                     GestaoGinasio.clearScreen();
@@ -91,8 +90,9 @@ public class Professor extends Utilizador {
             }
         }
     }
-
-    protected void menuProfessorGestaoConta(GestaoGinasio ginasio) {
+//TODO
+    //
+    protected void menuProfessorGestaoConta() {
         System.out.println("GESTÃO DE CONTA");
         System.out.println();
         System.out.println("1. Alterar Password");
@@ -115,7 +115,7 @@ public class Professor extends Utilizador {
         }
     }
 
-    protected void menuProfessorGestaoAulas(GestaoGinasio ginasio) {
+    protected void menuProfessorGestaoAulas() {
         System.out.println("GESTÃO DE AULAS");
         System.out.println();
         System.out.println("1. Marcar presenças em Aulas");
@@ -149,7 +149,8 @@ public class Professor extends Utilizador {
         }
     }
 
-    protected void menuProfessorGestaoFinanceira(GestaoGinasio ginasio) {
+    protected void menuProfessorGestaoFinanceira() {
+        GestaoGinasio ginasio = Ginasio.getInstance();
         System.out.println("GESTÃO FINANCEIRA");
         System.out.println();
         System.out.println("1. Consultar salário");
@@ -162,7 +163,7 @@ public class Professor extends Utilizador {
         switch (opcao) {
             case 1:
                 GestaoGinasio.clearScreen();
-                consultaProfessorSalario(ginasio);
+                consultaProfessorSalario();
                 break;
             case 2:
                 System.out.println("A voltar atrás...");
@@ -172,8 +173,8 @@ public class Professor extends Utilizador {
         }
     }
 
-    protected void consultaProfessorSalario(GestaoGinasio ginasio) {
-
+    protected void consultaProfessorSalario() {
+        GestaoGinasio ginasio = Ginasio.getInstance();
         List<Aluno> alunosList = new ArrayList<>();
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
@@ -200,8 +201,11 @@ public class Professor extends Utilizador {
     public JSONObject toJSONObject() {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("username", this.getUsername());
-        jsonObject.put("password", this.getPassword()); // Se necessário
+        jsonObject.put("password", this.getPassword());
+        jsonObject.put("tipo", this.getTipo());
         jsonObject.put("nome", this.getNome());
+        jsonObject.put("NIF", this.getNIF());
+        jsonObject.put("id", this.getId());
         // Adicionar outros atributos conforme necessário
         return jsonObject;
     }

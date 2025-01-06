@@ -41,13 +41,14 @@ public abstract class Utilizador {
 //        this.id = gerarID();
 //    }
 
-    public Utilizador(JSONObject jsonObject){
+    public Utilizador(JSONObject jsonObject) {
         this.username = jsonObject.getString("username");
         this.password = jsonObject.getString("password");
         this.tipo = jsonObject.getString("tipo");
         this.nome = jsonObject.getString("nome");
         this.NIF = jsonObject.getInt("NIF");
-        this.id = gerarID();
+        // Gera um ID para o utilizador, quando é novo. Se não for novo, lê o "id" dos ficheiros json.
+        this.id = (jsonObject.has("id") && !jsonObject.isNull("id")) ? jsonObject.getString("id") : gerarID();
     }
 
     protected synchronized String gerarID() {
@@ -85,7 +86,8 @@ public abstract class Utilizador {
 
         while (!entradaValida) {
             try {
-                hora = new VerificadorInputs().verificaInputInt();;  // Tenta ler a entrada como um inteiro
+                hora = new VerificadorInputs().verificaInputInt();
+                ;  // Tenta ler a entrada como um inteiro
                 if (hora >= 7 && hora <= 21) {
                     entradaValida = true;  // A entrada é válida, sai do loop
                 } else {
@@ -100,54 +102,16 @@ public abstract class Utilizador {
         }
         return hora;
     }
-
+//TODO
     // Mét0do para ler e validar minutos
     // POR IMPLEMENTAR
 
-    // Mét0do para consulta geral de aulas
-    /*protected void consultaGeralAulas(GestaoGinasio ginasio) {
-        for (Aula aula : ginasio.aulas) {
-            System.out.println("Consulta geral de aulas");
-            System.out.println(aula.toString());
-        }
-    }*/
 
     // Mét0do abstrato para ser sobrescrito
     public abstract void consultaGeralAulas();
 
     // Mét0do para alteração de própria password
-    /*public void alterarPassword() {
-        System.out.print("Digite a sua password actual: ");
-        final Logger logger =
-                LogManager.getLogger("LoggerGinasio");
-        try(Scanner scanner = new Scanner(System.in)){
-            String password = scanner.nextLine();
-
-            // Confirmação da password actual
-            if (password.equals(this.password)) {
-                System.out.println("Password actual confirmada.");
-                System.out.print("Digite a sua nova password: ");
-                String novaPassword = scanner.nextLine();
-
-                // Confirmação nova password
-                System.out.print("Confirme a nova password: ");
-                String confirmaPassword = scanner.nextLine();
-                if (novaPassword.equals(confirmaPassword)) {
-                    this.password = novaPassword;
-                    System.out.println("Password alterada com sucesso.");
-                } else {
-                    System.out.println("As passwords introduzidas não são coincidentes.");
-                }
-            } else {
-                System.out.println("Password actual incorreta.");
-            }
-        } catch(Exception e){
-            logger.error("Erro ao ler da consola");
-            throw new RuntimeException();
-        }
-    }*/
-
-    public void alterarPassword() {
+        public void alterarPassword() {
         System.out.print("Digite a sua password atual: ");
         Scanner scanner = Ginasio.getInstance().getScanner();
         try {
@@ -171,7 +135,7 @@ public abstract class Utilizador {
             } else {
                 System.out.println("Password atual incorreta.");
             }
-        } catch(Exception e){
+        } catch (Exception e) {
             logger.error("Erro ao ler da consola", e);
             throw new RuntimeException("Erro ao tentar alterar a password.", e);
         }

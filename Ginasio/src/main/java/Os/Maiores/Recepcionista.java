@@ -1255,6 +1255,7 @@ public class Recepcionista extends Utilizador {
         jsonObject.put("tipo", this.getTipo());
         jsonObject.put("nome", this.getNome());
         jsonObject.put("NIF", this.getNIF());
+        jsonObject.put("id", this.getId());
         // Adicione outros atributos conforme necessário
         return jsonObject;
     }

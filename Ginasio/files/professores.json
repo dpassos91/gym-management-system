@@ -1,66 +1,74 @@
 [
-  {
-    "username": "anocas",
-    "password": "456",
-    "tipo": "prof",
-    "nome": "Ana",
-    "NIF": "12345",
-    "ginasio": "this"
-  },
-  {
-    "username": "matos",
-    "password": "321",
-    "tipo": "prof",
-    "nome": "Miguel",
-    "NIF": "22222",
-    "ginasio": "this"
-  },
-  {
-    "username": "silva",
-    "password": "987",
-    "tipo": "prof",
-    "nome": "Simão",
-    "NIF": "55555",
-    "ginasio": "this"
-  },
-  {
-    "username": "costa",
-    "password": "654",
-    "tipo": "prof",
-    "nome": "Clara",
-    "NIF": "88888",
-    "ginasio": "this"
-  },
-  {
-    "username": "rocha",
-    "password": "210",
-    "tipo": "prof",
-    "nome": "Rita",
-    "NIF": "20202",
-    "ginasio": "this"
-  },
-  {
-    "username": "mendes",
-    "password": "987",
-    "tipo": "prof",
-    "nome": "Marco",
-    "NIF": "50505",
-    "ginasio": "this"
-  },
-  {
-    "username": "ferreira",
-    "password": "654",
-    "tipo": "prof",
-    "nome": "Fábio",
-    "NIF": "80808",
-    "ginasio": "this"
-  },
-  {
-    "username": "cardoso",
-    "password": "321",
-    "tipo": "prof",
-    "nome": "Carla",
-    "NIF": "21312",
-    "ginasio": "this"
-  }
+    {
+        "password": "987",
+        "tipo": "prof",
+        "nome": "Simão",
+        "NIF": 55555,
+        "id": "P001",
+        "username": "silva"
+    },
+    {
+        "password": "210",
+        "tipo": "prof",
+        "nome": "Rita",
+        "NIF": 20202,
+        "id": "P002",
+        "username": "rocha"
+    },
+    {
+        "password": "321",
+        "tipo": "prof",
+        "nome": "Miguel",
+        "NIF": 22222,
+        "id": "P003",
+        "username": "matos"
+    },
+    {
+        "password": "654",
+        "tipo": "prof",
+        "nome": "Clara",
+        "NIF": 88888,
+        "id": "P004",
+        "username": "costa"
+    },
+    {
+        "password": "CesarTeste1",
+        "tipo": "professor",
+        "nome": "cesarteste",
+        "NIF": 123456789,
+        "id": "P005",
+        "username": "cesarteste"
+    },
+    {
+        "password": "654",
+        "tipo": "prof",
+        "nome": "Fábio",
+        "NIF": 80808,
+        "id": "P006",
+        "username": "ferreira"
+    },
+    {
+        "password": "456",
+        "tipo": "prof",
+        "nome": "Ana",
+        "NIF": 12345,
+        "id": "P007",
+        "username": "anocas"
+    },
+    {
+        "password": "987",
+        "tipo": "prof",
+        "nome": "Marco",
+        "NIF": 50505,
+        "id": "P008",
+        "username": "mendes"
+    },
+    {
+        "password": "321",
+        "tipo": "prof",
+        "nome": "Carla",
+        "NIF": 21312,
+        "id": "P009",
+        "username": "cardoso"
+    }
 ]
