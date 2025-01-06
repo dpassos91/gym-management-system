@@ -269,7 +269,7 @@ public class Aluno extends Utilizador {
             System.out.println("Aula escolhida");
             System.out.println(aulaSelecionada.aulaDetalhes());
             System.out.println();
-            System.out.println("Confirma que pretende inscrever-se nesta aula de " + aulaSelecionada.getTipoAula().getNomeAula() + "?");
+            System.out.println("Confirma que pretende inscrever-se nesta aula de " + aulaSelecionada.getTipoAula().getNome() + "?");
             System.out.println("1. Sim");
             System.out.println("2. Não");
             System.out.print("Escolha uma opção: ");
@@ -295,7 +295,7 @@ public class Aluno extends Utilizador {
             adicionarAula(aula);  // Adiciona a aula à lista de aulas inscritas do aluno
             aula.inscreverAluno(this);  // Inscreve o aluno na lista de alunos inscritos da aula
             System.out.println("Inscrição realizada com sucesso na aula: " + aula.getIDAula() +
-                    " | " + aula.getTipoAula().getNomeAula() + ".");
+                    " | " + aula.getTipoAula().getNome() + ".");
         } else {
             if (!subscricaoValida) {
                 System.out.println("Inscrição falhou devido a uma subscrição inválida.");
@@ -384,8 +384,8 @@ public class Aluno extends Utilizador {
         // Verifica se o aluno já está inscrito nalguma aula que gere conflitos de horário
         for (Aula aulaInscrita : this.aulasInscritas) {
             if (aulaInscrita.getHorario().conflitoHorarios(novaAula.getHorario())) {
-                System.out.println("Não é possível se inscrever na aula: " + novaAula.getTipoAula().getNomeAula() +
-                        " devido a um conflito de horário com a aula: " + aulaInscrita.getTipoAula().getNomeAula());
+                System.out.println("Não é possível se inscrever na aula: " + novaAula.getTipoAula().getNome() +
+                        " devido a um conflito de horário com a aula: " + aulaInscrita.getTipoAula().getNome());
                 return false; // Há um conflito de horário
             }
         }
@@ -479,7 +479,7 @@ public class Aluno extends Utilizador {
         System.out.println("Aula escolhida");
         System.out.println(aula.aulaDetalhes());
         System.out.println();
-        System.out.println("Confirma que pretende cancelar a inscrição na aula de " + aula.getTipoAula().getNomeAula() +
+        System.out.println("Confirma que pretende cancelar a inscrição na aula de " + aula.getTipoAula().getNome() +
                 " com o ID " + aula.getIDAula() + "?");
         System.out.println("1. Sim");
         System.out.println("2. Não");
@@ -496,7 +496,7 @@ public class Aluno extends Utilizador {
         this.aulasInscritas.remove(aula);
         aula.removerAluno(this);
         System.out.println();
-        System.out.println("Inscrição na aula de " + aula.getTipoAula().getNomeAula() + " cancelada com sucesso!");
+        System.out.println("Inscrição na aula de " + aula.getTipoAula().getNome() + " cancelada com sucesso!");
     }
 
     // Mét0do que cria um objeto JSON para um novo aluno, caso o utilizador atual seja rececionista

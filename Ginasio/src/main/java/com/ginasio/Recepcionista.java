@@ -769,11 +769,11 @@ public class Recepcionista extends Utilizador {
         System.out.println("Nome: " + utilizador.getNome());
         System.out.println("NIF: " + utilizador.getNIF());
         System.out.println("Username: " + utilizador.getUsername());
-        try {
-            System.out.println("Password: " + Encriptacao.desencriptaPassword(utilizador.getPassword()));
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+//        try {
+//            System.out.println("Password: " + Encriptacao.desencriptaPassword(utilizador.getPassword()));
+//        } catch (Exception e) {
+//            throw new RuntimeException(e);
+//        }
         System.out.println("ID: " + utilizador.getId());
 
         if (utilizador.getClass().getSimpleName().equals("Aluno")) {

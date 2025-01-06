@@ -129,14 +129,14 @@ public class Aula {
     public String aulaDetalhes() {
         return String.format("ID: %s | Aula: %s, Dia: %s, Horário: %s - %s, Vagas disponíveis: %d, Professor: %s, Descrição: %s, Intensidade: %s",
                 this.getIDAula(),
-                this.getTipoAula().getNomeAula(),
+                this.getTipoAula().getNome(),
                 formatarDiaSemana(this.getHorario().getDiaSemana().getDisplayName(TextStyle.FULL, Locale.forLanguageTag("pt-PT"))),
                 this.getHorario().getHoraInicio(),
                 this.getHorario().getHoraFim(),
                 (this.getLimiteParticipantes() - this.getAlunosInscritos().size()),
                 this.getProfessor().getNome(),
-                this.getTipoAula().getDescricaoAula(),
-                this.getTipoAula().getIntensidadeAula());
+                this.getTipoAula().getDescricao(),
+                this.getTipoAula().getIntensidade());
     }
 
     // Mét0do que converte dados para JSONObject
@@ -155,9 +155,9 @@ public class Aula {
 
         // Adicionar tipo de aula
         JSONObject tipoAulaJson = new JSONObject();
-        tipoAulaJson.put("nome", this.tipoAula.getNomeAula());
-        tipoAulaJson.put("descricao", this.tipoAula.getDescricaoAula());
-        tipoAulaJson.put("intensidade", this.tipoAula.getIntensidadeAula());
+        tipoAulaJson.put("nome", this.tipoAula.getNome());
+        tipoAulaJson.put("descricao", this.tipoAula.getDescricao());
+        tipoAulaJson.put("intensidade", this.tipoAula.getIntensidade());
         jsonObject.put("tipoAula", tipoAulaJson);
 
         jsonObject.put("professorId", this.getProfessor().getId());

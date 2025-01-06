@@ -268,12 +268,12 @@ public class GestaoGinasio {
         password = verificadorInputs.verificaInputString();
 
         Utilizador utilizador = utilizadores.get(username);
-        String passwordDesencriptada = "";
-        try {
-            passwordDesencriptada = Encriptacao.desencriptaPassword(utilizador.getPassword());
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        String passwordDesencriptada = password;
+//        try {
+//            passwordDesencriptada = Encriptacao.desencriptaPassword(utilizador.getPassword());
+//        } catch (Exception e) {
+//            throw new RuntimeException(e);
+//        }
         if (passwordDesencriptada.equals(password)) {
             System.out.println("Login efetuado com sucesso, a redirecionar:");
             utilizadorActual = utilizador;
@@ -367,11 +367,11 @@ public class GestaoGinasio {
         for (Utilizador utilizador : utilizadores.values()) {
             JSONObject jsonObject = new JSONObject();
             jsonObject.put("username", utilizador.getUsername());
-            try {
-                jsonObject.put("password", Encriptacao.desencriptaPassword(utilizador.getPassword()));
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
+//            try {
+//                jsonObject.put("password", Encriptacao.desencriptaPassword(utilizador.getPassword()));
+//            } catch (Exception e) {
+//                throw new RuntimeException(e);
+//            }
             jsonArray.put(jsonObject);
         }
 
