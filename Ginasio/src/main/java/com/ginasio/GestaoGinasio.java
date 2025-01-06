@@ -283,7 +283,6 @@ public class GestaoGinasio {
                 logger.info("Login de Recepcionista efetuado --> User: " + utilizador.getUsername());
                 Recepcionista recepcionistaActual = (Recepcionista) utilizadorActual;
                 recepcionistaActual.menuRecepcionista();
-                //((Recepcionista) utilizadorActual).menuRecepcionista();
             }
             if (utilizadorActual instanceof Professor) {
                 clearScreen();
@@ -296,7 +295,6 @@ public class GestaoGinasio {
                 logger.info("Login de Aluno efetuado --> User: " + utilizador.getUsername());
                 Aluno alunoActual = (Aluno) utilizadorActual;
                 alunoActual.menuAluno();
-                //((Aluno) utilizadorActual).menuAluno();
             }
         } else {
             logger.error("Credenciais inválidas --> User: " + username);
