@@ -1,6 +1,6 @@
-package Os.Maiores;
+package com.ginasio;
 
-import static Os.Maiores.GestaoGinasio.logger;
+import static com.ginasio.GestaoGinasio.logger;
 
 public class Ginasio {
 

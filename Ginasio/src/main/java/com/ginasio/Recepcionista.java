@@ -1,4 +1,4 @@
-package Os.Maiores;
+package com.ginasio;
 
 import org.json.JSONObject;
 
@@ -8,7 +8,7 @@ import java.time.LocalTime;
 import java.util.*;
 import java.util.regex.Pattern;
 
-import static Os.Maiores.GestaoGinasio.logger;
+import static com.ginasio.GestaoGinasio.logger;
 
 public class Recepcionista extends Utilizador {
 
@@ -121,7 +121,6 @@ public class Recepcionista extends Utilizador {
 
     // Menu Gestão de Utilizadores
     public void menuRecepcionistaMenuGestaoUtilizadores() {
-        GestaoGinasio ginasio = Ginasio.getInstance();
         System.out.println("O que deseja fazer?");
         System.out.println("1. Listar Alunos");
         System.out.println("2. Pesquisar Alunos");
@@ -203,7 +202,6 @@ public class Recepcionista extends Utilizador {
             info.add("Nome: " + aluno.getNome());
             info.add("NIF: " + aluno.getNIF());
             info.add("Username: " + aluno.getUsername());
-            info.add("Password: " + aluno.getPassword());
             info.add("Tipo de Subscrição: " + aluno.getSubscricao().getNome());
             alunosInfo.add(info);
         }
@@ -484,6 +482,29 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    /**
+     * Método para criar e adicionar um novo utilizador no sistema do ginásio.
+     * Este método realiza a validação dos dados de entrada do utilizador, incluindo nome, NIF, username e password,
+     * e permite selecionar o tipo de utilizador a ser criado: Aluno, Professor ou Recepcionista.
+     * Após uma escolha válida, o utilizador é criado e adicionado ao sistema.
+     *
+     * O comportamento do método inclui:
+     * - Validação do nome, garantindo que tem entre 3 a 15 caracteres e contém apenas letras válidas.
+     * - Verificação do NIF, que deve ser um número inteiro com exatamente 9 dígitos.
+     * - Validação do username e password.
+     * - Associação de um tipo de utilizador, dependendo da escolha:
+     *     - "Aluno": É necessário selecionar uma subscrição válida.
+     *     - "Professor" ou "Recepcionista": Informações relevantes são armazenadas no formato JSON.
+     * - Adição do novo utilizador ao sistema do ginásio.
+     * - Atualização da lista correspondente à classe do utilizador criado (Alunos, Professores ou Recepcionistas).
+     *
+     * Exceções potenciais:
+     * - {@code RuntimeException}: Caso o tipo do utilizador criado não seja reconhecido ou válido durante o salvamento.
+     *
+     * Processos adicionais:
+     * - Utiliza padrões e verificações regulares para garantir a integridade dos dados inseridos.
+     * - Inclui interações no terminal solicitando as entradas do utilizador.
+     */
     // Mét0do para criar Utilizador
     public void criarUtilizador() {
         GestaoGinasio ginasio = Ginasio.getInstance();
@@ -593,8 +614,19 @@ public class Recepcionista extends Utilizador {
         }
     }
 
-    //TODO
-    // O QUE É QUE ISTO FAZ?
+
+    /**
+     * Creates a JSON object representing a receptionist user with the provided properties.
+     * This method can only be invoked if the current user type is "recepcionista".
+     * If the current user lacks the necessary permissions, a {@code RuntimeException} is thrown.
+     *
+     * @param username the username of the receptionist
+     * @param password the password of the receptionist
+     * @param nome the name of the receptionist
+     * @param NIF the NIF (Tax Identification Number) of the receptionist
+     * @return a {@code JSONObject} containing the receptionist's details
+     * @throws RuntimeException if the current user's type is not "recepcionista"
+     */
     private static JSONObject retornaJSONRecepcionista(String username, String password, String nome, int NIF) {
         if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
             logger.error("Tentativa de utilização do método sem permissões");
@@ -641,7 +673,6 @@ public class Recepcionista extends Utilizador {
             info.add("Nome: " + professor.getNome());
             info.add("NIF: " + professor.getNIF());
             info.add("Username: " + professor.getUsername());
-            info.add("Password: " + professor.getPassword());
             info.add("ID: " + professor.getId());
             profsInfo.add(info);
         }
@@ -679,7 +710,6 @@ public class Recepcionista extends Utilizador {
             info.add("Nome: " + recep.getNome());
             info.add("NIF: " + recep.getNIF());
             info.add("Username: " + recep.getUsername());
-            info.add("Password: " + recep.getPassword());
             info.add("ID: " + recep.getId());
             recepsInfo.add(info);
         }
@@ -739,26 +769,21 @@ public class Recepcionista extends Utilizador {
         Utilizador utilizador = utilizadores.get(username);
         System.out.println();
 
-        switch (utilizador.getClass().getSimpleName()) {
-            case "Aluno" -> {
-                System.out.println("Nome: " + utilizador.getNome());
-                System.out.println("NIF: " + utilizador.getNIF());
-                System.out.println("Username: " + utilizador.getUsername());
-                System.out.println("Password: " + utilizador.getPassword());
-                System.out.println("ID: " + utilizador.getId());
-                System.out.println("Tipo de Subscrição: " + ((Aluno) utilizador).getSubscricao().getNome());
-            }
-            case "Professor", "Recepcionista" -> {
-                System.out.println("Nome: " + utilizador.getNome());
-                System.out.println("NIF: " + utilizador.getNIF());
-                System.out.println("Username: " + utilizador.getUsername());
-                System.out.println("Password: " + utilizador.getPassword());
-                System.out.println("ID: " + utilizador.getId());
-            }
-            default -> System.out.println("Tipo de utilizador desconhecido.");
+        System.out.println("Nome: " + utilizador.getNome());
+        System.out.println("NIF: " + utilizador.getNIF());
+        System.out.println("Username: " + utilizador.getUsername());
+        try {
+            System.out.println("Password: " + Encriptacao.desencriptaPassword(utilizador.getPassword()));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        System.out.println("ID: " + utilizador.getId());
+
+        if(utilizador.getClass().getSimpleName().equals("Aluno")){
+            System.out.println("Tipo de Subscrição: " + ((Aluno) utilizador).getSubscricao().getNome());
         }
 
-        // Escolher uma nova passwordgetU
+        // Escolher uma nova password
         boolean passwordIgual = false;
         System.out.println();
 

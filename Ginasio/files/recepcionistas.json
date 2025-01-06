@@ -1,66 +1,66 @@
 [
     {
-        "password": "765",
+        "password": "dmeP9oV2d7kOOjNR6qSDLf5kn3VfdnjjiYVnL3QEQrc16Se6dUzQHJkPhlEy203F06QOjbCqedzykDHolQFM+BNGbU3DYcay",
         "tipo": "recepcionista",
         "nome": "Luís",
         "NIF": 77777,
-        "id": "R001",
+        "id": "R004",
         "username": "lima"
     },
     {
-        "password": "Baratheon123",
+        "password": "lujGlFUGwF0u+8ap/yDHwEVz25YS/qy8hQLsbA8EwERhDNQ1fTiMaDTIgxl2gOLhpWW51FLyQNVt45coo1oiEIYjmumbs0Mq",
         "tipo": "recepcionista",
         "nome": "Diogo",
         "NIF": 9876,
-        "id": "R002",
+        "id": "R001",
         "username": "baratheon"
     },
     {
-        "password": "432",
+        "password": "uz4hNaPmV4I3Wx3YJ1oFd781Qoxe1NMaZdFwgOxR1oJ8f/vfDnJ0nars2AvJqtMJyp+lZ+H98uVSaEJKCG/NtXclCNv+IEN4",
         "tipo": "recepcionista",
         "nome": "Ricardo",
         "NIF": 11211,
-        "id": "R003",
+        "id": "R008",
         "username": "ribeiro"
     },
     {
-        "password": "432",
+        "password": "r8bWFWTqOQgf0cEk0HjcSV7OcpixMPwyq09mokpc4lHWh0GjQ3gDUJXvjNae7KwxCe7twnYEFwAaCfijT6V5TQslm6BoBa7T",
         "tipo": "recepcionista",
         "nome": "Sofia",
         "NIF": 11111,
-        "id": "R004",
+        "id": "R002",
         "username": "sousa"
     },
     {
-        "password": "098",
+        "password": "akCXuIfWLCK3PLCniPgTK714M1zGK2TFtwunvH3pUhXge3noHD9zxqitC+x08JF3Mg9Qu6fK58ZnMG3e9xh8qSFIoGbdZLxX",
         "tipo": "recepcionista",
         "nome": "Laura",
         "NIF": 40404,
-        "id": "R005",
+        "id": "R006",
         "username": "luz"
     },
     {
-        "password": "321",
+        "password": "8Kx3Psi/JvW6Ifd1aEXzvgtyxvClqK7j6ekxCptK1lDgCt4xhONL6hh7PfXv+WJmnxekrY8TTPGziRcvBXAMn2cIKl/uOI7B",
         "tipo": "recepcionista",
         "nome": "Nuno",
         "NIF": 10101,
-        "id": "R006",
+        "id": "R005",
         "username": "nunes"
     },
     {
-        "password": "654",
+        "password": "I+WWESFgX+wcZaC8mAAySD32UZxpgqKX6vr+lQFbNPHMtoyD+y4tZwfE2FOy0LDsESt0AwRCBU5MTpPcktWlLRFnInjaTEll",
         "tipo": "recepcionista",
         "nome": "Diana",
         "NIF": 44444,
-        "id": "R007",
+        "id": "R003",
         "username": "dias"
     },
     {
-        "password": "765",
+        "password": "tNGVQaMoPHgdaoZBQbR4gk3+noQC/ruec9iPojhooXh096hNB0Mc787FNP6Y5DZHmsWhhIiVorMa0wJXVkC/DESp5B6F6LaX",
         "tipo": "recepcionista",
         "nome": "Sérgio",
         "NIF": 70707,
-        "id": "R009",
+        "id": "R007",
         "username": "santos"
     }
 ]

@@ -1,4 +1,4 @@
-package Os.Maiores;
+package com.ginasio;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

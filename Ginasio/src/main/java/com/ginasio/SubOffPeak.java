@@ -1,4 +1,4 @@
-package Os.Maiores;
+package com.ginasio;
 
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;

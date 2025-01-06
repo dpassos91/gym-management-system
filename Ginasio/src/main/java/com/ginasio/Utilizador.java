@@ -1,4 +1,4 @@
-package Os.Maiores;
+package com.ginasio;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -9,7 +9,7 @@ import java.util.InputMismatchException;
 import java.util.Map;
 import java.util.Scanner;
 
-import static Os.Maiores.GestaoGinasio.logger;
+import static com.ginasio.GestaoGinasio.logger;
 
 public abstract class Utilizador {
     private static final Map<String, Integer> contadorIDPorClasse = new HashMap<>();
@@ -28,18 +28,6 @@ public abstract class Utilizador {
     @Getter
     private int NIF;
 
-
-    //private static int contadorID = 0;
-
-//    public Utilizador(String username, String password, String tipo, String nome, String NIF, Scanner sc) {
-//        this.username = username;
-//        this.password = password;
-//        this.tipo = tipo;
-//        this.nome = nome;
-//        this.NIF = Integer.parseInt(NIF);
-//        this.sc = sc;
-//        this.id = gerarID();
-//    }
 
     public Utilizador(JSONObject jsonObject) {
         this.username = jsonObject.getString("username");
@@ -102,16 +90,13 @@ public abstract class Utilizador {
         }
         return hora;
     }
-//TODO
-    // Mét0do para ler e validar minutos
-    // POR IMPLEMENTAR
 
 
     // Mét0do abstrato para ser sobrescrito
     public abstract void consultaGeralAulas();
 
     // Mét0do para alteração de própria password
-        public void alterarPassword() {
+    public void alterarPassword() {
         System.out.print("Digite a sua password atual: ");
         Scanner scanner = Ginasio.getInstance().getScanner();
         try {
@@ -140,6 +125,8 @@ public abstract class Utilizador {
             throw new RuntimeException("Erro ao tentar alterar a password.", e);
         }
     }
+
+
 
 
     @Override

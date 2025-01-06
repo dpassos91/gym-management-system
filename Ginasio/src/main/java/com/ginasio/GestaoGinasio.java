@@ -1,4 +1,4 @@
-package Os.Maiores;
+package com.ginasio;
 
 import lombok.Getter;
 import org.apache.logging.log4j.LogManager;
@@ -7,6 +7,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.*;
@@ -83,6 +84,12 @@ public class GestaoGinasio {
                 if (jsonObject instanceof JSONObject alunoJsonObject) {
                     Subscricao subscricao = new Subscricao(alunoJsonObject.getJSONObject("subscricao"));
                     Utilizador utilizador = new Aluno(alunoJsonObject, subscricao);
+                    try {
+                        //utilizador.setPassword(Encriptacao.encriptaPassword(utilizador.getPassword()));
+                    } catch (Exception e) {
+                        logger.error("Erro ao desencriptar a password");
+                        throw new RuntimeException(e);
+                    }
                     adicionarUtilizador(utilizador);
                 }
             });
@@ -111,6 +118,13 @@ public class GestaoGinasio {
             jsonArray.forEach(jsonObject -> {
                 if (jsonObject instanceof JSONObject professorJsonObject) {
                     Utilizador utilizador = new Professor(professorJsonObject);
+                    try {
+                        // utilizador.setPassword(Encriptacao.encriptaPassword(utilizador.getPassword()));
+                        //utilizador.setPassword(Encriptacao.desencriptaPassword(utilizador.getPassword()));
+                    } catch (Exception e) {
+                        logger.error("Erro ao desencriptar a password");
+                        throw new RuntimeException(e);
+                    }
                     adicionarUtilizador(utilizador);
                 }
             });
@@ -138,6 +152,13 @@ public class GestaoGinasio {
             jsonArray.forEach(jsonObject -> {
                 if (jsonObject instanceof JSONObject recepcionistaJsonObject) {
                     Utilizador utilizador = new Recepcionista(recepcionistaJsonObject);
+                    try {
+                        // utilizador.setPassword(Encriptacao.encriptaPassword(utilizador.getPassword()));
+                        //utilizador.setPassword(Encriptacao.desencriptaPassword(utilizador.getPassword()));
+                    } catch (Exception e) {
+                        logger.error("Erro ao desencriptar a password");
+                        throw new RuntimeException(e);
+                    }
                     adicionarUtilizador(utilizador);
                 }
             });
@@ -239,7 +260,13 @@ public class GestaoGinasio {
         // TODO REFAZER O MENU
 
         Utilizador utilizador = utilizadores.get(username);
-        if (utilizador != null && utilizador.getPassword().equals(password)) {
+        String passwordDesencriptada = "";
+        try {
+            passwordDesencriptada = Encriptacao.desencriptaPassword(utilizador.getPassword());
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        if (passwordDesencriptada.equals(password)) {
             System.out.println("Login efetuado com sucesso, a redirecionar:");
             utilizadorActual = utilizador;
 
@@ -317,6 +344,30 @@ public class GestaoGinasio {
         atualizarAlunos();
         atualizarProfessores();
         atualizarRecepcionistas();
+        //gravaSalvaguardaTxt();
+    }
+
+    private void gravaSalvaguardaTxt() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Utilizador utilizador : utilizadores.values()) {
+            JSONObject jsonObject = new JSONObject();
+            jsonObject.put("username", utilizador.getUsername());
+            try {
+                jsonObject.put("password", Encriptacao.desencriptaPassword(utilizador.getPassword()));
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+            jsonArray.put(jsonObject);
+        }
+
+        String filePath = "files//lista desencriptada.txt";
+
+        try (FileWriter fileWriter = new FileWriter(filePath)) {
+            fileWriter.write(jsonArray.toString(4));
+        } catch (IOException e) {
+            throw new RuntimeException("Erro ao gravar alterações: " + e.getMessage());
+        }
     }
 
     public void atualizarAlunos() {
@@ -325,6 +376,12 @@ public class GestaoGinasio {
         for (Utilizador utilizador : utilizadores.values()) {
             if (utilizador instanceof Aluno aluno) {
                 JSONObject jsonObject = aluno.toJSONObject();
+                try {
+                    //jsonObject.put("password", Encriptacao.encriptaPassword(jsonObject.getString("password")));
+                } catch (Exception e) {
+                    logger.error("Erro ao encriptar a password.");
+                    throw new RuntimeException(e);
+                }
                 jsonArray.put(jsonObject);
             }
         }
@@ -345,8 +402,15 @@ public class GestaoGinasio {
     public void atualizarProfessores() {
         JSONArray jsonArray = new JSONArray();
         for (Utilizador utilizador : utilizadores.values()) {
-            if (utilizador instanceof Professor) {
-                jsonArray.put(((Professor) utilizador).toJSONObject());
+            if (utilizador instanceof Professor professor) {
+                JSONObject jsonObject = professor.toJSONObject();
+                try {
+                    //jsonObject.put("password", Encriptacao.encriptaPassword(jsonObject.getString("password")));
+                } catch (Exception e) {
+                    logger.error("Erro ao encriptar a password.");
+                    throw new RuntimeException(e);
+                }
+                jsonArray.put(jsonObject);
             }
         }
         GravaFicheiros.gravarAlteracoes("Professores", jsonArray);
@@ -355,8 +419,15 @@ public class GestaoGinasio {
     public void atualizarRecepcionistas() {
         JSONArray jsonArray = new JSONArray();
         for (Utilizador utilizador : utilizadores.values()) {
-            if (utilizador instanceof Recepcionista) {
-                jsonArray.put(((Recepcionista) utilizador).toJSONObject());
+            if (utilizador instanceof Recepcionista recepcionista) {
+                JSONObject jsonObject = recepcionista.toJSONObject();
+                try {
+                    //jsonObject.put("password", Encriptacao.encriptaPassword(jsonObject.getString("password")));
+                } catch (Exception e) {
+                    logger.error("Erro ao encriptar a password.");
+                    throw new RuntimeException(e);
+                }
+                jsonArray.put(jsonObject);
             }
         }
         GravaFicheiros.gravarAlteracoes("Recepcionistas", jsonArray);

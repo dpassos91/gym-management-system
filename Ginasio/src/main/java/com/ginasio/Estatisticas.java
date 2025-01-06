@@ -1,4 +1,4 @@
-package Os.Maiores;
+package com.ginasio;
 
 public class Estatisticas {
 }

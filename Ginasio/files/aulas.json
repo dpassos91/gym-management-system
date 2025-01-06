@@ -7,6 +7,7 @@
             "dataInicio": "2024-01-01",
             "dia": "MONDAY"
         },
+        "professorId": "P001",
         "alunos": [
             {
                 "subscricao": {
@@ -51,6 +52,7 @@
             "dataInicio": "2024-01-01",
             "dia": "MONDAY"
         },
+        "professorId": "P002",
         "alunos": [],
         "capacidade": 12,
         "idAula": "L002",
@@ -68,6 +70,7 @@
             "dataInicio": "2024-01-01",
             "dia": "MONDAY"
         },
+        "professorId": "P003",
         "alunos": [],
         "capacidade": 15,
         "idAula": "L003",
@@ -85,6 +88,7 @@
             "dataInicio": "2024-01-01",
             "dia": "MONDAY"
         },
+        "professorId": "P004",
         "alunos": [],
         "capacidade": 20,
         "idAula": "L004",
@@ -102,6 +106,7 @@
             "dataInicio": "2024-01-01",
             "dia": "TUESDAY"
         },
+        "professorId": "P005",
         "alunos": [],
         "capacidade": 15,
         "idAula": "L005",
@@ -119,6 +124,7 @@
             "dataInicio": "2024-01-01",
             "dia": "TUESDAY"
         },
+        "professorId": "P006",
         "alunos": [],
         "capacidade": 20,
         "idAula": "L006",
@@ -136,6 +142,7 @@
             "dataInicio": "2024-01-01",
             "dia": "TUESDAY"
         },
+        "professorId": "P007",
         "alunos": [],
         "capacidade": 15,
         "idAula": "L007",
@@ -153,6 +160,7 @@
             "dataInicio": "2024-01-01",
             "dia": "WEDNESDAY"
         },
+        "professorId": "P008",
         "alunos": [],
         "capacidade": 10,
         "idAula": "L008",
@@ -170,6 +178,7 @@
             "dataInicio": "2024-01-01",
             "dia": "WEDNESDAY"
         },
+        "professorId": "P009",
         "alunos": [],
         "capacidade": 12,
         "idAula": "L009",
@@ -187,6 +196,7 @@
             "dataInicio": "2024-01-01",
             "dia": "THURSDAY"
         },
+        "professorId": "P001",
         "alunos": [],
         "capacidade": 15,
         "idAula": "L010",
@@ -204,6 +214,7 @@
             "dataInicio": "2024-01-01",
             "dia": "FRIDAY"
         },
+        "professorId": "P002",
         "alunos": [],
         "capacidade": 20,
         "idAula": "L011",
@@ -221,6 +232,7 @@
             "dataInicio": "2024-01-01",
             "dia": "SATURDAY"
         },
+        "professorId": "P003",
         "alunos": [],
         "capacidade": 15,
         "idAula": "L012",
@@ -238,6 +250,7 @@
             "dataInicio": "2024-01-01",
             "dia": "SUNDAY"
         },
+        "professorId": "P004",
         "alunos": [],
         "capacidade": 12,
         "idAula": "L013",

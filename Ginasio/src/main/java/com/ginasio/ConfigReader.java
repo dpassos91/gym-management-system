@@ -1,4 +1,4 @@
-package Os.Maiores;
+package com.ginasio;
 
 import java.io.FileInputStream;
 import java.util.Properties;

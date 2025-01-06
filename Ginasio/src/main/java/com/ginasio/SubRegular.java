@@ -1,4 +1,4 @@
-package Os.Maiores;
+package com.ginasio;
 
 //○ Cada aluno pode inscrever-se em um máximo de 2 aulas por semana
 //○ Não existe limite ao horário das aulas

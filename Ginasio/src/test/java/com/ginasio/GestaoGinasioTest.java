@@ -1,4 +1,4 @@
-package Os.Maiores;
+package com.ginasio;
 
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.Scanner;

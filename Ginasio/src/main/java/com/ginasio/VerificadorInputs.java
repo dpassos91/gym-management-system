@@ -1,7 +1,6 @@
-package Os.Maiores;
+package com.ginasio;
 
 import java.util.Scanner;
-import java.util.regex.MatchResult;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 

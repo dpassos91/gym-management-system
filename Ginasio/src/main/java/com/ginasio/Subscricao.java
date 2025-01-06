@@ -1,4 +1,4 @@
-package Os.Maiores;
+package com.ginasio;
 
 import org.json.JSONObject;
 

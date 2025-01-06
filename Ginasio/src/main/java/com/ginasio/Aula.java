@@ -1,4 +1,4 @@
-package Os.Maiores;
+package com.ginasio;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import static Os.Maiores.Horario.formatarDiaSemana;
+import static com.ginasio.Horario.formatarDiaSemana;
 
 public class Aula {
     private static int contadorID = 0; // Contador estático para gerar IDs únicos automaticamente
@@ -184,7 +184,7 @@ public class Aula {
         tipoAulaJson.put("intensidade", this.tipoAula.getIntensidadeAula());
         jsonObject.put("tipoAula", tipoAulaJson);
 
-        jsonObject.put("professorId", this.getProfessor());
+        jsonObject.put("professorId", this.getProfessor().getId());
         jsonObject.put("capacidade", this.getLimiteParticipantes());
 
         // Adicionando alunos inscritos
