@@ -769,11 +769,6 @@ public class Recepcionista extends Utilizador {
         System.out.println("Nome: " + utilizador.getNome());
         System.out.println("NIF: " + utilizador.getNIF());
         System.out.println("Username: " + utilizador.getUsername());
-//        try {
-//            System.out.println("Password: " + Encriptacao.desencriptaPassword(utilizador.getPassword()));
-//        } catch (Exception e) {
-//            throw new RuntimeException(e);
-//        }
         System.out.println("ID: " + utilizador.getId());
 
         if (utilizador.getClass().getSimpleName().equals("Aluno")) {
@@ -795,7 +790,12 @@ public class Recepcionista extends Utilizador {
             System.out.println("Confirme a nova password. Esta password deve ser igual à nova password que acabou de introduzir.");
             String confirmaPassword = verificadorInputs.verificaPassword();
             if (novaPassword.equals(confirmaPassword)) {
-                utilizador.setPassword(novaPassword);
+                try {
+                    utilizador.setPassword(Encriptacao.encriptaPassword(novaPassword));
+                } catch (Exception e) {
+                    logger.error("Erro ao encriptar a password");
+                    throw new RuntimeException(e);
+                }
                 System.out.println("Password alterada com sucesso!");
                 logger.info("Password do utilizador %s alterada com sucesso!".formatted(utilizador.getNome()));
                 switch (tipoUtilizador) {

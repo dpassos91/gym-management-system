@@ -105,21 +105,24 @@ public abstract class Utilizador {
     public void alterarPassword() {
         System.out.print("Digite a sua password atual: ");
         Scanner scanner = Ginasio.getInstance().getScanner();
+        VerificadorInputs verificadorInputs = new VerificadorInputs();
+
         try {
-            String password = scanner.nextLine();
+            String password = verificadorInputs.verificaInputString();
 
             // Confirmação da password atual
-            if (password.equals(this.password)) {
+            if (password.equals(Encriptacao.desencriptaPassword(this.password))) {
                 System.out.println("Password atual confirmada.");
                 System.out.print("Digite a sua nova password: ");
-                String novaPassword = scanner.nextLine();
+                String novaPassword = verificadorInputs.verificaInputString();
 
                 // Confirmação nova password
                 System.out.print("Confirme a nova password: ");
-                String confirmaPassword = scanner.nextLine();
+                String confirmaPassword = verificadorInputs.verificaInputString();
                 if (novaPassword.equals(confirmaPassword)) {
-                    this.password = novaPassword;
+                    this.password = Encriptacao.encriptaPassword(novaPassword);
                     System.out.println("Password alterada com sucesso.");
+                    logger.info("Password do user %s alterada com sucesso.".formatted(this.getUsername()));
                 } else {
                     System.out.println("As passwords introduzidas não são coincidentes.");
                 }

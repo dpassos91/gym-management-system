@@ -22,5 +22,6 @@ public class Ginasio {
 
         logger.info("Ginásio aberto");
         instance.exibirLogin();
+        //instance.atualizarTudo();
     }
 }

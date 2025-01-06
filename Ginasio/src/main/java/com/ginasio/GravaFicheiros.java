@@ -4,8 +4,9 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.json.JSONArray;
 
-import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 public class GravaFicheiros {
 
@@ -15,14 +16,13 @@ public class GravaFicheiros {
 
     public static void gravarAlteracoes(String tipoFicheiro, JSONArray jsonArray) {
         String filePath = DATAPATH + configReader.getProperty("caminho" + tipoFicheiro);
-
-        try (FileWriter fileWriter = new FileWriter(filePath)) {
-            fileWriter.write(jsonArray.toString(4)); // Indentação de 4 espaços
-            log.info("Alterações gravadas com sucesso em {}", filePath);
+        try {
+            Files.writeString(Paths.get(filePath), jsonArray.toString(4));
+            System.out.println("Escrita concluída com sucesso!");
         } catch (IOException e) {
-            log.error("Erro ao gravar alterações: {}", e.getMessage());
-            throw new RuntimeException("Erro ao gravar alterações: " + e.getMessage());
+            System.err.println("Erro ao escrever no ficheiro: " + e.getMessage());
         }
+
     }
 }
 
