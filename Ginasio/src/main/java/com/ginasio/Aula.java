@@ -125,12 +125,6 @@ public class Aula {
         alunosInscritos.remove(aluno);
     }
 
-    //TODO
-    // ???????????????????
-    // A REVER SE PRECISAMOS DISTO AQUI
-    public void menuAula() {
-    }
-
     // Mét0do que devolve os detalhes de uma aula
     public String aulaDetalhes() {
         return String.format("ID: %s | Aula: %s, Dia: %s, Horário: %s - %s, Vagas disponíveis: %d, Professor: %s, Descrição: %s, Intensidade: %s",
@@ -152,11 +146,11 @@ public class Aula {
 
         // Adicionar horário
         JSONObject horarioJson = new JSONObject();
-        horarioJson.put("dia", this.horario.getDiaSemana()); // Obter dia da semana
-        horarioJson.put("inicio", this.horario.getHoraInicio().toString()); // Obter horário
+        horarioJson.put("dia", this.horario.getDiaSemana());
+        horarioJson.put("inicio", this.horario.getHoraInicio().toString());
         horarioJson.put("fim", this.horario.getHoraFim().toString());
-        horarioJson.put("dataInicio", this.horario.getDataInicio().toString()); // Obter data de início
-        horarioJson.put("dataFim", this.horario.getDataFim().toString()); // Obter data de fim
+        horarioJson.put("dataInicio", this.horario.getDataInicio().toString());
+        horarioJson.put("dataFim", this.horario.getDataFim().toString());
         jsonObject.put("horario", horarioJson);
 
         // Adicionar tipo de aula
@@ -173,7 +167,7 @@ public class Aula {
         JSONArray alunosArray = new JSONArray();
         for (Aluno aluno : this.getInscricoes()) {
             //
-            alunosArray.put(aluno.toJSONObject()); // Supondo que Aluno também tem um método toJSONObject()
+            alunosArray.put(aluno.toJSONObject());
         }
         jsonObject.put("alunos", alunosArray);
 

@@ -17,9 +17,6 @@ public class Recepcionista extends Utilizador {
         //this.ginasio = Ginasio.getInstance();
     }
 
-    //TODO
-    // Verificar no código t0do a necessidade de utilização de objecto macro ginasio
-
     // Mét0do para consulta de aulas mediante a classe
     @Override
     public void consultaGeralAulas() {
@@ -384,7 +381,7 @@ public class Recepcionista extends Utilizador {
                 ((Aluno) aluno).setSubscricao(subs.get(escolha - 1));
 
                 // TODO
-                // verificar porque não apresenta a mensagem de sucesso na consola
+                //  verificar porque não apresenta a mensagem de sucesso na consola
 
                 logger.info("Subscrição alterada com sucesso para: %s".formatted(((Aluno) aluno).getSubscricao().getNome()));
                 ginasio.atualizarAlunos();
@@ -483,12 +480,12 @@ public class Recepcionista extends Utilizador {
     }
 
     /**
-     * Método para criar e adicionar um novo utilizador no sistema do ginásio.
-     * Este método realiza a validação dos dados de entrada do utilizador, incluindo nome, NIF, username e password,
+     * Mét0do para criar e adicionar um novo utilizador no sistema do ginásio.
+     * Este mét0do realiza a validação dos dados de entrada do utilizador, incluindo nome, NIF, username e password,
      * e permite selecionar o tipo de utilizador a ser criado: Aluno, Professor ou Recepcionista.
      * Após uma escolha válida, o utilizador é criado e adicionado ao sistema.
      * <p>
-     * O comportamento do método inclui:
+     * O comportamento do mét0do inclui:
      * - Validação do nome, garantindo que tem entre 3 a 15 caracteres e contém apenas letras válidas.
      * - Verificação do NIF, que deve ser um número inteiro com exatamente 9 dígitos.
      * - Validação do username e password.
@@ -968,10 +965,6 @@ public class Recepcionista extends Utilizador {
     // Designar uma regra que diz que as aulas devem começar às horas certas, 09h00, 13h00, etc
     // LocalTime horaFim = LocalTime.of(inicioAula,0).plusHours(1L); - O "L" representa long porque o plusHours é long.
 
-    //TODO
-    // DÚVIDA
-    // A mesma questão para os minutos do fim. Da forma como está implementado neste momento apenas assume aulas de 1h.
-
     // Mét0do complementar para criar horario (parâmetro de aula)
     public Horario criarHorario() {
         VerificadorInputs verificadorInputs = new VerificadorInputs();
@@ -1199,17 +1192,12 @@ public class Recepcionista extends Utilizador {
 
         // Listar e escolher o professor
         if (!professoresDisponiveis.isEmpty()) {
-
-            //TODO
-            // Verificar este compare!!
-            // Ordenar professores por nome de forma alfabética
             Collections.sort(professoresDisponiveis, new Comparator<Professor>() {
                 @Override
                 public int compare(Professor p1, Professor p2) {
                     return p1.getNome().compareTo(p2.getNome());
                 }
             });
-
             System.out.println("Professores disponíveis:");
             for (Professor professor : professoresDisponiveis) {
                 System.out.println("ID: " + professor.getId() + " - Nome: " + professor.getNome());

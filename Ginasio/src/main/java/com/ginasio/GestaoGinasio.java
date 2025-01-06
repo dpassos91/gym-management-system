@@ -13,11 +13,8 @@ import java.nio.file.Files;
 import java.util.*;
 
 public class GestaoGinasio {
-    //TODO
-    // corrigir nomes pra PT e usar ficheiros de properties
 
-    static final Logger logger =
-            LogManager.getLogger("LoggerGinasio");
+    static final Logger logger = LogManager.getLogger("LoggerGinasio");
 
     static final ConfigReader configReader = new ConfigReader();
 
@@ -270,8 +267,6 @@ public class GestaoGinasio {
         System.out.print("Password: ");
         password = verificadorInputs.verificaInputString();
 
-        // TODO REFAZER O MENU
-
         Utilizador utilizador = utilizadores.get(username);
         String passwordDesencriptada = "";
         try {
@@ -367,8 +362,7 @@ public class GestaoGinasio {
         //gravaSalvaguardaTxt();
     }
 
-    //TODO
-    // Encriptação?
+    // Mét0do que grava uma lista de utilizadores desencriptada em formato JSON num ficheiro de texto como backup
     private void gravaSalvaguardaTxt() {
         JSONArray jsonArray = new JSONArray();
 

@@ -25,8 +25,6 @@ public class Aluno extends Utilizador {
     @Getter
     private List<Aula> aulas = new ArrayList<>();
 
-    //TODO
-    // Alterar o construtor
     public Aluno(JSONObject jsonObject, Subscricao subscricao) {
         super(jsonObject);
         this.subscricao = subscricao;
@@ -501,8 +499,7 @@ public class Aluno extends Utilizador {
         System.out.println("Inscrição na aula de " + aula.getTipoAula().getNomeAula() + " cancelada com sucesso!");
     }
 
-    //TODO
-    // O que é que isto faz?
+    // Mét0do que cria um objeto JSON para um novo aluno, caso o utilizador atual seja rececionista
     public static JSONObject criarAluno(String username, String password, String nome, int NIF) {
         if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
             throw new RuntimeException("Querias batatinhas com enguias! :)");
@@ -517,18 +514,16 @@ public class Aluno extends Utilizador {
         }
     }
 
+    // Mét0do que converte os dados do utilizador para um objeto JSON, incluindo a subscrição associada
     public JSONObject toJSONObject() {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("id", this.getId());
         jsonObject.put("username", this.getUsername());
-        jsonObject.put("password", this.getPassword()); // Se necessário
+        jsonObject.put("password", this.getPassword());
         jsonObject.put("nome", this.getNome());
         jsonObject.put("tipo", this.getTipo());
         jsonObject.put("NIF", this.getNIF());
         jsonObject.put("subscricao", this.getSubscricao().toJSONObject());
-
-        // Adicione outros atributos conforme necessário
-
         return jsonObject;
     }
 }

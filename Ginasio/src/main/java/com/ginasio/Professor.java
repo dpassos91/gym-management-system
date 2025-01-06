@@ -9,10 +9,6 @@ import java.util.List;
 public class Professor extends Utilizador {
     double salarioBase;
 
-    //TODO
-    // USAR BIGDECIMAL em vez de double, permite usar com exatidão duas casas decimais
-    //double premio = nº de alunos * 0.50;
-
     public Professor(JSONObject jsonObject) {
         super(jsonObject);
         this.salarioBase = 2400d;
@@ -91,7 +87,7 @@ public class Professor extends Utilizador {
             }
         }
     }
-//TODO
+
     // Mét0do de menu para gestão de conta
     protected void menuProfessorGestaoConta() {
         System.out.println("GESTÃO DE CONTA");

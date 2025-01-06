@@ -24,7 +24,7 @@ public class ConfigReader {
 
     public String getProperty(String key) {
         ConfigReader configReader = new ConfigReader();
-        Properties properties = configReader.initProp();    // Reading from config properties file
+        Properties properties = configReader.initProp();
         return properties.getProperty(key);
     }
 }

@@ -2,6 +2,8 @@ package com.ginasio;
 
 //TODO
 // Lombok?
+import lombok.Getter;
+import lombok.Setter;
 import org.json.JSONObject;
 
 import java.util.LinkedHashMap;
@@ -10,10 +12,16 @@ import java.util.Objects;
 
 public class Subscricao {
 
+    // LEG
+    @Setter
+    @Getter
     private String nome;
+    // LEG
+    @Getter
     private double custoMensal;
+    // leg
+    @Getter
     private int limiteAulas;
-    protected double custo;
 
     //TODO
     // Porque temos dois construtores?
@@ -27,30 +35,6 @@ public class Subscricao {
         this.nome = jsonObject.getString("nome");
         this.custoMensal = jsonObject.getDouble("custoMensal");
         this.limiteAulas = jsonObject.getInt("limiteAulas");
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public double getCustoMensal() {
-        return custoMensal;
-    }
-
-    public void setCustoMensal(double custoMensal) {
-        this.custoMensal = custoMensal;
-    }
-
-    public int getLimiteAulas() {
-        return limiteAulas;
-    }
-
-    public void setLimiteAulas(int limiteAulas) {
-        this.limiteAulas = limiteAulas;
     }
 
     // Mét0do equals para verificação da subscrição de alunos

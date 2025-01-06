@@ -1,5 +1,7 @@
 package com.ginasio;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.json.JSONObject;
 
 import java.time.DayOfWeek;
@@ -10,11 +12,29 @@ import java.time.LocalTime;
 // Lombok para getters e setters?
 
 public class Horario {
+    // LEGENDA
+    @Getter
+    @Setter
     private DayOfWeek diaSemana;
+    // LGENDA
+    @Getter
+    @Setter
     private LocalTime horaInicio;
+    // LEGENDA
+    @Getter
+    @Setter
     private LocalTime horaFim;
+    // LEGENDA
+    @Getter
+    @Setter
     private LocalDate dataInicio;
+    // LEGENDA
+    @Getter
+    @Setter
     private LocalDate dataFim;
+
+    //TODO
+    // Porque temos dois construtores?
 
     public Horario(DayOfWeek diaSemana, LocalTime horaInicio, LocalTime horaFim, LocalDate dataInicio, LocalDate dataFim) {
         this.diaSemana = diaSemana;
@@ -37,7 +57,7 @@ public class Horario {
         this.dataFim = LocalDate.of(Integer.parseInt(dataFim.substring(0, 4)), Integer.parseInt(dataFim.substring(5, 7)), Integer.parseInt(dataFim.substring(8, 10)));
     }
 
-    public DayOfWeek getDiaSemana() {
+    /*public DayOfWeek getDiaSemana() {
         return diaSemana;
     }
 
@@ -75,7 +95,7 @@ public class Horario {
 
     public void setDataFim(LocalDate dataFim) {
         this.dataFim = dataFim;
-    }
+    }*/
 
     // Mét0do para formatar o dia da semana com upper case nas duas palavras ("Segunda-Feira", ...)
     public static String formatarDiaSemana(String dia) {
@@ -97,8 +117,7 @@ public class Horario {
         return !this.horaFim.isBefore(outro.horaInicio) && !this.horaInicio.isAfter(outro.horaFim);
     }
 
-    //TODO
-    // Porque precisamos disto aqui?
+    // Mét0do que devolve a representação em string do horário, incluindo dia da semana, horas e datas de início e fim
     @Override
     public String toString() {
         return "Horario{" +
