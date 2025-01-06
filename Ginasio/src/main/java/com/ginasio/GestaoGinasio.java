@@ -308,6 +308,9 @@ public class GestaoGinasio {
             System.out.print("Credenciais inválidas. Deseja tentar novamente? (sim/não): ");
             String resposta = verificadorInputs.verificaInputString().toLowerCase();
 
+            //TODO
+            // Colocar como no resto do programa com escolha e de 1 e 2
+
             while (!resposta.equals("não") && !resposta.equals("sim")) {
                 System.out.print("Resposta inválida. Por favor, responda com 'sim' ou 'não': ");
                 resposta = verificadorInputs.verificaInputString().toLowerCase();
