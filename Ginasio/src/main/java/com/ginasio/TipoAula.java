@@ -1,11 +1,17 @@
 package com.ginasio;
-//TODO
-// Lombok?
+
+import lombok.Getter;
 import org.json.JSONObject;
 
 public class TipoAula {
+    // Getter para nome do Tipo de Aula
+    @Getter
     public String nome;
+    // Getter para descrição da aula
+    @Getter
     public String descricao;
+    // Getter para o nível de intensidade
+    @Getter
     public String intensidade;
 
     public TipoAula(String nome, String descricao, String intensidade) {
@@ -21,18 +27,6 @@ public class TipoAula {
         this.nome = jsonObject.optString("nome");
         this.descricao = jsonObject.getString("descricao");
         this.intensidade = jsonObject.getString("intensidade");
-    }
-
-    public String getNomeAula() {
-        return nome;
-    }
-
-    public String getDescricaoAula() {
-        return descricao;
-    }
-
-    public String getIntensidadeAula() {
-        return intensidade;
     }
 
     // Mét0do que que retorna uma representação em String de TipoAula

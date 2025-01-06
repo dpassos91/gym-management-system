@@ -1,7 +1,5 @@
 package com.ginasio;
 
-//TODO
-// Lombok?
 import lombok.Getter;
 import lombok.Setter;
 import org.json.JSONObject;
@@ -12,14 +10,14 @@ import java.util.Objects;
 
 public class Subscricao {
 
-    // LEG
+    // Getter e Setter para nome
     @Setter
     @Getter
     private String nome;
-    // LEG
+    // Getter para custo mensal
     @Getter
     private double custoMensal;
-    // leg
+    // Getter para o limite de aulas
     @Getter
     private int limiteAulas;
 
