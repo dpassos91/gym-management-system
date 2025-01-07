@@ -10,6 +10,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.temporal.TemporalAdjusters;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import static com.ginasio.GestaoGinasio.logger;
 
@@ -194,26 +195,27 @@ public abstract class Utilizador {
         VerificadorInputs verificador = new VerificadorInputs();
         String ID = verificador.verificaInputString();
 
-        boolean aulaEncontrada = false;
-        Aula aulaSelecionada = null;
-        for (Aula aula : aulas) {
-            if (aula.getIDAula().equals(ID)) {
-                if ((aula.getLimiteParticipantes() - aula.getAlunosInscritos().size()) > 0) {
-                    aulaEncontrada = true;
-                    aulaSelecionada = aula;
-                    break;
-                } else {
-                    System.out.println("Aula cheia. Por favor, escolha outra aula!");
-                    break;
-                }
-            }
+        // AtomicBoolean para podermos aceder à variável dentro da função lambda
+        AtomicBoolean aulaEncontrada = new AtomicBoolean(false);
+
+        Aula aulaSelecionada = aulas.stream()
+                .filter(aula -> {
+                    boolean encontrado = aula.getIDAula().equals(ID);
+                    if (encontrado) {
+                        aulaEncontrada.set(true); // Define como true se a aula foi encontrada
+                    }
+                    return encontrado; // Retorna verdadeiro se a aula corresponde ao ID
+                })
+                .findFirst() // Obtém a primeira aula que corresponde ao filtro
+                .orElse(null); // Retorna null se nenhuma aula for encontrada
+
+        if (aulaEncontrada.get()) {
+            System.out.println("Aula encontrada: " + Objects.requireNonNull(aulaSelecionada).aulaDetalhes());
+        } else {
+            System.out.println("Aula não encontrada!");
         }
 
-        if (!aulaEncontrada && aulaSelecionada == null) {
-            System.out.println("ID de aula não encontrado. Por favor, escolha outra aula!");
-        }
-
-        if (aulaEncontrada) {
+        if (aulaEncontrada.get()) {
             System.out.println();
             System.out.println("Aula escolhida");
             System.out.println(aulaSelecionada.aulaDetalhes());
@@ -242,12 +244,11 @@ public abstract class Utilizador {
 
             if (this instanceof Aluno) {
                 inscricaoAula(aulaSelecionada, (Aluno) this);
-                ((Aluno) this).adicionarAula(aulaSelecionada);
             } else if (this instanceof Recepcionista) {
                 Aluno alunoSelecionado = ((Recepcionista) this).selecionarAluno();
                 if (alunoSelecionado != null) {
                     inscricaoAula(aulaSelecionada, alunoSelecionado);
-                    alunoSelecionado.adicionarAula(aulaSelecionada);
+                    //alunoSelecionado.adicionarAula(aulaSelecionada);
                 }
             }
         }
@@ -330,7 +331,7 @@ public abstract class Utilizador {
         LocalDate inicioDaSemana = dataReferencia.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
         LocalDate fimDaSemana = dataReferencia.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
 
-        long longretornado = aluno.aulasInscritas.stream()
+        long longretornado = aluno.getAulas().stream()
                 .filter(aula -> {
                     DayOfWeek diaAula = aula.getHorario().getDiaSemana();
                     LocalDate dataDaAula = converterDayOfWeekParaLocalDate(diaAula, dataReferencia);
@@ -350,7 +351,7 @@ public abstract class Utilizador {
     // Mét0do para verificar se é possível a inscrição na aula com base no conflito de horários
     protected boolean verificadorInscricao(Aula novaAula, Aluno aluno) {
         // Verifica se o aluno já está inscrito nalguma aula que gere conflitos de horário
-        for (Aula aulaInscrita : aluno.aulasInscritas) {
+        for (Aula aulaInscrita : aluno.getAulas()) {
             if (aulaInscrita.getHorario().conflitoHorarios(novaAula.getHorario())) {
                 System.out.println();
                 System.out.println("Não é possível a inscrição na aula: " + novaAula.getTipoAula().getNome() +
