@@ -247,6 +247,7 @@ public abstract class Utilizador {
                 Aluno alunoSelecionado = ((Recepcionista) this).selecionarAluno();
                 if (alunoSelecionado != null) {
                     inscricaoAula(aulaSelecionada, alunoSelecionado);
+                    alunoSelecionado.adicionarAula(aulaSelecionada);
                 }
             }
         }

@@ -213,7 +213,6 @@ public class Aluno extends Utilizador {
     // Mét0do para agendar sessões de aula
     /*protected void agendarSessaoAula() {*/
 
-
     // Mét0do para gerir as inscrições numa aula
     // Mostra as aulas inscritas do aluno e caso nao esteja inscrito a nenhuma permite a inscrição
     public void gerirInscricoesAula() {
@@ -294,7 +293,7 @@ public class Aluno extends Utilizador {
 
     // Mét0do para retornar as aulas que o aluno está inscrito
     protected Set<Aula> getAulasInscritas() {
-        return aulasInscritas;
+        return this.aulasInscritas;
     }
 
     // Mét0do que remove as aulas dos arraylists de aulas inscritas (Aluno) e alunos inscritos(Aula)
