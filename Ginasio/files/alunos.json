@@ -14,9 +14,9 @@
     },
     {
         "subscricao": {
-            "limiteAulas": -1,
-            "nome": "Livre Trânsito",
-            "custoMensal": 69
+            "limiteAulas": 2,
+            "nome": "Regular",
+            "custoMensal": 59.9
         },
         "password": "5k4DanrHrvUHdlfTFtqiiemd61g0rNw6Wu2sXaMGoQ==",
         "tipo": "aluno",
@@ -42,7 +42,7 @@
         "subscricao": {
             "limiteAulas": 2,
             "nome": "Regular",
-            "custoMensal": 59
+            "custoMensal": 59.9
         },
         "password": "DY0mmZYgGWpGOTjOhMtHO6PR/Bv4PzC0/YcZvKdUvQ==",
         "tipo": "aluno",
@@ -55,7 +55,7 @@
         "subscricao": {
             "limiteAulas": 2,
             "nome": "Regular",
-            "custoMensal": 59
+            "custoMensal": 59.9
         },
         "password": "11z8Y0XDu1CqEdf7WOI0hoIT5E7gVg/vY8zWuwqJ8g==",
         "tipo": "aluno",
@@ -68,7 +68,7 @@
         "subscricao": {
             "limiteAulas": 2,
             "nome": "Regular",
-            "custoMensal": 59
+            "custoMensal": 59.9
         },
         "password": "6h7ea+bRv+xRlHYTe7ppL0+c8ULXTh2/itLhikuToA==",
         "tipo": "aluno",

@@ -261,10 +261,10 @@
                 "nome": "Livre Trânsito",
                 "custoMensal": 69
             },
-            "password": "5k4DanrHrvUHdlfTFtqiiemd61g0rNw6Wu2sXaMGoQ==",
+            "password": "Teste1",
             "tipo": "aluno",
-            "nome": "Camilo",
-            "NIF": 23456,
+            "nome": "teste",
+            "NIF": 123456789,
             "id": "A001",
             "username": "camilo"
         }],
