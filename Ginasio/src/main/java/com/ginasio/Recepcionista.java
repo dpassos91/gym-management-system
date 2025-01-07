@@ -62,7 +62,7 @@ public class Recepcionista extends Utilizador {
                 }
                 case 2 -> {
                     GestaoGinasio.clearScreen();
-                    menuRecepcionistaMenuGestaoAulas();
+                    menuGestaoAulas();
                 }
                 case 3 -> {
                     GestaoGinasio.clearScreen();
@@ -812,12 +812,12 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do Menu de Gestão de Aulas
-    public void menuRecepcionistaMenuGestaoAulas() {
+    public void menuGestaoAulas() {
         System.out.println("O que deseja fazer?");
         System.out.println("1. Gerir Aulas");
-        System.out.println("2. Gerir Presenças"); // Mét0do para marcar presenças, tem que aceder aos arrays de alunos inscritos em cada aulas
-        System.out.println("3. Consulta Geral de Aulas"); // Mét0do para consultar todas as aulas, professores associados e alunos inscritos
-        System.out.println("4. Agendar Sessões de Aulas"); // Mét0do para agendar aulas para alunos, tem que saber qual o aluno (talvez pesquisar pelo nome exibir ID e usar o ID para marcar a aula
+        System.out.println("2. Gerir Presenças");
+        System.out.println("3. Consulta Geral de Aulas");
+        System.out.println("4. Agendar Sessões de Aulas");
         System.out.println("5. Voltar atrás");
         System.out.print("Escolha uma opção: ");
 
@@ -838,7 +838,7 @@ public class Recepcionista extends Utilizador {
             }
             case 4 -> {
                 GestaoGinasio.clearScreen();
-                System.out.println("Agendamento de sessões em manutenção");
+                agendar();
             }
             case 5 -> {
                 GestaoGinasio.clearScreen();
@@ -868,7 +868,7 @@ public class Recepcionista extends Utilizador {
                 break;
             case 3:
                 GestaoGinasio.clearScreen();
-                menuRecepcionistaMenuGestaoAulas();
+                menuGestaoAulas();
                 break;
         }
     }
@@ -1260,6 +1260,23 @@ public class Recepcionista extends Utilizador {
                     System.out.println("ID de aula inválido. Por favor, tente novamente.");
                 }
             }
+        }
+    }
+
+    // Mét0d0 para selecionar aluno
+    protected Aluno selecionarAluno() {
+        System.out.println("== Selecionar Aluno ==");
+        System.out.print("Digite o ID do aluno: ");
+        String idAluno = new VerificadorInputs().verificaInputString();
+
+        Utilizador utilizador = Ginasio.getInstance().utilizadores.get(idAluno);
+        if (utilizador instanceof Aluno) {
+            Aluno aluno = (Aluno) utilizador;
+            System.out.println("Aluno selecionado: " + aluno.getNome());
+            return aluno;
+        } else {
+            System.out.println("Aluno não encontrado ou ID não corresponde a um aluno. Por favor, tente novamente.");
+            return null;
         }
     }
 
