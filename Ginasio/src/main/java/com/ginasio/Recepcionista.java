@@ -27,7 +27,6 @@ public class Recepcionista extends Utilizador {
         for (Aula aula : aulas) {
             System.out.println(aula.aulaDetalhes());
             System.out.print("Alunos Inscritos: ");
-//            System.out.println();
             for (Aluno aluno : aula.getInscricoes()) {
                 System.out.print(aluno.getNome() + ", ");
             }
@@ -704,7 +703,7 @@ public class Recepcionista extends Utilizador {
         // Imprimir total de professores
         System.out.println("Total de professores: " + utilizadores.values().stream()
                 .filter(u -> u instanceof Professor)
-                .count() + "\n\n");
+                .count());
     }
 
     // Mét0do para listar todos os Recepcionistas
@@ -741,7 +740,7 @@ public class Recepcionista extends Utilizador {
         // Imprimir total de recepcionistas
         System.out.println("Total de recepcionistas: " + utilizadores.values().stream()
                 .filter(u -> u instanceof Recepcionista)
-                .count() + "\n\n");
+                .count());
     }
 
     // Mét0d0 para alterar password de outros utilizadores
@@ -843,6 +842,7 @@ public class Recepcionista extends Utilizador {
         System.out.println("3. Consulta Geral de Aulas");
         System.out.println("4. Agendar Sessões de Aulas");
         System.out.println("5. Voltar atrás");
+        System.out.println();
         System.out.print("Escolha uma opção: ");
 
         int opcao = leOpcao(5);
@@ -877,6 +877,7 @@ public class Recepcionista extends Utilizador {
         System.out.println("1. Criar aula");
         System.out.println("2. Cancelar aula");
         System.out.println("3. Voltar atrás");
+        System.out.println();
         System.out.print("Escolha uma opção: ");
 
         int opcao = leOpcao(3);
@@ -1292,7 +1293,8 @@ public class Recepcionista extends Utilizador {
         // Debug: listar todos os IDs disponíveis
         System.out.println("IDs disponíveis: " + Ginasio.getInstance().utilizadores.keySet());
 
-        System.out.println("== Selecionar Aluno ==");
+        System.out.println("Selecionar Aluno");
+        System.out.println();
         System.out.print("Digite o username do aluno: ");
         String username = new VerificadorInputs().verificaInputString();
 

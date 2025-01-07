@@ -36,8 +36,6 @@ public abstract class Utilizador {
     // Getter para NIF
     @Getter
     private int NIF;
-    // Armazena a coleção de aulas a que o aluno está inscrito
-    protected Set<Aula> aulasInscritas;
 
     public Utilizador(JSONObject jsonObject) {
         this.username = jsonObject.getString("username");
@@ -47,7 +45,6 @@ public abstract class Utilizador {
         this.NIF = jsonObject.getInt("NIF");
         // Gera um ID para o utilizador, quando é novo. Se não for novo, lê o "id" dos ficheiros json.
         this.id = (jsonObject.has("id") && !jsonObject.isNull("id")) ? jsonObject.getString("id") : gerarID();
-        this.aulasInscritas = new HashSet<>();
     }
 
     // Mét0do que gera um ID único baseado no tipo de classe
@@ -151,15 +148,22 @@ public abstract class Utilizador {
 
     // Mét0do para agendar aula
     protected void agendarAula() {
-        System.out.println("== Agendar Sessões de Aulas ==");
-        System.out.println();
-        System.out.println("== Aulas disponíveis ==");
+        System.out.println("Aulas disponíveis");
         System.out.println();
         List<Aula> aulas = Ginasio.getInstance().getAulas();
         for (Aula aula : aulas) {
             if ((aula.getLimiteParticipantes() - aula.getAlunosInscritos().size()) > 0) {
+                if (this instanceof Aluno) {
                 System.out.println(aula.aulaDetalhes());
                 System.out.println();
+            } if (this instanceof Recepcionista) {
+                System.out.println(aula.aulaDetalhes());
+                    System.out.print("Alunos Inscritos: ");
+                    for (Aluno aluno : aula.getInscricoes()) {
+                        System.out.print(aluno.getNome() + ", ");
+                    }
+                    System.out.println("\n");  // Nova linha após listar alunos
+                }
             }
         }
         System.out.println();
@@ -210,6 +214,7 @@ public abstract class Utilizador {
         }
 
         if (aulaEncontrada) {
+            System.out.println();
             System.out.println("Aula escolhida");
             System.out.println(aulaSelecionada.aulaDetalhes());
             System.out.println();
@@ -237,6 +242,7 @@ public abstract class Utilizador {
 
             if (this instanceof Aluno) {
                 inscricaoAula(aulaSelecionada, (Aluno) this);
+                ((Aluno) this).adicionarAula(aulaSelecionada);
             } else if (this instanceof Recepcionista) {
                 Aluno alunoSelecionado = ((Recepcionista) this).selecionarAluno();
                 if (alunoSelecionado != null) {
@@ -252,7 +258,7 @@ public abstract class Utilizador {
         boolean inscricaoValida = verificadorInscricao(aula, aluno);
 
         if (subscricaoValida && inscricaoValida) {
-            adicionarAula(aula, aluno);  // Adiciona a aula à lista de aulas inscritas do aluno
+            aluno.adicionarAula(aula);  // Adiciona a aula à lista de aulas inscritas do aluno
             aula.inscreverAluno(aluno);  // Inscreve o aluno na lista de alunos inscritos da aula
             System.out.println("Inscrição realizada com sucesso na aula: " + aula.getIDAula() +
                     " | " + aula.getTipoAula().getNome() + ".");
@@ -295,7 +301,7 @@ public abstract class Utilizador {
 
             // Regular
             if ("Regular".equals(subscricaoDoAluno.getNome())) {
-                if (contarAulasInscritasNaSemana(dataAula) < 2) {
+                if (contarAulasInscritasNaSemana(dataAula, aluno) < 2) {
                     return true;
                 } else {
                     System.out.println("Já atingiu o limite de duas aulas nesta semana.");
@@ -318,15 +324,12 @@ public abstract class Utilizador {
     }
 
     // Mét0do para contar numero de aulas inscritas por semana
-    protected int contarAulasInscritasNaSemana(LocalDate dataReferencia) {
-        if (this.aulasInscritas == null || this.aulasInscritas.isEmpty()) {
-            return 0;
-        }
+    protected int contarAulasInscritasNaSemana(LocalDate dataReferencia, Aluno aluno) {
 
         LocalDate inicioDaSemana = dataReferencia.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
         LocalDate fimDaSemana = dataReferencia.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
 
-        long longretornado = this.aulasInscritas.stream()
+        long longretornado = aluno.aulasInscritas.stream()
                 .filter(aula -> {
                     DayOfWeek diaAula = aula.getHorario().getDiaSemana();
                     LocalDate dataDaAula = converterDayOfWeekParaLocalDate(diaAula, dataReferencia);
@@ -348,22 +351,15 @@ public abstract class Utilizador {
         // Verifica se o aluno já está inscrito nalguma aula que gere conflitos de horário
         for (Aula aulaInscrita : aluno.aulasInscritas) {
             if (aulaInscrita.getHorario().conflitoHorarios(novaAula.getHorario())) {
-                System.out.println("Não é possível se inscrever na aula: " + novaAula.getTipoAula().getNome() +
-                        " devido a um conflito de horário com a aula: " + aulaInscrita.getTipoAula().getNome());
+                System.out.println();
+                System.out.println("Não é possível a inscrição na aula: " + novaAula.getTipoAula().getNome() +
+                        " | ID: " + novaAula.getIDAula() +
+                        " --> Conflito de horário com a aula: " + aulaInscrita.getTipoAula().getNome() +
+                 " | ID: " + aulaInscrita.getIDAula());
                 return false; // Há um conflito de horário
             }
         }
         return true;
-    }
-
-    // Mét0do para retornar as aulas que o aluno está inscrito
-    protected Set<Aula> getAulasInscritas(Aluno aluno) {
-        return aluno.aulasInscritas;
-    }
-
-    // Mét0do para adicionar uma aula à lista de aulas a que um aluno está inscrito
-    protected void adicionarAula(Aula aula, Aluno aluno) {
-        aluno.getAulasInscritas(aluno).add(aula); // Adiciona a aula ao conjunto de aulas inscritas
     }
 
     // Mét0do que verifica permissões e direciona para marcação de presença
