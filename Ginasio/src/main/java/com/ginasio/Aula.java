@@ -6,9 +6,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.time.format.TextStyle;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 import static com.ginasio.Horario.formatarDiaSemana;
 
@@ -34,6 +32,10 @@ public class Aula {
     // Getter para alunos inscritos
     @Getter
     protected final ArrayList<Aluno> alunosInscritos = new ArrayList<>();
+
+    // Getter para mapa de presenças
+    @Getter
+    private final Map<Aluno, Boolean> presencas = new HashMap<>();
 
     public Aula(JSONObject jsonObject) {
         this.limiteParticipantes = jsonObject.getInt("capacidade");
@@ -72,6 +74,20 @@ public class Aula {
                     }
                 } else {
                     throw new RuntimeException("Tipo não previsto");
+                }
+            }
+        }
+        if (jsonObject.has("presencas")) {
+            JSONArray presencasArray = jsonObject.getJSONArray("presencas");
+            for (int i = 0; i < presencasArray.length(); i++) {
+                JSONObject presencaJson = presencasArray.getJSONObject(i);
+                String alunoId = presencaJson.getString("alunoId");
+                boolean presente = presencaJson.getBoolean("presente");
+                for (Aluno aluno : alunosInscritos) {
+                    if (aluno.getId().equals(alunoId)) {
+                        presencas.put(aluno, presente);
+                        break;
+                    }
                 }
             }
         }
@@ -129,6 +145,21 @@ public class Aula {
                 this.getTipoAula().getIntensidade());
     }
 
+    // Mét0do que regista a presença de um aluno específico numa aula
+    public void marcarPresenca(Aluno aluno, boolean presente) {
+        if (alunosInscritos.contains(aluno)) {
+            presencas.put(aluno, presente);
+            System.out.println("Presença de " + aluno.getNome() + " registrada com sucesso.");
+        } else {
+            System.out.println("Erro: " + aluno.getNome() + " não está inscrito nesta aula.");
+        }
+    }
+
+    // Mét0do que verifica se um aluno específico está presente numa aula
+    public boolean verificarPresenca(Aluno aluno) {
+        return presencas.getOrDefault(aluno, false);
+    }
+
     // Mét0do que converte dados para JSONObject
     public JSONObject toJSONObject() {
         JSONObject jsonObject = new JSONObject();
@@ -160,6 +191,15 @@ public class Aula {
             alunosArray.put(aluno.toJSONObject());
         }
         jsonObject.put("alunos", alunosArray);
+
+        JSONArray presencasArray = new JSONArray();
+        for (Map.Entry<Aluno, Boolean> entry : presencas.entrySet()) {
+            JSONObject presencaJson = new JSONObject();
+            presencaJson.put("alunoId", entry.getKey().getId());
+            presencaJson.put("presente", entry.getValue());
+            presencasArray.put(presencaJson);
+        }
+        jsonObject.put("presencas", presencasArray);
 
         return jsonObject;
     }

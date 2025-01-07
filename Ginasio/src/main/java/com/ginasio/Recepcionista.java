@@ -830,7 +830,7 @@ public class Recepcionista extends Utilizador {
             }
             case 2 -> {
                 GestaoGinasio.clearScreen();
-                System.out.println("Gestão de presenças em manutenção");
+                presencas();
             }
             case 3 -> {
                 GestaoGinasio.clearScreen();
@@ -1261,10 +1261,6 @@ public class Recepcionista extends Utilizador {
                 }
             }
         }
-    }
-
-    // Mét0do para marcar presenças na aula
-    public void marcarPresencas() {
     }
 
     // toJSONObject para gravação em ficheiro

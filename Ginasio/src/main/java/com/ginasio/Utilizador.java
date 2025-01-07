@@ -4,10 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.json.JSONObject;
 
-import java.util.HashMap;
-import java.util.InputMismatchException;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
 
 import static com.ginasio.GestaoGinasio.logger;
 
@@ -132,6 +129,90 @@ public abstract class Utilizador {
         } catch (Exception e) {
             logger.error("Erro ao ler da consola", e);
             throw new RuntimeException("Erro ao tentar alterar a password.", e);
+        }
+    }
+
+    // Mét0do que verifica permissões e direciona para marcação de presença
+    public void presencas() {
+        if (this instanceof Professor || this instanceof Recepcionista) {
+            marcarPresencas();
+        } else {
+            System.out.println("Este utilizador não tem permissão para marcar presenças.");
+        }
+    }
+
+    // Mét0do que gere o processo de marcação de presenças numa aula específica
+    public void marcarPresencas() {
+        consultaGeralAulas();
+        System.out.print("Digite o ID da aula que deseja marcar presenças: ");
+        String ID = new VerificadorInputs().verificaInputString();
+
+        // Verificação de ID de aula fornecido existe
+        List<Aula> aulas = Ginasio.getInstance().getAulas();
+        boolean aulaEncontrada = false;
+        Aula aulaSelecionada = null;
+
+        for (Aula aula : aulas) {
+            if (aula.getIDAula().equals(ID)) {
+                aulaEncontrada = true;
+                aulaSelecionada = aula;
+                break;
+            }
+        }
+
+        // Caso não encontre o ID da aula fornecido
+        if (!aulaEncontrada) {
+            System.out.println("ID de aula não encontrado. Por favor, escolha outra aula!");
+        }
+
+        // Caso encontre o ID da aula fornecido
+        if (aulaEncontrada) {
+            System.out.println("Aula escolhida");
+            System.out.println(aulaSelecionada.aulaDetalhes());
+            System.out.println();
+            System.out.println("Confirma que pretende marcar presenças nesta aula de " + aulaSelecionada.getTipoAula().getNome() + "?");
+            System.out.println("1. Sim");
+            System.out.println("2. Não");
+            System.out.print("Escolha uma opção: ");
+
+            int opcao = leOpcao(2);
+
+            if (opcao == 2) {
+                if (this instanceof Recepcionista) {
+                    ((Recepcionista) this).menuRecepcionista();
+                } else if (this instanceof Professor) {
+                    ((Professor) this).menuProfessor();
+                }
+                return;
+            }
+
+            // Mét0do para marcar presença numa aula
+            List<Aluno> alunosInscritos = aulaSelecionada.getAlunosInscritos();
+
+            if (alunosInscritos.isEmpty()) {
+                System.out.println("Não há alunos inscritos nesta aula.");
+                return;
+            }
+
+            System.out.println();
+            System.out.println("Lista de alunos inscritos:");
+            for (Aluno aluno : alunosInscritos) {
+                System.out.println("Aluno: " + aluno.getNome() + " | ID: " + aluno.getId());
+                System.out.println("O aluno está presente?");
+                System.out.println("1. Sim");
+                System.out.println("2. Não");
+                System.out.print("Escolha uma opção: ");
+
+                int opcaoPresenca = leOpcao(2);
+
+                boolean presente = (opcaoPresenca == 1);
+                aulaSelecionada.marcarPresenca(aluno, presente);
+
+                System.out.println(aluno.getNome() + " marcado como " + (presente ? "presente" : "ausente"));
+                System.out.println();
+            }
+
+            System.out.println("Presenças marcadas com sucesso!");
         }
     }
 

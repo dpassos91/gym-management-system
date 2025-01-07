@@ -69,46 +69,6 @@ public class Horario {
         return new JSONObject(map);
     }
 
-    /*public DayOfWeek getDiaSemana() {
-        return diaSemana;
-    }
-
-    public LocalTime getHoraInicio() {
-        return horaInicio;
-    }
-
-    public LocalTime getHoraFim() {
-        return horaFim;
-    }
-
-    public LocalDate getDataInicio() {
-        return dataInicio;
-    }
-
-    public LocalDate getDataFim() {
-        return dataFim;
-    }
-
-    public void setDiaSemana(DayOfWeek diaSemana) {
-        this.diaSemana = diaSemana;
-    }
-
-    public void setHoraInicio(LocalTime horaInicio) {
-        this.horaInicio = horaInicio;
-    }
-
-    public void setHoraFim(LocalTime horaFim) {
-        this.horaFim = horaFim;
-    }
-
-    public void setDataInicio(LocalDate dataInicio) {
-        this.dataInicio = dataInicio;
-    }
-
-    public void setDataFim(LocalDate dataFim) {
-        this.dataFim = dataFim;
-    }*/
-
     // Mét0do para formatar o dia da semana com upper case nas duas palavras ("Segunda-Feira", ...)
     public static String formatarDiaSemana(String dia) {
         String[] palavras = dia.split("-"); // Divide o nome em palavras, assumindo que podem usar hífen no futuro
