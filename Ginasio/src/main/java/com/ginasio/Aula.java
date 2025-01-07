@@ -106,11 +106,12 @@ public class Aula {
 
     // Mét0do seguro para acesso à lista de alunos inscritos (apenas por Recepcionista e Professor)
     public List<Aluno> getInscricoes() {
-        Utilizador utilizador = Ginasio.getInstance().getUtilizadorActual();
-        if (utilizador instanceof Recepcionista || utilizador instanceof Professor) {
-            return new ArrayList<>(alunosInscritos); // Retorna uma cópia para proteger a lista original
-        }
-        return new ArrayList<>();
+//        Utilizador utilizador = Ginasio.getInstance().getUtilizadorActual();
+//        if (utilizador instanceof Recepcionista || utilizador instanceof Professor) {
+//            return new ArrayList<>(alunosInscritos); // Retorna uma cópia para proteger a lista original
+//        }
+//        return new ArrayList<>();
+        return new ArrayList<>(alunosInscritos); // Retorna uma cópia para proteger a lista original
     }
 
     // Mét0do para inscrever um aluno

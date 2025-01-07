@@ -4,11 +4,6 @@ import lombok.Getter;
 import lombok.Setter;
 import org.json.JSONObject;
 
-import java.math.BigDecimal;
-import java.time.DayOfWeek;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.time.temporal.TemporalAdjusters;
 import java.util.*;
 
 public class Aluno extends Utilizador {
@@ -22,13 +17,9 @@ public class Aluno extends Utilizador {
     @Getter
     private List<Aula> aulas = new ArrayList<>();
 
-    // Armazena a coleção de aulas a que o aluno está inscrito
-    protected Set<Aula> aulasInscritas;
-
     public Aluno(JSONObject jsonObject, Subscricao subscricao) {
         super(jsonObject);
         this.subscricao = subscricao;
-        this.aulasInscritas = new HashSet<>();
     }
 
     // Mét0do para consulta Geral de Aulas do ponto de vista do Aluno
@@ -144,7 +135,7 @@ public class Aluno extends Utilizador {
         }
 
         ArrayList<Subscricao> subs = Ginasio.getInstance().getSubs();
-        int opcao2 = 0;
+        int opcao2;
         Subscricao escolha;
 
         do {
@@ -217,10 +208,10 @@ public class Aluno extends Utilizador {
     // Mostra as aulas inscritas do aluno e caso nao esteja inscrito a nenhuma permite a inscrição
     public void gerirInscricoesAula() {
         System.out.println("Aulas em que está inscrito");
-        System.out.println("Total de aulas inscritas: " + getAulasInscritas().size());
+        System.out.println("Total de aulas inscritas: " + getAulas().size());
         System.out.println();
 
-        if (getAulasInscritas().isEmpty()) {
+        if (getAulas().isEmpty()) {
             System.out.println("Ainda não está inscrito em nenhuma aula!");
             System.out.println("Está uma boa hora para se inscrever :)");
             System.out.println();
@@ -245,9 +236,9 @@ public class Aluno extends Utilizador {
 
     // Mét0do caso o aluno esteja inscrito a uma ou mais aula e queira proceder ao seu cancelamento
     public void verificarAulasInscritas() {
-        if (!getAulasInscritas().isEmpty()) {
+        if (!getAulas().isEmpty()) {
             // Exibir detalhes das aulas inscritas
-            getAulasInscritas().forEach(aula -> System.out.println(aula.aulaDetalhes()));
+            getAulas().forEach(aula -> System.out.println(aula.aulaDetalhes()));
 
             // Perguntar se deseja cancelar alguma aula
             System.out.println();
@@ -266,7 +257,7 @@ public class Aluno extends Utilizador {
                 String ID = verificador.verificaInputString();
 
                 Aula aulaSelecionada = null;
-                for (Aula aula : getAulasInscritas()) {
+                for (Aula aula : getAulas()) {
                     if (aula.getIDAula().equals(ID)) {
                         aulaSelecionada = aula;
                         break;
@@ -288,12 +279,7 @@ public class Aluno extends Utilizador {
 
     // Mét0do para adicionar uma aula à lista de aulas a que um aluno está inscrito
     protected void adicionarAula(Aula aula) {
-        getAulasInscritas().add(aula); // Adiciona a aula ao conjunto de aulas inscritas
-    }
-
-    // Mét0do para retornar as aulas que o aluno está inscrito
-    protected Set<Aula> getAulasInscritas() {
-        return this.aulasInscritas;
+        getAulas().add(aula); // Adiciona a aula ao conjunto de aulas inscritas
     }
 
     // Mét0do que remove as aulas dos arraylists de aulas inscritas (Aluno) e alunos inscritos(Aula)
@@ -315,7 +301,7 @@ public class Aluno extends Utilizador {
         }
 
         // Mét0do para proceder ao cancelamento de inscrição numa aula
-        this.aulasInscritas.remove(aula);
+        this.aulas.remove(aula);
         aula.removerAluno(this);
         System.out.println();
         System.out.println("Inscrição na aula de " + aula.getTipoAula().getNome() + " cancelada com sucesso!");
