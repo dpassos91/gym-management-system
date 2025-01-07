@@ -22,7 +22,7 @@ public class Aula {
     // Getter e Setter para professor
     @Getter
     @Setter
-    public Professor professor;
+    public String professorId;
     // Getter e Setter para tipo de aula
     @Getter
     @Setter
@@ -34,16 +34,6 @@ public class Aula {
     // Getter para alunos inscritos
     @Getter
     protected final ArrayList<Aluno> alunosInscritos = new ArrayList<>();
-
-    //TODO
-    // Porque mantemos aqui os dois construtores?
-    public Aula(Horario horario, TipoAula tipoAula, Professor professor, int limiteParticipantes) {
-        this.horario = horario;
-        this.professor = professor;
-        this.tipoAula = tipoAula;
-        this.limiteParticipantes = limiteParticipantes;
-        this.idAula = gerarIdAula();
-    }
 
     public Aula(JSONObject jsonObject) {
         this.limiteParticipantes = jsonObject.getInt("capacidade");
@@ -63,7 +53,7 @@ public class Aula {
         TipoAula tipoAula = new TipoAula(jsonObject.getJSONObject("tipoAula"));
 
         this.horario = horario;
-        this.professor = professor;
+        this.professorId = profId;
         this.tipoAula = tipoAula;
         // optString Lê id a partir do ficheiro, e se não houver aplica o mét0do para gerar
         this.idAula = jsonObject.optString("idAula", gerarIdAula());
@@ -88,7 +78,7 @@ public class Aula {
     }
 
     // Mét0do para gerar um ID de aula
-    private String gerarIdAula() {
+    public static String gerarIdAula() {
         contadorID++; // Incrementa o contador a cada nova instância
         return String.format("L%03d", contadorID);
     }
@@ -134,7 +124,7 @@ public class Aula {
                 this.getHorario().getHoraInicio(),
                 this.getHorario().getHoraFim(),
                 (this.getLimiteParticipantes() - this.getAlunosInscritos().size()),
-                this.getProfessor().getNome(),
+                this.getProfessorId(),
                 this.getTipoAula().getDescricao(),
                 this.getTipoAula().getIntensidade());
     }
@@ -160,7 +150,7 @@ public class Aula {
         tipoAulaJson.put("intensidade", this.tipoAula.getIntensidade());
         jsonObject.put("tipoAula", tipoAulaJson);
 
-        jsonObject.put("professorId", this.getProfessor().getId());
+        jsonObject.put("professorId", this.getProfessorId());
         jsonObject.put("capacidade", this.getLimiteParticipantes());
 
         // Adicionar alunos inscritos

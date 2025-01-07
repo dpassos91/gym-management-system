@@ -1,5 +1,6 @@
 package com.ginasio;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.time.DayOfWeek;
@@ -903,9 +904,6 @@ public class Recepcionista extends Utilizador {
 
         GestaoGinasio ginasio = Ginasio.getInstance();
 
-        //Adiciona o horário à lista de horários após a verificação
-        ginasio.getHorarios().add(horario);
-
         // Criar o tipo de aula
         TipoAula tipoAula = criarTipoAula();
         if (tipoAula == null) {
@@ -914,29 +912,27 @@ public class Recepcionista extends Utilizador {
             return;
         }
 
-        // Adicionar o tipo de aula ao arraylist dos tipos de aula
-        ginasio.getTipoAulas().add(tipoAula);
-
         // Associar um professor a cada aula
         String professorID = associarProfessor(horario);
 
-        Professor[] professor = {null};
+        //Professor[] professor = {null};
 
-        ginasio.getUtilizadores().values().stream()
-                .filter(u -> u instanceof Professor)
-                .map(u -> (Professor) u)
-                .findAny()
-                .ifPresent(prof ->
-                        ginasio.getAulas().stream()
-                                .filter(aula -> aula.getProfessor() == null)
-                                .findAny()
-                                .ifPresent(aula -> {
-                                    aula.setProfessor(prof);
-                                    professor[0] = prof;
-                                })
-                );
+        // Procura professor disponível
+//        ginasio.getUtilizadores().values().stream()
+//                .filter(u -> u instanceof Professor)
+//                .map(u -> (Professor) u)
+//                .findAny()
+//                .ifPresent(prof ->
+//                        ginasio.getAulas().stream()
+//                                .filter(aula -> aula.getProfessorId() == null)
+//                                .findAny()
+//                                .ifPresent(aula -> {
+//                                    aula.setProfessorId(prof.getId());
+//                                    professor[0] = prof;
+//                                })
+//                );
 
-        if (professor[0] == null) {
+        if (professorID == null) {
             GestaoGinasio.clearScreen();
             menuGerirAulas();
             return;
@@ -955,7 +951,18 @@ public class Recepcionista extends Utilizador {
         } while (limiteParticipantes < 10 || limiteParticipantes > 30);
 
         // Criar aula
-        ginasio.getAulas().add(new Aula(horario, tipoAula, professor[0], limiteParticipantes));
+        JSONObject aulaJSONObject = new JSONObject();
+        JSONObject jsonObjectHorario = horario.toJSONObject();
+        JSONObject tipoAulaJSONObject = tipoAula.toJSONObject();
+        String profId = professorID;
+        aulaJSONObject.put("horario", jsonObjectHorario);
+        aulaJSONObject.put("tipoAula", tipoAulaJSONObject);
+        JSONArray jsonArray = new JSONArray();
+        aulaJSONObject.put("alunos", jsonArray);
+        aulaJSONObject.put("professorId", profId);
+        aulaJSONObject.put("capacidade", limiteParticipantes);
+        aulaJSONObject.put("idAula", Aula.gerarIdAula());
+        ginasio.getAulas().add(new Aula(aulaJSONObject));
 
         System.out.println();
         System.out.print("Aula criada com sucesso!");
@@ -1184,7 +1191,7 @@ public class Recepcionista extends Utilizador {
                 .filter(prof ->
                         ginasio.getAulas().stream()
                                 .noneMatch(aulaExistente ->
-                                        aulaExistente.getProfessor().getId().equals(prof.getId()) &&
+                                        aulaExistente.getProfessorId().equals(prof.getId()) &&
                                                 aulaExistente.getHorario().conflitoHorarios(novoHorario)))
                 .findFirst();
 

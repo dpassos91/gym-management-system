@@ -8,6 +8,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+import static com.ginasio.GestaoGinasio.logger;
+
 public class GravaFicheiros {
 
     private static final Logger log = LogManager.getLogger("LoggerGinasio");
@@ -18,7 +20,7 @@ public class GravaFicheiros {
         String filePath = DATAPATH + configReader.getProperty("caminho" + tipoFicheiro);
         try {
             Files.writeString(Paths.get(filePath), jsonArray.toString(4));
-            System.out.println("Escrita concluída com sucesso!");
+            logger.info("Escrita do ficheiro de %s concluída com sucesso.".formatted(tipoFicheiro));
         } catch (IOException e) {
             System.err.println("Erro ao escrever no ficheiro: " + e.getMessage());
         }

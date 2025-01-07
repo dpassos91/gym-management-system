@@ -3,6 +3,9 @@ package com.ginasio;
 import lombok.Getter;
 import org.json.JSONObject;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 @Getter
 public class TipoAula {
     // Getter para nome do Tipo de Aula
@@ -25,6 +28,14 @@ public class TipoAula {
         this.nome = jsonObject.optString("nome");
         this.descricao = jsonObject.getString("descricao");
         this.intensidade = jsonObject.getString("intensidade");
+    }
+
+    public JSONObject toJSONObject() {
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("nome", this.getNome());
+        map.put("descricao", this.getDescricao());
+        map.put("intensidade", this.getIntensidade());
+        return new JSONObject(map);
     }
 
     // Mét0do que que retorna uma representação em String de TipoAula

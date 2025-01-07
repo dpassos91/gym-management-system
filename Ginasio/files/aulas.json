@@ -7,37 +7,10 @@
             "dataInicio": "2024-01-01",
             "dia": "MONDAY"
         },
-        "professorId": "P001",
-        "alunos": [
-            {
-                "subscricao": {
-                    "limiteAulas": -1,
-                    "nome": "Livre Trânsito",
-                    "custoMensal": 69
-                },
-                "password": "789",
-                "tipo": "aluno",
-                "nome": "Camilo",
-                "NIF": 23456,
-                "id": "A001",
-                "username": "banana"
-            },
-            {
-                "subscricao": {
-                    "limiteAulas": 2,
-                    "nome": "Regular",
-                    "custoMensal": 59.9
-                },
-                "password": "543",
-                "tipo": "aluno",
-                "nome": "Olivia",
-                "NIF": 90909,
-                "id": "A002",
-                "username": "oliveira"
-            }
-        ],
+        "alunos": [],
         "capacidade": 10,
         "idAula": "L001",
+        "professorId": "P001",
         "tipoAula": {
             "nome": "Yoga",
             "intensidade": "Acessível",
@@ -52,10 +25,10 @@
             "dataInicio": "2024-01-01",
             "dia": "MONDAY"
         },
-        "professorId": "P002",
         "alunos": [],
         "capacidade": 12,
         "idAula": "L002",
+        "professorId": "P002",
         "tipoAula": {
             "nome": "Pilates",
             "intensidade": "Acessível",
@@ -70,10 +43,10 @@
             "dataInicio": "2024-01-01",
             "dia": "MONDAY"
         },
-        "professorId": "P003",
         "alunos": [],
         "capacidade": 15,
         "idAula": "L003",
+        "professorId": "P003",
         "tipoAula": {
             "nome": "Spinning",
             "intensidade": "Intenso",
@@ -88,10 +61,10 @@
             "dataInicio": "2024-01-01",
             "dia": "MONDAY"
         },
-        "professorId": "P004",
         "alunos": [],
         "capacidade": 20,
         "idAula": "L004",
+        "professorId": "P004",
         "tipoAula": {
             "nome": "Zumba",
             "intensidade": "Moderado",
@@ -106,10 +79,10 @@
             "dataInicio": "2024-01-01",
             "dia": "TUESDAY"
         },
-        "professorId": "P005",
         "alunos": [],
         "capacidade": 15,
         "idAula": "L005",
+        "professorId": "P005",
         "tipoAula": {
             "nome": "Boxe",
             "intensidade": "Intenso",
@@ -124,10 +97,10 @@
             "dataInicio": "2024-01-01",
             "dia": "TUESDAY"
         },
-        "professorId": "P006",
         "alunos": [],
         "capacidade": 20,
         "idAula": "L006",
+        "professorId": "P006",
         "tipoAula": {
             "nome": "Dança",
             "intensidade": "Moderado",
@@ -142,10 +115,10 @@
             "dataInicio": "2024-01-01",
             "dia": "TUESDAY"
         },
-        "professorId": "P007",
         "alunos": [],
         "capacidade": 15,
         "idAula": "L007",
+        "professorId": "P007",
         "tipoAula": {
             "nome": "Treino Funcional",
             "intensidade": "Intenso",
@@ -160,10 +133,10 @@
             "dataInicio": "2024-01-01",
             "dia": "WEDNESDAY"
         },
-        "professorId": "P008",
         "alunos": [],
         "capacidade": 10,
         "idAula": "L008",
+        "professorId": "P008",
         "tipoAula": {
             "nome": "Yoga",
             "intensidade": "Intenso",
@@ -178,10 +151,10 @@
             "dataInicio": "2024-01-01",
             "dia": "WEDNESDAY"
         },
-        "professorId": "P009",
         "alunos": [],
         "capacidade": 12,
         "idAula": "L009",
+        "professorId": "P009",
         "tipoAula": {
             "nome": "Pilates",
             "intensidade": "Intenso",
@@ -196,10 +169,10 @@
             "dataInicio": "2024-01-01",
             "dia": "THURSDAY"
         },
-        "professorId": "P001",
         "alunos": [],
         "capacidade": 15,
         "idAula": "L010",
+        "professorId": "P001",
         "tipoAula": {
             "nome": "Spinning",
             "intensidade": "Intenso",
@@ -214,10 +187,10 @@
             "dataInicio": "2024-01-01",
             "dia": "FRIDAY"
         },
-        "professorId": "P002",
         "alunos": [],
         "capacidade": 20,
         "idAula": "L011",
+        "professorId": "P002",
         "tipoAula": {
             "nome": "Zumba",
             "intensidade": "Moderado",
@@ -232,10 +205,10 @@
             "dataInicio": "2024-01-01",
             "dia": "SATURDAY"
         },
-        "professorId": "P003",
         "alunos": [],
         "capacidade": 15,
         "idAula": "L012",
+        "professorId": "P003",
         "tipoAula": {
             "nome": "Yoga Restaurativa",
             "intensidade": "Leve",
@@ -250,14 +223,32 @@
             "dataInicio": "2024-01-01",
             "dia": "SUNDAY"
         },
-        "professorId": "P004",
         "alunos": [],
         "capacidade": 12,
         "idAula": "L013",
+        "professorId": "P004",
         "tipoAula": {
             "nome": "Pilates para Crianças",
             "intensidade": "Leve",
             "descricao": "Introdução ao Pilates para crianças."
+        }
+    },
+    {
+        "horario": {
+            "dataFim": "2024-12-31",
+            "inicio": "12:00",
+            "fim": "13:00",
+            "dataInicio": "2024-01-01",
+            "dia": "MONDAY"
+        },
+        "alunos": [],
+        "capacidade": 10,
+        "idAula": "L014",
+        "professorId": "P003",
+        "tipoAula": {
+            "nome": "Teste",
+            "intensidade": "Intensivo",
+            "descricao": "Aula de teste"
         }
     }
 ]

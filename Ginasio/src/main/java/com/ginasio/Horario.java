@@ -7,6 +7,8 @@ import org.json.JSONObject;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 //TODO
 // Lombok para getters e setters?
@@ -55,6 +57,16 @@ public class Horario {
         this.horaFim = LocalTime.of(Integer.parseInt(fim.substring(0, 2)), Integer.parseInt(fim.substring(3, 5)));
         this.dataInicio = LocalDate.of(Integer.parseInt(dataInicio.substring(0, 4)), Integer.parseInt(dataInicio.substring(5, 7)), Integer.parseInt(dataInicio.substring(8, 10)));
         this.dataFim = LocalDate.of(Integer.parseInt(dataFim.substring(0, 4)), Integer.parseInt(dataFim.substring(5, 7)), Integer.parseInt(dataFim.substring(8, 10)));
+    }
+
+    public JSONObject toJSONObject() {
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("dia", this.getDiaSemana().toString());
+        map.put("inicio", this.getHoraInicio());
+        map.put("fim", this.getHoraFim());
+        map.put("dataInicio", this.getDataInicio());
+        map.put("dataFim", this.getDataFim());
+        return new JSONObject(map);
     }
 
     /*public DayOfWeek getDiaSemana() {

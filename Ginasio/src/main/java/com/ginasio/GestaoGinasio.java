@@ -170,8 +170,6 @@ public class GestaoGinasio {
 
         logger.info("A criar " + jsonArray.length() + " aulas...");
         if (!jsonArray.isEmpty()) {
-            GestaoGinasio ginasio = Ginasio.getInstance();
-            final int[] i = {0};
 
             jsonArray.forEach(jsonObject -> {
                 if (jsonObject instanceof JSONObject aulasJsonObject) {
@@ -331,7 +329,7 @@ public class GestaoGinasio {
 
     // Mét0do para actualização geral de ficheiros
     public void atualizarTudo() {
-        //atualizarAulas(); // TODO remover comentário depois de as aulas estarem a gravar bem
+        atualizarAulas(); // TODO remover comentário depois de as aulas estarem a gravar bem
         atualizarAlunos();
         atualizarProfessores();
         atualizarRecepcionistas();
