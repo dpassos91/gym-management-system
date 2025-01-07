@@ -4,6 +4,11 @@ import lombok.Getter;
 import lombok.Setter;
 import org.json.JSONObject;
 
+import java.math.BigDecimal;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.temporal.TemporalAdjusters;
 import java.util.*;
 
 import static com.ginasio.GestaoGinasio.logger;
@@ -132,6 +137,232 @@ public abstract class Utilizador {
         }
     }
 
+    // Mét0do que verifica permissões e direciona para agendamento de aula
+    public void agendar() {
+        if (this instanceof Recepcionista || this instanceof Aluno) {
+            agendarAula();
+        } else {
+            System.out.println("Este utilizador não tem permissão para agendar aulas.");
+        }
+    }
+
+    // Mét0do para agendar aula
+    protected void agendarAula() {
+        System.out.println("Aulas disponíveis");
+        System.out.println();
+        List<Aula> aulas = Ginasio.getInstance().getAulas();
+        for (Aula aula : aulas) {
+            if ((aula.getLimiteParticipantes() - aula.getAlunosInscritos().size()) > 0) {
+                if (this instanceof Aluno) {
+                System.out.println(aula.aulaDetalhes());
+                System.out.println();
+            } if (this instanceof Recepcionista) {
+                System.out.println(aula.aulaDetalhes());
+                    System.out.print("Alunos Inscritos: ");
+                    for (Aluno aluno : aula.getInscricoes()) {
+                        System.out.print(aluno.getNome() + ", ");
+                    }
+                    System.out.println("\n");  // Nova linha após listar alunos
+                }
+            }
+        }
+        System.out.println();
+
+        if (this instanceof Aluno) {
+            System.out.println("Deseja inscrever-se em alguma destas aulas?");
+        } else if (this instanceof Recepcionista) {
+            System.out.println("Deseja inscrever um aluno em alguma destas aulas?");
+        }
+
+        System.out.println("1. Sim");
+        System.out.println("2. Não");
+        System.out.print("Escolha uma opção: ");
+
+        int opcao2 = leOpcao(2);
+
+        if (opcao2 == 2) {
+            if (this instanceof Aluno) {
+                ((Aluno) this).menuAluno();
+            } else if (this instanceof Recepcionista) {
+                ((Recepcionista) this).menuRecepcionista();
+            }
+            return;
+        }
+
+        System.out.println();
+        System.out.print("Indique o ID da aula a agendar: ");
+        VerificadorInputs verificador = new VerificadorInputs();
+        String ID = verificador.verificaInputString();
+
+        boolean aulaEncontrada = false;
+        Aula aulaSelecionada = null;
+        for (Aula aula : aulas) {
+            if (aula.getIDAula().equals(ID)) {
+                if ((aula.getLimiteParticipantes() - aula.getAlunosInscritos().size()) > 0) {
+                    aulaEncontrada = true;
+                    aulaSelecionada = aula;
+                    break;
+                } else {
+                    System.out.println("Aula cheia. Por favor, escolha outra aula!");
+                    break;
+                }
+            }
+        }
+
+        if (!aulaEncontrada && aulaSelecionada == null) {
+            System.out.println("ID de aula não encontrado. Por favor, escolha outra aula!");
+        }
+
+        if (aulaEncontrada) {
+            System.out.println();
+            System.out.println("Aula escolhida");
+            System.out.println(aulaSelecionada.aulaDetalhes());
+            System.out.println();
+
+            if (this instanceof Aluno) {
+                System.out.println("Confirma que pretende inscrever-se nesta aula de " + aulaSelecionada.getTipoAula().getNome() + "?");
+            } else if (this instanceof Recepcionista) {
+                System.out.println("Confirma que pretende inscrever o aluno nesta aula de " + aulaSelecionada.getTipoAula().getNome() + "?");
+            }
+
+            System.out.println("1. Sim");
+            System.out.println("2. Não");
+            System.out.print("Escolha uma opção: ");
+
+            int opcao3 = leOpcao(2);
+
+            if (opcao3 == 2) {
+                if (this instanceof Aluno) {
+                    ((Aluno) this).menuAluno();
+                } else if (this instanceof Recepcionista) {
+                    ((Recepcionista) this).menuRecepcionista();
+                }
+                return;
+            }
+
+            if (this instanceof Aluno) {
+                inscricaoAula(aulaSelecionada, (Aluno) this);
+                ((Aluno) this).adicionarAula(aulaSelecionada);
+            } else if (this instanceof Recepcionista) {
+                Aluno alunoSelecionado = ((Recepcionista) this).selecionarAluno();
+                if (alunoSelecionado != null) {
+                    inscricaoAula(aulaSelecionada, alunoSelecionado);
+                    alunoSelecionado.adicionarAula(aulaSelecionada);
+                }
+            }
+        }
+    }
+
+    // Mét0do para inscrição em aulas
+    protected void inscricaoAula(Aula aula, Aluno aluno) {
+        boolean subscricaoValida = verificarSubscricao(aula, aluno);
+        boolean inscricaoValida = verificadorInscricao(aula, aluno);
+
+        if (subscricaoValida && inscricaoValida) {
+            aluno.adicionarAula(aula);  // Adiciona a aula à lista de aulas inscritas do aluno
+            aula.inscreverAluno(aluno);  // Inscreve o aluno na lista de alunos inscritos da aula
+            System.out.println("Inscrição realizada com sucesso na aula: " + aula.getIDAula() +
+                    " | " + aula.getTipoAula().getNome() + ".");
+        } else {
+            if (!subscricaoValida) {
+                System.out.println("Inscrição falhou devido a uma subscrição inválida.");
+            }
+            if (!inscricaoValida) {
+                System.out.println("Inscrição falhou devido a uma incompatibilidade de horário.");
+            }
+        }
+    }
+
+    // Mét0do que verifica o tipo de subscrição do aluno
+    protected boolean verificarSubscricao(Aula aula, Aluno aluno) {
+        Subscricao subscricaoDoAluno = aluno.getSubscricao();
+        System.out.println("Subscrição do aluno: " + subscricaoDoAluno.getNome());
+        LocalTime horaInicioAula = aula.getHorario().getHoraInicio();
+        LocalTime horaFimAula = aula.getHorario().getHoraFim();
+        DayOfWeek diaAula = aula.getHorario().getDiaSemana();
+        LocalDate hoje = LocalDate.now();
+        LocalDate dataAula = converterDayOfWeekParaLocalDate(diaAula, hoje);
+
+        if (subscricaoDoAluno != null) {
+            // Livre-Trânsito
+            if ("Livre Trânsito".equals(subscricaoDoAluno.getNome())) {
+                System.out.println("Livre-Trânsito");
+                return true;
+            }
+
+            // Off-Peak
+            if ("Off-Peak".equals(subscricaoDoAluno.getNome())) {
+                if (!horaPonta(horaInicioAula, horaFimAula)) {
+                    return true;
+                } else {
+                    System.out.println("Não pode inscrever-se em aulas no horário de pico (17h às 20h).");
+                    return false;
+                }
+            }
+
+            // Regular
+            if ("Regular".equals(subscricaoDoAluno.getNome())) {
+                if (contarAulasInscritasNaSemana(dataAula, aluno) < 2) {
+                    return true;
+                } else {
+                    System.out.println("Já atingiu o limite de duas aulas nesta semana.");
+                    return false;
+                }
+            }
+        } else {
+            System.out.println("Subscrição do aluno é nula.");
+        }
+
+        System.out.println("Não estou a comparar a subscrição");
+        return false;
+    }
+
+    // Mét0do para verificar se a aula está ou não em período de hora de ponta
+    protected boolean horaPonta(LocalTime inicio, LocalTime fim) {
+        LocalTime pontaInicio = LocalTime.of(17, 0);
+        LocalTime pontaFim = LocalTime.of(20, 0);
+        return !inicio.isBefore(pontaInicio) && !fim.isAfter(pontaFim);
+    }
+
+    // Mét0do para contar numero de aulas inscritas por semana
+    protected int contarAulasInscritasNaSemana(LocalDate dataReferencia, Aluno aluno) {
+
+        LocalDate inicioDaSemana = dataReferencia.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+        LocalDate fimDaSemana = dataReferencia.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
+
+        long longretornado = aluno.aulasInscritas.stream()
+                .filter(aula -> {
+                    DayOfWeek diaAula = aula.getHorario().getDiaSemana();
+                    LocalDate dataDaAula = converterDayOfWeekParaLocalDate(diaAula, dataReferencia);
+                    return !dataDaAula.isBefore(inicioDaSemana) && !dataDaAula.isAfter(fimDaSemana);
+                })
+                .count();
+        //Mét0do de retorno mais robusto, sem recurso a object type casting
+        return new BigDecimal(longretornado).intValueExact();
+    }
+
+    // Mét0do que converte objecto DayOfWeek para LocalDate
+    protected LocalDate converterDayOfWeekParaLocalDate(DayOfWeek dia, LocalDate referencia) {
+        LocalDate inicioDaSemana = referencia.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+        return inicioDaSemana.plusDays(dia.getValue() - DayOfWeek.MONDAY.getValue());
+    }
+
+    // Mét0do para verificar se é possível a inscrição na aula com base no conflito de horários
+    protected boolean verificadorInscricao(Aula novaAula, Aluno aluno) {
+        // Verifica se o aluno já está inscrito nalguma aula que gere conflitos de horário
+        for (Aula aulaInscrita : aluno.aulasInscritas) {
+            if (aulaInscrita.getHorario().conflitoHorarios(novaAula.getHorario())) {
+                System.out.println();
+                System.out.println("Não é possível a inscrição na aula: " + novaAula.getTipoAula().getNome() +
+                        " | ID: " + novaAula.getIDAula() +
+                        " --> Conflito de horário com a aula: " + aulaInscrita.getTipoAula().getNome() +
+                 " | ID: " + aulaInscrita.getIDAula());
+                return false; // Há um conflito de horário
+            }
+        }
+        return true;
+    }
+
     // Mét0do que verifica permissões e direciona para marcação de presença
     public void presencas() {
         if (this instanceof Professor || this instanceof Recepcionista) {
@@ -142,7 +373,7 @@ public abstract class Utilizador {
     }
 
     // Mét0do que gere o processo de marcação de presenças numa aula específica
-    public void marcarPresencas() {
+    protected void marcarPresencas() {
         consultaGeralAulas();
         System.out.print("Digite o ID da aula que deseja marcar presenças: ");
         String ID = new VerificadorInputs().verificaInputString();

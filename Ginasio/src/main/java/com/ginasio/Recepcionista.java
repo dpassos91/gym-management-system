@@ -27,7 +27,6 @@ public class Recepcionista extends Utilizador {
         for (Aula aula : aulas) {
             System.out.println(aula.aulaDetalhes());
             System.out.print("Alunos Inscritos: ");
-//            System.out.println();
             for (Aluno aluno : aula.getInscricoes()) {
                 System.out.print(aluno.getNome() + ", ");
             }
@@ -51,6 +50,7 @@ public class Recepcionista extends Utilizador {
             System.out.println("4. Consultar Estatísticas");
             System.out.println("5. Alterar Password");
             System.out.println("6. Logout");
+            System.out.println();
             System.out.print("Escolha uma opção: ");
 
             int opcao = leOpcao(6);
@@ -62,7 +62,7 @@ public class Recepcionista extends Utilizador {
                 }
                 case 2 -> {
                     GestaoGinasio.clearScreen();
-                    menuRecepcionistaMenuGestaoAulas();
+                    menuGestaoAulas();
                 }
                 case 3 -> {
                     GestaoGinasio.clearScreen();
@@ -128,10 +128,11 @@ public class Recepcionista extends Utilizador {
         System.out.println("6. Listar Recepcionistas");
         System.out.println("7. Actualizar Password Utilizadores");
         System.out.println("8. Voltar atrás");
+        System.out.println();
         System.out.print("Escolha uma opção: ");
 
 
-        int opcao = leOpcao(7);
+        int opcao = leOpcao(8);
 
         switch (opcao) {
             case 1 -> {
@@ -209,7 +210,7 @@ public class Recepcionista extends Utilizador {
         // Imprimir total de alunos
         System.out.println("Total de alunos: " + utilizadores.values().stream()
                 .filter(u -> u instanceof Aluno)
-                .count() + "\n\n");
+                .count());
     }
 
     // Mét0do para imprimir as informações em colunas de 5 alunos
@@ -233,6 +234,7 @@ public class Recepcionista extends Utilizador {
         System.out.println("1. Pesquisar aluno por nome");
         System.out.println("2. Pesquisar aluno por NIF");
         System.out.println("3. Voltar atrás");
+        System.out.println();
         System.out.print("Escolha uma opção: ");
 
         int opcao = leOpcao(3);
@@ -255,7 +257,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0d0 para listar alunos por nome
     public void listarAlunosNome() {
-        listarAlunos();
         System.out.print("Digite o nome do aluno: ");
 
         String nome = new VerificadorInputs().verificaInputString();
@@ -285,7 +286,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para listar alunos por NIF
     public void listarAlunosNIF() {
-        listarAlunos();
         System.out.print("Digite o NIF do aluno: ");
 
         int NIF = new VerificadorInputs().verificaInputInt();
@@ -322,6 +322,7 @@ public class Recepcionista extends Utilizador {
         System.out.println("2. Alterar username de aluno");
         System.out.println("3. Cancelar conta de aluno");
         System.out.println("4. Voltar atrás");
+        System.out.println();
         System.out.print("Escolha uma opção: ");
 
         int opcao = leOpcao(4);
@@ -351,6 +352,7 @@ public class Recepcionista extends Utilizador {
         VerificadorInputs verificadorInputs = new VerificadorInputs();
         GestaoGinasio ginasio = Ginasio.getInstance();
         listarAlunos();
+        System.out.println();
         System.out.print("Digite o ID do aluno cuja subscrição deseja alterar: ");
         String alunoID = verificadorInputs.verificaInputString();
 
@@ -362,7 +364,6 @@ public class Recepcionista extends Utilizador {
             System.out.println("Nome: " + aluno.getNome());
             System.out.println("NIF: " + aluno.getNIF());
             System.out.println("Username: " + aluno.getUsername());
-            System.out.println("Password: " + aluno.getPassword());
             System.out.println("Tipo de Subscrição: " + ((Aluno) aluno).getSubscricao().getNome());
             System.out.println("ID: " + aluno.getId());
 
@@ -380,6 +381,7 @@ public class Recepcionista extends Utilizador {
             int escolha = Integer.parseInt(verificadorInputs.verificaInputString()); // Capturar possível NumberFormatException em produção
             if (escolha > 0 && escolha <= subs.size()) {
                 ((Aluno) aluno).setSubscricao(subs.get(escolha - 1));
+                System.out.printf("Subscrição alterada com sucesso para: %s%n", ((Aluno) aluno).getSubscricao().getNome());
 
                 // TODO
                 //  verificar porque não apresenta a mensagem de sucesso na consola
@@ -400,6 +402,7 @@ public class Recepcionista extends Utilizador {
         VerificadorInputs verificadorInputs = new VerificadorInputs();
         GestaoGinasio ginasio = Ginasio.getInstance();
         listarAlunos();
+        System.out.println();
         System.out.print("Digite o ID do aluno cujo username deseja alterar: ");
         String alunoID = verificadorInputs.verificaInputString();
 
@@ -407,39 +410,58 @@ public class Recepcionista extends Utilizador {
         HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
         Utilizador aluno = ginasio.encontrarUtilizadorPorID(alunoID);
         System.out.println();
+
         if (aluno instanceof Aluno) {
             System.out.println("Nome: " + aluno.getNome());
             System.out.println("NIF: " + aluno.getNIF());
             System.out.println("Username atual: " + aluno.getUsername());
-            System.out.println("Password: " + aluno.getPassword());
             System.out.println("Tipo de Subscrição: " + ((Aluno) aluno).getSubscricao().getNome());
             System.out.println("ID: " + aluno.getId());
 
-            System.out.print("Digite o novo username: ");
-            String novoUsername = verificadorInputs.verificaInputString().trim();  // Obtém e trima o novo username
+            boolean usernameValido = false;
 
-            // Verifica se o novo username já existe
-            boolean existe = utilizadores.values().stream()
-                    .anyMatch(user -> user.getUsername().equalsIgnoreCase(novoUsername));
+            while (!usernameValido) {
+                System.out.println();
+                System.out.print("Digite o novo username: ");
+                String novoUsername = verificadorInputs.verificaInputString().trim();
 
-            if (existe) {
-                System.out.println("Erro: O username '" + novoUsername + "' já existe.");
-            } else {
-                // Atualiza o username
-                aluno.setUsername(novoUsername);
-                System.out.printf("Username alterado com sucesso. Novo username: %s%n", novoUsername);
-                logger.info("Username alterado com sucesso. Novo username: %s".formatted(novoUsername));
-                ginasio.atualizarAlunos();
+                // Verifica se o novo username já existe
+                boolean existe = utilizadores.values().stream()
+                        .anyMatch(user -> user.getUsername().equalsIgnoreCase(novoUsername));
+
+                if (existe) {
+                    System.out.println("Erro: O username '" + novoUsername + "' já existe.");
+                    System.out.println("Deseja tentar novamente?");
+                    System.out.println("1. Sim");
+                    System.out.println("2. Não");
+
+                    int opcao = leOpcao(2);
+
+                    if (opcao == 2) {
+                        System.out.println("Retornando ao menu recepcionista.");
+                        return; // Retorna ao menu
+                    }
+                    // Se a opção for 1, o loop continuará e pedirá um novo username
+                } else {
+                    // Atualiza o username
+                    aluno.setUsername(novoUsername);
+                    System.out.printf("Username alterado com sucesso. Novo username: %s%n", novoUsername);
+                    logger.info("Username alterado com sucesso. Novo username: %s".formatted(novoUsername));
+                    ginasio.atualizarAlunos();
+                    usernameValido = true; // Sai do loop
+                }
             }
         } else {
             System.out.println("Nenhum aluno encontrado com o ID fornecido.");
         }
-        Ginasio.getInstance().atualizarAlunos();
+
+        ginasio.atualizarAlunos();
     }
 
     // Mét0do para cancelar conta de aluno
     public void cancelarContaAluno() {
         listarAlunos();
+        System.out.println();
         System.out.print("Digite o username do aluno cuja conta deseja cancelar: ");
         String username = new VerificadorInputs().verificaInputString();
 
@@ -451,7 +473,6 @@ public class Recepcionista extends Utilizador {
             System.out.println("Nome: " + aluno.getNome());
             System.out.println("NIF: " + aluno.getNIF());
             System.out.println("Username: " + aluno.getUsername());
-            System.out.println("Password: " + aluno.getPassword());
             System.out.println("Tipo de Subscrição: " + ((Aluno) aluno).getSubscricao().getNome());
             System.out.println("ID: " + aluno.getId());
 
@@ -545,6 +566,7 @@ public class Recepcionista extends Utilizador {
 
         String password = verificadorInputs.verificaPassword();
 
+        System.out.println();
         System.out.println("Que tipo de utilizador deseja criar?");
         System.out.println("1. Aluno");
         System.out.println("2. Professor");
@@ -557,10 +579,12 @@ public class Recepcionista extends Utilizador {
         switch (opcao) {
             case 1 -> {
                 ArrayList<Subscricao> subs = ginasio.getSubs();
+                System.out.println();
                 System.out.println("Subscrições disponíveis:");
                 for (int i = 0; i < subs.size(); i++) {
                     System.out.println((i + 1) + ". " + subs.get(i).getNome());
                 }
+                System.out.println();
                 System.out.print("Escolha o tipo de subscrição: ");
                 int escolha = Integer.parseInt(verificadorInputs.verificaInputString()); // Capturar possível NumberFormatException em produção
                 if (escolha > 0 && escolha <= subs.size()) {
@@ -611,7 +635,6 @@ public class Recepcionista extends Utilizador {
             }
         }
     }
-
 
     /**
      * Creates a JSON object representing a receptionist user with the provided properties.
@@ -680,7 +703,7 @@ public class Recepcionista extends Utilizador {
         // Imprimir total de professores
         System.out.println("Total de professores: " + utilizadores.values().stream()
                 .filter(u -> u instanceof Professor)
-                .count() + "\n\n");
+                .count());
     }
 
     // Mét0do para listar todos os Recepcionistas
@@ -717,7 +740,7 @@ public class Recepcionista extends Utilizador {
         // Imprimir total de recepcionistas
         System.out.println("Total de recepcionistas: " + utilizadores.values().stream()
                 .filter(u -> u instanceof Recepcionista)
-                .count() + "\n\n");
+                .count());
     }
 
     // Mét0d0 para alterar password de outros utilizadores
@@ -812,13 +835,14 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do Menu de Gestão de Aulas
-    public void menuRecepcionistaMenuGestaoAulas() {
+    public void menuGestaoAulas() {
         System.out.println("O que deseja fazer?");
         System.out.println("1. Gerir Aulas");
-        System.out.println("2. Gerir Presenças"); // Mét0do para marcar presenças, tem que aceder aos arrays de alunos inscritos em cada aulas
-        System.out.println("3. Consulta Geral de Aulas"); // Mét0do para consultar todas as aulas, professores associados e alunos inscritos
-        System.out.println("4. Agendar Sessões de Aulas"); // Mét0do para agendar aulas para alunos, tem que saber qual o aluno (talvez pesquisar pelo nome exibir ID e usar o ID para marcar a aula
+        System.out.println("2. Gerir Presenças");
+        System.out.println("3. Consulta Geral de Aulas");
+        System.out.println("4. Agendar Sessões de Aulas");
         System.out.println("5. Voltar atrás");
+        System.out.println();
         System.out.print("Escolha uma opção: ");
 
         int opcao = leOpcao(5);
@@ -838,7 +862,7 @@ public class Recepcionista extends Utilizador {
             }
             case 4 -> {
                 GestaoGinasio.clearScreen();
-                System.out.println("Agendamento de sessões em manutenção");
+                agendar();
             }
             case 5 -> {
                 GestaoGinasio.clearScreen();
@@ -853,6 +877,7 @@ public class Recepcionista extends Utilizador {
         System.out.println("1. Criar aula");
         System.out.println("2. Cancelar aula");
         System.out.println("3. Voltar atrás");
+        System.out.println();
         System.out.print("Escolha uma opção: ");
 
         int opcao = leOpcao(3);
@@ -868,7 +893,7 @@ public class Recepcionista extends Utilizador {
                 break;
             case 3:
                 GestaoGinasio.clearScreen();
-                menuRecepcionistaMenuGestaoAulas();
+                menuGestaoAulas();
                 break;
         }
     }
@@ -1260,6 +1285,27 @@ public class Recepcionista extends Utilizador {
                     System.out.println("ID de aula inválido. Por favor, tente novamente.");
                 }
             }
+        }
+    }
+
+    // Mét0d0 para selecionar aluno
+    protected Aluno selecionarAluno() {
+        // Debug: listar todos os IDs disponíveis
+        System.out.println("IDs disponíveis: " + Ginasio.getInstance().utilizadores.keySet());
+
+        System.out.println("Selecionar Aluno");
+        System.out.println();
+        System.out.print("Digite o username do aluno: ");
+        String username = new VerificadorInputs().verificaInputString();
+
+        Utilizador utilizador = Ginasio.getInstance().utilizadores.get(username);
+        if (utilizador instanceof Aluno) {
+            Aluno aluno = (Aluno) utilizador;
+            System.out.println("Aluno selecionado: " + aluno.getNome());
+            return aluno;
+        } else {
+            System.out.println("Aluno não encontrado ou ID não corresponde a um aluno. Por favor, tente novamente.");
+            return null;
         }
     }
 

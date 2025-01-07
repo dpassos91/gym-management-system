@@ -18,12 +18,12 @@ public class Aluno extends Utilizador {
     @Getter
     private Subscricao subscricao;
 
-    // Armazena a coleção de aulas a que o aluno está inscrito
-    private Set<Aula> aulasInscritas;
-
     // Armazena aulas disponíveis
     @Getter
     private List<Aula> aulas = new ArrayList<>();
+
+    // Armazena a coleção de aulas a que o aluno está inscrito
+    protected Set<Aula> aulasInscritas;
 
     public Aluno(JSONObject jsonObject, Subscricao subscricao) {
         super(jsonObject);
@@ -175,8 +175,7 @@ public class Aluno extends Utilizador {
 
     // Mét0do de Menu de Gestão de Aulas do Aluno
     protected void menuAlunoGestaoAulas() {
-        System.out.println(" == GESTÃO DE AULAS == ");
-        System.out.println();
+        System.out.println("O que deseja fazer?");
         System.out.println("1. Agendar sessões de Aulas");
         System.out.println("2. Visualizar Aulas em que está inscrito");
         System.out.println("3. Consulta Geral de Aulas");
@@ -189,12 +188,11 @@ public class Aluno extends Utilizador {
         switch (opcao) {
             case 1 -> {
                 GestaoGinasio.clearScreen();
-                agendarSessaoAula();
+                agendar();
             }
             case 2 -> {
                 GestaoGinasio.clearScreen();
                 gerirInscricoesAula();
-                verificarAulasInscritas();
             }
             case 3 -> {
                 GestaoGinasio.clearScreen();
@@ -213,199 +211,13 @@ public class Aluno extends Utilizador {
     }
 
     // Mét0do para agendar sessões de aula
-    protected void agendarSessaoAula() {
-        System.out.println("== Agendar Sessões de Aulas ==");
-        System.out.println();
-        System.out.println("== Aulas disponíveis ==");
-        System.out.println();
-        List<Aula> aulas = Ginasio.getInstance().getAulas();
-        for (Aula aula : aulas) {
-            if ((aula.getLimiteParticipantes() - aula.getAlunosInscritos().size()) > 0) {
-                System.out.println(aula.aulaDetalhes());
-                System.out.println();
-            }
-        }
-        System.out.println();
-        System.out.println("Deseja inscrever-se em alguma destas aulas?");
-        System.out.println("1. Sim");
-        System.out.println("2. Não");
-        System.out.print("Escolha uma opção: ");
-
-        int opcao2 = leOpcao(2);
-
-        if (opcao2 == 2) {
-            menuAluno();
-            return;
-        }
-
-        System.out.println();
-        System.out.print("Indique o ID da aula a que se gostaria de inscrever: ");
-        VerificadorInputs verificador = new VerificadorInputs();
-        String ID = verificador.verificaInputString();
-
-        // Verificação de ID de aula fornecido existe e se está disponível para inscrição
-        boolean aulaEncontrada = false;
-        Aula aulaSelecionada = null;
-        for (Aula aula : aulas) {
-            if (aula.getIDAula().equals(ID)) {
-                if ((aula.getLimiteParticipantes() - aula.getAlunosInscritos().size()) > 0) {
-                    aulaEncontrada = true;
-                    aulaSelecionada = aula;
-                    break;
-                } else {
-                    System.out.println("Aula cheia. Por favor, escolha outra aula!");
-                    break; // Interrompe o loop pois encontrou a aula mas ela está cheia
-                }
-            }
-        }
-
-        // Caso não encontre o ID da aula fornecido
-        if (!aulaEncontrada && aulaSelecionada == null) {
-            System.out.println("ID de aula não encontrado. Por favor, escolha outra aula!");
-        }
-
-        // Caso encontre o ID da aula fornecido
-        if (aulaEncontrada) {
-            System.out.println("Aula escolhida");
-            System.out.println(aulaSelecionada.aulaDetalhes());
-            System.out.println();
-            System.out.println("Confirma que pretende inscrever-se nesta aula de " + aulaSelecionada.getTipoAula().getNome() + "?");
-            System.out.println("1. Sim");
-            System.out.println("2. Não");
-            System.out.print("Escolha uma opção: ");
-
-            int opcao3 = leOpcao(2);
-
-            if (opcao3 == 2) {
-                menuAluno();
-                return;
-            }
-
-            // Mét0do para proceder à inscrição numa aula
-            inscricaoAula(aulaSelecionada);
-        }
-    }
-
-    // Mét0do para inscrição em aulas
-    protected void inscricaoAula(Aula aula) {
-        boolean subscricaoValida = verificarSubscricao(aula);
-        boolean inscricaoValida = verificadorInscricao(aula);
-
-        if (subscricaoValida && inscricaoValida) {
-            adicionarAula(aula);  // Adiciona a aula à lista de aulas inscritas do aluno
-            aula.inscreverAluno(this);  // Inscreve o aluno na lista de alunos inscritos da aula
-            System.out.println("Inscrição realizada com sucesso na aula: " + aula.getIDAula() +
-                    " | " + aula.getTipoAula().getNome() + ".");
-        } else {
-            if (!subscricaoValida) {
-                System.out.println("Inscrição falhou devido a uma subscrição inválida.");
-            }
-            if (!inscricaoValida) {
-                System.out.println("Inscrição falhou devido a uma incompatibilidade de horário.");
-            }
-        }
-    }
-
-    // Mét0do que verifica o tipo de subscrição do aluno
-    public boolean verificarSubscricao(Aula aula) {
-        Subscricao subscricaoDoAluno = this.getSubscricao();
-        System.out.println("Subscrição do aluno: " + subscricaoDoAluno.getNome());
-        LocalTime horaInicioAula = aula.getHorario().getHoraInicio();
-        LocalTime horaFimAula = aula.getHorario().getHoraFim();
-        DayOfWeek diaAula = aula.getHorario().getDiaSemana();
-        LocalDate hoje = LocalDate.now();
-        LocalDate dataAula = converterDayOfWeekParaLocalDate(diaAula, hoje);
-
-        if (subscricaoDoAluno != null) {
-            // Livre-Trânsito
-            if ("Livre Trânsito".equals(subscricaoDoAluno.getNome())) {
-                System.out.println("Livre-Trânsito");
-                return true;
-            }
-
-            // Off-Peak
-            if ("Off-Peak".equals(subscricaoDoAluno.getNome())) {
-                if (!horaPonta(horaInicioAula, horaFimAula)) {
-                    return true;
-                } else {
-                    System.out.println("Não pode inscrever-se em aulas no horário de pico (17h às 20h).");
-                    return false;
-                }
-            }
-
-            // Regular
-            if ("Regular".equals(subscricaoDoAluno.getNome())) {
-                if (contarAulasInscritasNaSemana(dataAula) < 2) {
-                    return true;
-                } else {
-                    System.out.println("Já atingiu o limite de duas aulas nesta semana.");
-                    return false;
-                }
-            }
-        } else {
-            System.out.println("Subscrição do aluno é nula.");
-        }
-
-        System.out.println("Não estou a comparar a subscrição");
-        return false;
-    }
-
-    // Mét0do para verificar se a aula está ou não em período de hora de ponta
-    private boolean horaPonta(LocalTime inicio, LocalTime fim) {
-        LocalTime pontaInicio = LocalTime.of(17, 0);
-        LocalTime pontaFim = LocalTime.of(20, 0);
-        return !inicio.isBefore(pontaInicio) && !fim.isAfter(pontaFim);
-    }
-
-    // Mét0do para contar numero de aulas inscritas por semana
-    private int contarAulasInscritasNaSemana(LocalDate dataReferencia) {
-        LocalDate inicioDaSemana = dataReferencia.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
-        LocalDate fimDaSemana = dataReferencia.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
-
-        long longretornado = this.aulasInscritas.stream()
-                .filter(aula -> {
-                    DayOfWeek diaAula = aula.getHorario().getDiaSemana();
-                    LocalDate dataDaAula = converterDayOfWeekParaLocalDate(diaAula, dataReferencia);
-                    return !dataDaAula.isBefore(inicioDaSemana) && !dataDaAula.isAfter(fimDaSemana);
-                })
-                .count();
-        //Mét0do de retorno mais robusto, sem recurso a object type casting
-        return new BigDecimal(longretornado).intValueExact();
-    }
-
-    // Mét0do que converte objecto DayOfWeek para LocalDate
-    private LocalDate converterDayOfWeekParaLocalDate(DayOfWeek dia, LocalDate referencia) {
-        LocalDate inicioDaSemana = referencia.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
-        return inicioDaSemana.plusDays(dia.getValue() - DayOfWeek.MONDAY.getValue());
-    }
-
-    // Mét0do para verificar se é possível a inscrição na aula com base no conflito de horários
-    public boolean verificadorInscricao(Aula novaAula) {
-        // Verifica se o aluno já está inscrito nalguma aula que gere conflitos de horário
-        for (Aula aulaInscrita : this.aulasInscritas) {
-            if (aulaInscrita.getHorario().conflitoHorarios(novaAula.getHorario())) {
-                System.out.println("Não é possível se inscrever na aula: " + novaAula.getTipoAula().getNome() +
-                        " devido a um conflito de horário com a aula: " + aulaInscrita.getTipoAula().getNome());
-                return false; // Há um conflito de horário
-            }
-        }
-        return true;
-    }
-
-    // Mét0do para retornar as aulas que o aluno está inscrito
-    public Set<Aula> getAulasInscritas() {
-        return this.aulasInscritas;
-    }
-
-    // Mét0do para adicionar uma aula à lista de aulas a que um aluno está inscrito
-    public void adicionarAula(Aula aula) {
-        this.aulasInscritas.add(aula); // Adiciona a aula ao conjunto de aulas inscritas
-    }
+    /*protected void agendarSessaoAula() {*/
 
     // Mét0do para gerir as inscrições numa aula
     // Mostra as aulas inscritas do aluno e caso nao esteja inscrito a nenhuma permite a inscrição
     public void gerirInscricoesAula() {
         System.out.println("Aulas em que está inscrito");
+        System.out.println("Total de aulas inscritas: " + getAulasInscritas().size());
         System.out.println();
 
         if (getAulasInscritas().isEmpty()) {
@@ -420,7 +232,7 @@ public class Aluno extends Utilizador {
             int opcao = leOpcao(2);
 
             if (opcao == 1) {
-                agendarSessaoAula();
+                agendar();
             } else {
                 System.out.println("A voltar ao menu principal...");
                 menuAluno();
@@ -472,6 +284,16 @@ public class Aluno extends Utilizador {
         } else {
             System.out.println("De momento não está inscrito em nenhuma aula.");
         }
+    }
+
+    // Mét0do para adicionar uma aula à lista de aulas a que um aluno está inscrito
+    protected void adicionarAula(Aula aula) {
+        getAulasInscritas().add(aula); // Adiciona a aula ao conjunto de aulas inscritas
+    }
+
+    // Mét0do para retornar as aulas que o aluno está inscrito
+    protected Set<Aula> getAulasInscritas() {
+        return this.aulasInscritas;
     }
 
     // Mét0do que remove as aulas dos arraylists de aulas inscritas (Aluno) e alunos inscritos(Aula)

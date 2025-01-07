@@ -110,7 +110,7 @@ public class Aula {
         if (utilizador instanceof Recepcionista || utilizador instanceof Professor) {
             return new ArrayList<>(alunosInscritos); // Retorna uma cópia para proteger a lista original
         }
-        return null;
+        return new ArrayList<>();
     }
 
     // Mét0do para inscrever um aluno
