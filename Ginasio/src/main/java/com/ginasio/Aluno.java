@@ -218,7 +218,7 @@ public class Aluno extends Utilizador {
         System.out.println("Aulas em que está inscrito");
         System.out.println();
 
-        if (getAulasInscritas().isEmpty()) {
+        if (getAulasInscritas(this).isEmpty()) {
             System.out.println("Ainda não está inscrito em nenhuma aula!");
             System.out.println("Está uma boa hora para se inscrever :)");
             System.out.println();
@@ -243,9 +243,9 @@ public class Aluno extends Utilizador {
 
     // Mét0do caso o aluno esteja inscrito a uma ou mais aula e queira proceder ao seu cancelamento
     public void verificarAulasInscritas() {
-        if (!getAulasInscritas().isEmpty()) {
+        if (!getAulasInscritas(this).isEmpty()) {
             // Exibir detalhes das aulas inscritas
-            getAulasInscritas().forEach(aula -> System.out.println(aula.aulaDetalhes()));
+            getAulasInscritas(this).forEach(aula -> System.out.println(aula.aulaDetalhes()));
 
             // Perguntar se deseja cancelar alguma aula
             System.out.println();
@@ -264,7 +264,7 @@ public class Aluno extends Utilizador {
                 String ID = verificador.verificaInputString();
 
                 Aula aulaSelecionada = null;
-                for (Aula aula : getAulasInscritas()) {
+                for (Aula aula : getAulasInscritas(this)) {
                     if (aula.getIDAula().equals(ID)) {
                         aulaSelecionada = aula;
                         break;

@@ -1265,11 +1265,14 @@ public class Recepcionista extends Utilizador {
 
     // Mét0d0 para selecionar aluno
     protected Aluno selecionarAluno() {
-        System.out.println("== Selecionar Aluno ==");
-        System.out.print("Digite o ID do aluno: ");
-        String idAluno = new VerificadorInputs().verificaInputString();
+        // Debug: listar todos os IDs disponíveis
+        System.out.println("IDs disponíveis: " + Ginasio.getInstance().utilizadores.keySet());
 
-        Utilizador utilizador = Ginasio.getInstance().utilizadores.get(idAluno);
+        System.out.println("== Selecionar Aluno ==");
+        System.out.print("Digite o username do aluno: ");
+        String username = new VerificadorInputs().verificaInputString();
+
+        Utilizador utilizador = Ginasio.getInstance().utilizadores.get(username);
         if (utilizador instanceof Aluno) {
             Aluno aluno = (Aluno) utilizador;
             System.out.println("Aluno selecionado: " + aluno.getNome());
