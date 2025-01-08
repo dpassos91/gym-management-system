@@ -267,6 +267,19 @@
         "alunos": [
             {
                 "subscricao": {
+                    "limiteAulas": 0,
+                    "nome": "Off-Peak",
+                    "custoMensal": 49
+                },
+                "password": "Olivia90909",
+                "tipo": "aluno",
+                "nome": "Olivia",
+                "NIF": 123456789,
+                "id": "A001",
+                "username": "oliveira"
+            },
+            {
+                "subscricao": {
                     "limiteAulas": 2,
                     "nome": "Regular",
                     "custoMensal": 59.9
@@ -299,6 +312,25 @@
             "nome": "Teste",
             "intensidade": "Intensivo",
             "descricao": "Aula de teste"
+        }
+    },
+    {
+        "presencas": [],
+        "horario": {
+            "dataFim": "2024-12-31",
+            "inicio": "09:00",
+            "fim": "10:00",
+            "dataInicio": "2024-01-01",
+            "dia": "MONDAY"
+        },
+        "alunos": [],
+        "capacidade": 30,
+        "idAula": "L015",
+        "professorId": "P003",
+        "tipoAula": {
+            "nome": "TesteSemHoraFim",
+            "intensidade": "Acessível",
+            "descricao": "teste para ver calcula fim"
         }
     }
 ]

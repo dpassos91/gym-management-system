@@ -1028,27 +1028,27 @@ public class Recepcionista extends Utilizador {
         LocalTime horaInicio = LocalTime.of(inicioAula, 0);
 
         // Escolha de hora de fim
-        System.out.println();
-        System.out.println("As aulas não podem exceder os 60 minutos de duração.");
-        System.out.print("Por favor, defina hora do final da aula: ");
-        int fimAula = leHoraAula();
+//        System.out.println();
+//        System.out.println("As aulas não podem exceder os 60 minutos de duração.");
+//        System.out.print("Por favor, defina hora do final da aula: ");
+//        int fimAula = leHoraAula()+1;
 
         // Verificação para duração máxima da aula + verificação que aula não pode acabar antes de ter começado
-        while (fimAula < inicioAula || (fimAula - inicioAula) > 1) {
-            if (fimAula < inicioAula) {
-                System.out.println("A hora de fim não pode ser posterior à hora de início.");
-                System.out.print("Por favor, insira uma hora de final válida: ");
-                fimAula = verificadorInputs.verificaInputInt();
-            }
-            if ((fimAula - inicioAula) > 1) {
-                System.out.println("As aulas não podem exceder os 60 minutos de duração.");
-                System.out.print("Por favor, insira uma hora de final válida: ");
-                fimAula = verificadorInputs.verificaInputInt();
-            }
-        }
+//        while (fimAula < inicioAula || (fimAula - inicioAula) > 1) {
+//            if (fimAula < inicioAula) {
+//                System.out.println("A hora de fim não pode ser posterior à hora de início.");
+//                System.out.print("Por favor, insira uma hora de final válida: ");
+//                fimAula = verificadorInputs.verificaInputInt();
+//            }
+//            if ((fimAula - inicioAula) > 1) {
+//                System.out.println("As aulas não podem exceder os 60 minutos de duração.");
+//                System.out.print("Por favor, insira uma hora de final válida: ");
+//                fimAula = verificadorInputs.verificaInputInt();
+//            }
+//        }
 
         // Parâmetro LocalTime fimAula
-        LocalTime horaFim = LocalTime.of(fimAula, 0);
+        LocalTime horaFim = LocalTime.of(inicioAula, 0).plusHours(1);
 
         // DÚVIDA
         // A mesma questão para os minutos do fim. Da forma como está implementado neste momento apenas assume aulas de 1h.

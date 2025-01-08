@@ -54,7 +54,7 @@ public class Horario {
 
         this.diaSemana = DayOfWeek.valueOf(jsonObject.getString("dia"));
         this.horaInicio = LocalTime.of(Integer.parseInt(inicio.substring(0, 2)), Integer.parseInt(inicio.substring(3, 5)));
-        this.horaFim = LocalTime.of(Integer.parseInt(fim.substring(0, 2)), Integer.parseInt(fim.substring(3, 5)));
+        this.horaFim = this.horaInicio.plusHours(1);
         this.dataInicio = LocalDate.of(Integer.parseInt(dataInicio.substring(0, 4)), Integer.parseInt(dataInicio.substring(5, 7)), Integer.parseInt(dataInicio.substring(8, 10)));
         this.dataFim = LocalDate.of(Integer.parseInt(dataFim.substring(0, 4)), Integer.parseInt(dataFim.substring(5, 7)), Integer.parseInt(dataFim.substring(8, 10)));
     }
