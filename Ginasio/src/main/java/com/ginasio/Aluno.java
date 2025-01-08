@@ -308,6 +308,7 @@ public class Aluno extends Utilizador {
     }
 
     // Mét0do que cria um objeto JSON para um novo aluno, caso o utilizador atual seja rececionista
+
     public static JSONObject criarAluno(String username, String password, String nome, int NIF) {
         if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
             throw new RuntimeException("Querias batatinhas com enguias! :)");

@@ -5,6 +5,19 @@
             "nome": "Off-Peak",
             "custoMensal": 49
         },
+        "password": "Cesar123",
+        "tipo": "aluno",
+        "nome": "Otavio",
+        "NIF": 987654321,
+        "id": "A001",
+        "username": "cesar"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": 0,
+            "nome": "Off-Peak",
+            "custoMensal": 49
+        },
         "password": "Olivia90909",
         "tipo": "aluno",
         "nome": "Olivia",
