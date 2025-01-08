@@ -147,7 +147,7 @@ public class Aula {
     }
 
     // Mét0do que regista a presença de um aluno específico numa aula
-    public void marcarPresenca(Aluno aluno, boolean presente) {
+    public void assinalarPresenca(Aluno aluno, boolean presente) {
         if (alunosInscritos.contains(aluno)) {
             presencas.put(aluno, presente);
             System.out.println("Presença de " + aluno.getNome() + " registrada com sucesso.");
@@ -159,6 +159,10 @@ public class Aula {
     // Mét0do que verifica se um aluno específico está presente numa aula
     public boolean verificarPresenca(Aluno aluno) {
         return presencas.getOrDefault(aluno, false);
+    }
+
+    public int getNumeroPresencas() {
+        return (int) presencas.values().stream().filter(presente -> presente).count();
     }
 
     // Mét0do que converte dados para JSONObject

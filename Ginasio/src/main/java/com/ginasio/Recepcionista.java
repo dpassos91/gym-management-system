@@ -72,17 +72,7 @@ public class Recepcionista extends Utilizador {
                 }
                 case 4 -> {
                     GestaoGinasio.clearScreen();
-                    //menuRecepcionistaMenuEstatísticas();
-                    System.out.println("Que estatísticas deseja consultar?");
-                    System.out.println("1. Top5 Aulas com mais presenças"); // Mét0do para aferir as aulas com maior presença: percorrer a lista de aulas, comparar número de presenças e contabilizar as 5 aulas com mais presenças
-                    System.out.println("2. Top5 Aulas com menor presenças"); // Mét0do para aferir as aulas com menor presença: percorrer a lista de aulas, comparar número de presenças e contabilizar as 5 aulas com menos presenças
-                    System.out.println("3. Lista Alunos que nunca participaram em Aulas"); // Mét0do para aferir alunos que nunca participaram em aulas: percorrer lista de alunos e listar quem nunca participou
-                    System.out.println("4. Lista Alunos com mais presenças em Aulas"); // Mét0do para aferir alunos que participaram mais em aulas: percorrer lista de alunos e listar quem participou mais
-                    System.out.println("5. Top5 Alunos com maior saldo em dívida"); // Mét0do para aferir alunos que participaram mais em aulas: percorrer lista de alunos e listar quem participou mais
-                    System.out.println("6. Top5 Professores com mais horas de Aulas lecionadas"); // Mét0do para aferir professores com mais aulas lecionadas: percorrer lista de professores e listar quem deu mais aulas
-                    System.out.println("7. Top5 Professores com menos horas de Aulas lecionadas"); // Mét0do para aferir professores com menos aulas lecionadas: percorrer lista de professores e listar quem deu menos aulas
-                    System.out.println();
-                    System.out.println("Consulta de Estatísticas em manutenção. Boas festas!");
+                    exibirEstatisticas();
                 }
                 case 5 -> {
                     GestaoGinasio.clearScreen();
@@ -1305,6 +1295,14 @@ public class Recepcionista extends Utilizador {
             System.out.println("Aluno não encontrado ou ID não corresponde a um aluno. Por favor, tente novamente.");
             return null;
         }
+    }
+
+    // Mét0do para exibir estatísticas
+    protected void exibirEstatisticas() {
+        GestaoGinasio gestaoGinasio = Ginasio.getInstance();
+        List<Aula> aulas = gestaoGinasio.getAulas();
+        Estatisticas estatisticas = new Estatisticas(aulas);
+        estatisticas.mostrarEstatisticas();
     }
 
     // toJSONObject para gravação em ficheiro

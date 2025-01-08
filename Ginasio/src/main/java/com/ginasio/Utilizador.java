@@ -441,7 +441,7 @@ public abstract class Utilizador {
                 int opcaoPresenca = leOpcao(2);
 
                 boolean presente = (opcaoPresenca == 1);
-                aulaSelecionada.marcarPresenca(aluno, presente);
+                aulaSelecionada.assinalarPresenca(aluno, presente);
 
                 System.out.println(aluno.getNome() + " marcado como " + (presente ? "presente" : "ausente"));
                 System.out.println();
