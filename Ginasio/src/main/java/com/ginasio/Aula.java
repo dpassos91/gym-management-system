@@ -161,6 +161,7 @@ public class Aula {
         return presencas.getOrDefault(aluno, false);
     }
 
+    // Mét0do que conta o número de presenças
     public int getNumeroPresencas() {
         return (int) presencas.values().stream().filter(presente -> presente).count();
     }

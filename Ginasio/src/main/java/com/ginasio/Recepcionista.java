@@ -34,6 +34,10 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do de Menu de Recepcionista
     public void menuRecepcionista() {
+        //TODO
+        // Chamamos Ginasio.getInstance() e sempre que necessário ao longo do programa.
+        // É mesmo assim ou deveria estar noutro sítio para não se estar sempre a chamar?
+
         GestaoGinasio ginasio = Ginasio.getInstance();
         boolean continua = true;
 
@@ -1299,8 +1303,8 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para exibir estatísticas
     protected void exibirEstatisticas() {
-        GestaoGinasio gestaoGinasio = Ginasio.getInstance();
-        List<Aula> aulas = gestaoGinasio.getAulas();
+        GestaoGinasio ginasio = Ginasio.getInstance();
+        List<Aula> aulas = ginasio.getAulas();
         Estatisticas estatisticas = new Estatisticas(aulas);
         estatisticas.mostrarEstatisticas();
     }

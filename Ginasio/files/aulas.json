@@ -247,7 +247,16 @@
         }
     },
     {
-        "presencas": [],
+        "presencas": [
+            {
+                "alunoId": "A001",
+                "presente": true
+            },
+            {
+                "alunoId": "A003",
+                "presente": false
+            }
+        ],
         "horario": {
             "dataFim": "2024-12-31",
             "inicio": "12:00",
