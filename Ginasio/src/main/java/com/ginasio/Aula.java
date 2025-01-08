@@ -196,6 +196,7 @@ public class Aula {
         professorJson.put("NIF", this.professor.getNIF());
         professorJson.put("id", this.professor.getId());
         professorJson.put("username", this.professor.getUsername());
+        professorJson.put("password", this.professor.getPassword());
         jsonObject.put("professor", professorJson);
 
         //jsonObject.put("professorId", this.getProfessorId());

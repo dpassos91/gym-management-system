@@ -13,6 +13,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.time.LocalDate;
 import java.util.*;
 
 public class GestaoGinasio {
@@ -97,7 +98,8 @@ public class GestaoGinasio {
             jsonArray.forEach(jsonObject -> {
                 if (jsonObject instanceof JSONObject alunoJsonObject) {
                     Subscricao subscricao = new Subscricao(alunoJsonObject.getJSONObject("subscricao"));
-                    Utilizador utilizador = new Aluno(alunoJsonObject, subscricao);
+                    LocalDate dataInscricao = LocalDate.parse(alunoJsonObject.getString("dataInscricao"));
+                    Utilizador utilizador = new Aluno(alunoJsonObject, subscricao, dataInscricao);
                     adicionarUtilizador(utilizador);
                 }
             });
@@ -322,7 +324,6 @@ public class GestaoGinasio {
         }
     }
 
-
     // Mét0do para logout do sistema
     public void logout() {
         if (utilizadorActual != null) {
@@ -343,13 +344,15 @@ public class GestaoGinasio {
     }
 
     // Mét0do para encontrar utilizar por ID
+    //TODO
+    // Rever se não podemos utilizar este mét0do paras as estatísticas
     public Utilizador encontrarUtilizadorPorID(String ID) {
         for (Utilizador u : utilizadores.values()) {
             if (u.getId().equals(ID)) {
                 return u;
             }
         }
-        return null; // Retorna null se nenhum usuário com esse ID foi encontrado
+        return null;
     }
 
     // Mét0do para actualização geral de ficheiros

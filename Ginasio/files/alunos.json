@@ -7,6 +7,7 @@
         },
         "password": "Olivia90909",
         "tipo": "aluno",
+        "dataInscricao": "2024-06-27",
         "nome": "Olivia",
         "NIF": 123456789,
         "id": "A008",
@@ -20,75 +21,11 @@
         },
         "password": "5k4DanrHrvUHdlfTFtqiiemd61g0rNw6Wu2sXaMGoQ==",
         "tipo": "aluno",
+        "dataInscricao": "2024-09-25",
         "nome": "Camilo",
         "NIF": 23456,
         "id": "A001",
         "username": "camilo"
-    },
-    {
-        "subscricao": {
-            "limiteAulas": 2,
-            "nome": "Regular",
-            "custoMensal": 59.9
-        },
-        "password": "DY0mmZYgGWpGOTjOhMtHO6PR/Bv4PzC0/YcZvKdUvQ==",
-        "tipo": "aluno",
-        "nome": "Paulo",
-        "NIF": 99999,
-        "id": "A004",
-        "username": "pinto"
-    },
-    {
-        "subscricao": {
-            "limiteAulas": 2,
-            "nome": "Regular",
-            "custoMensal": 59.9
-        },
-        "password": "6h7ea+bRv+xRlHYTe7ppL0+c8ULXTh2/itLhikuToA==",
-        "tipo": "aluno",
-        "nome": "Lara",
-        "NIF": 60606,
-        "id": "A006",
-        "username": "lopes"
-    },
-    {
-        "subscricao": {
-            "limiteAulas": -1,
-            "nome": "Livre Trânsito",
-            "custoMensal": 69
-        },
-        "password": "Alberto123",
-        "tipo": "aluno",
-        "nome": "Alberto",
-        "NIF": 987654321,
-        "id": "A010",
-        "username": "albertino"
-    },
-    {
-        "subscricao": {
-            "limiteAulas": 0,
-            "nome": "Off-Peak",
-            "custoMensal": 49
-        },
-        "password": "Cesar123",
-        "tipo": "aluno",
-        "nome": "Otavio",
-        "NIF": 987654321,
-        "id": "A009",
-        "username": "cesar"
-    },
-    {
-        "subscricao": {
-            "limiteAulas": -1,
-            "nome": "Livre Trânsito",
-            "custoMensal": 69
-        },
-        "password": "Carlos123",
-        "tipo": "aluno",
-        "nome": "carlos",
-        "NIF": 987654321,
-        "id": "A007",
-        "username": "carvalheiro"
     },
     {
         "subscricao": {
@@ -98,6 +35,7 @@
         },
         "password": "KckDgiKj79OEBwG70rRTcG2+oIFeYJUtaY80waCtWg==",
         "tipo": "aluno",
+        "dataInscricao": "2024-08-21",
         "nome": "Mariana",
         "NIF": 66666,
         "id": "A003",
@@ -109,12 +47,41 @@
             "nome": "Regular",
             "custoMensal": 59.9
         },
+        "password": "DY0mmZYgGWpGOTjOhMtHO6PR/Bv4PzC0/YcZvKdUvQ==",
+        "tipo": "aluno",
+        "dataInscricao": "2024-02-03",
+        "nome": "Paulo",
+        "NIF": 99999,
+        "id": "A004",
+        "username": "pinto"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": 2,
+            "nome": "Regular",
+            "custoMensal": 59.9
+        },
         "password": "11z8Y0XDu1CqEdf7WOI0hoIT5E7gVg/vY8zWuwqJ8g==",
         "tipo": "aluno",
+        "dataInscricao": "2024-11-16",
         "nome": "Felipe",
         "NIF": 33333,
         "id": "A002",
         "username": "freitas"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": 2,
+            "nome": "Regular",
+            "custoMensal": 59.9
+        },
+        "password": "6h7ea+bRv+xRlHYTe7ppL0+c8ULXTh2/itLhikuToA==",
+        "tipo": "aluno",
+        "dataInscricao": "2024-10-18",
+        "nome": "Lara",
+        "NIF": 60606,
+        "id": "A006",
+        "username": "lopes"
     },
     {
         "subscricao": {
@@ -124,6 +91,7 @@
         },
         "password": "GyMYO8G0s4SBW2Y600R/q7mH69Z2gTG8DBHWgRlZ/w==",
         "tipo": "aluno",
+        "dataInscricao": "2024-03-04",
         "nome": "Carlos",
         "NIF": 30303,
         "id": "A005",
