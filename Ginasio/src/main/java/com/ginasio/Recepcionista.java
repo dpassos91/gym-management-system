@@ -998,9 +998,8 @@ public class Recepcionista extends Utilizador {
         System.out.println("HORÁRIO");
         System.out.println();
         System.out.println("Em que dia da semana se vai realizar a aula?");
-        System.out.println("1. Segunda-feira | 2. Terça-feira | 3. Quarta-feira");
-        System.out.println("4. Quinta-feira | 5. Sexta-feira | 6. Sábado");
-        System.out.println("7. Domingo");
+        System.out.println("1. 2a feira | 2. 3a feira | 3. 4a feira | 4. 5a feira");
+        System.out.println("5. 6a feira | 6. Sábado | 7. Domingo");
         System.out.println("8. Voltar atrás");
         System.out.print("Escolha uma opção: ");
 
@@ -1008,6 +1007,8 @@ public class Recepcionista extends Utilizador {
 
         if (opcao == 8) {
             GestaoGinasio.clearScreen();
+            // TODO
+            // verificar menu comentário abaixo
             //menuGerirAulas();
             return null;
         }
@@ -1027,40 +1028,17 @@ public class Recepcionista extends Utilizador {
         // Parâmetro LocalTime horaInicio
         LocalTime horaInicio = LocalTime.of(inicioAula, 0);
 
-        // Escolha de hora de fim
-//        System.out.println();
-//        System.out.println("As aulas não podem exceder os 60 minutos de duração.");
-//        System.out.print("Por favor, defina hora do final da aula: ");
-//        int fimAula = leHoraAula()+1;
-
-        // Verificação para duração máxima da aula + verificação que aula não pode acabar antes de ter começado
-//        while (fimAula < inicioAula || (fimAula - inicioAula) > 1) {
-//            if (fimAula < inicioAula) {
-//                System.out.println("A hora de fim não pode ser posterior à hora de início.");
-//                System.out.print("Por favor, insira uma hora de final válida: ");
-//                fimAula = verificadorInputs.verificaInputInt();
-//            }
-//            if ((fimAula - inicioAula) > 1) {
-//                System.out.println("As aulas não podem exceder os 60 minutos de duração.");
-//                System.out.print("Por favor, insira uma hora de final válida: ");
-//                fimAula = verificadorInputs.verificaInputInt();
-//            }
-//        }
-
         // Parâmetro LocalTime fimAula
         LocalTime horaFim = LocalTime.of(inicioAula, 0).plusHours(1);
 
-        // DÚVIDA
-        // A mesma questão para os minutos do fim. Da forma como está implementado neste momento apenas assume aulas de 1h.
 
         // Escolha de data de início da aula
         // Escolha de mês de início
         System.out.println();
         System.out.println("As aulas podem ocorrer entre Janeiro e Dezembro.");
         System.out.println();
-        System.out.println("1. Janeiro | 2. Fevereiro | 3. Março | 4. Abril");
-        System.out.println("5. Maio | 6. Junho | 7. Julho | 8. Agosto");
-        System.out.println("9. Setembro | 10. Outubro | 11. Novembro | 12. Dezembro");
+        System.out.println("1. Janeiro | 2. Fevereiro | 3. Março | 4. Abril | 5. Maio | 6. Junho");
+        System.out.println("7. Julho | 8. Agosto | 9. Setembro | 10. Outubro | 11. Novembro | 12. Dezembro");
         System.out.print("Defina o mês de início da aula, escolhendo um dos números acima disponibilizados: ");
         int mesInicioAula = verificadorInputs.verificaInputInt();
 
@@ -1257,6 +1235,38 @@ public class Recepcionista extends Utilizador {
         consultaGeralAulas();
         System.out.println();
 
+        GestaoGinasio ginasio = Ginasio.getInstance();
+
+        while (true) {
+            System.out.print("Digite o ID da aula que deseja cancelar (ou 'sair' para cancelar): ");
+            String aulaID = new VerificadorInputs().verificaInputString();
+
+            if (aulaID.equalsIgnoreCase("sair")) {
+                System.out.println("Operação de cancelamento cancelada.");
+                return;
+            }
+
+            Aula aulaParaRemover = null;
+            for (Aula aula : ginasio.getAulas()) {
+                if (aula.getIDAula().equals(aulaID)) {
+                    aulaParaRemover = aula;
+                    break;
+                }
+            }
+
+            if (aulaParaRemover != null) {
+                ginasio.getAulas().remove(aulaParaRemover);
+                System.out.println("Aula removida com sucesso!");
+                return;
+            } else {
+                System.out.println("ID de aula inválido. Por favor, tente novamente.");
+            }
+        }
+
+
+
+        /*
+
         // Solicitar aula escolhida
         String aulaID;
         boolean aulaSelecionada = false;
@@ -1271,6 +1281,7 @@ public class Recepcionista extends Utilizador {
                     ginasio.getAulas().remove(aula);
                     System.out.println("Aula removida com sucesso!");
                     aulaSelecionada = true;
+                    break;
                 }
 
                 if (!aulaSelecionada) {
@@ -1278,6 +1289,9 @@ public class Recepcionista extends Utilizador {
                 }
             }
         }
+    }
+
+         */
     }
 
     // Mét0d0 para selecionar aluno
