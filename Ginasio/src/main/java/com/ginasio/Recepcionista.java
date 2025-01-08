@@ -19,18 +19,16 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do para consulta de aulas mediante a classe
-    @Override
     public void consultaGeralAulas() {
-        GestaoGinasio gestaoGinasio = Ginasio.getInstance();
-        //
-        List<Aula> aulas = gestaoGinasio.getAulas();
+        List<Aula> aulas = Ginasio.getInstance().getAulas();
         for (Aula aula : aulas) {
             System.out.println(aula.aulaDetalhes());
             System.out.print("Alunos Inscritos: ");
             for (Aluno aluno : aula.getInscricoes()) {
                 System.out.print(aluno.getNome() + ", ");
             }
-            System.out.println("\n");  // Nova linha após listar alunos
+            System.out.println();  // Nova linha após listar alunos
+            System.out.println();  // Linha extra para separar as aulas
         }
     }
 

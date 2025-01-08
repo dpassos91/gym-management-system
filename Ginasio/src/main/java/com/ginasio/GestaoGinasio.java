@@ -1,5 +1,8 @@
 package com.ginasio;
 
+//TODO
+// Quando nos enganamos nas credenciais/quando não encontra utilizador programa crasha (login)
+
 import lombok.Getter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

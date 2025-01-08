@@ -15,17 +15,16 @@ public class Professor extends Utilizador {
     }
 
     // Mét0do para consulta de aulas mediante a classe
-    @Override
     public void consultaGeralAulas() {
         List<Aula> aulas = Ginasio.getInstance().getAulas();
         for (Aula aula : aulas) {
-            System.out.println(aula.toString());
+            System.out.println(aula.aulaDetalhes());
             System.out.print("Alunos Inscritos: ");
-            System.out.println();
             for (Aluno aluno : aula.getInscricoes()) {
                 System.out.print(aluno.getNome() + ", ");
             }
             System.out.println();  // Nova linha após listar alunos
+            System.out.println();  // Linha extra para separar as aulas
         }
     }
 
@@ -43,6 +42,7 @@ public class Professor extends Utilizador {
             System.out.println("2. Gestão Aulas");
             System.out.println("3. Gestão Financeira");
             System.out.println("4. Logout");
+            System.out.println();
             System.out.print("Escolha uma opção: ");
 
             int opcao = leOpcao(4);
@@ -114,28 +114,26 @@ public class Professor extends Utilizador {
 
     // Mét0do de menu para gestão de aulas
     protected void menuProfessorGestaoAulas() {
-        System.out.println("GESTÃO DE AULAS");
-        System.out.println();
+        System.out.println("O que deseja fazer?");
         System.out.println("1. Marcar presenças em Aulas");
         System.out.println("2. Consulta Geral de Aulas");
-        System.out.println("3. Voltar atras");
+        System.out.println("3. Voltar atrás");
         System.out.println();
         System.out.print("Escolha uma opção: ");
 
-        int opcao = leOpcao(4);
+        int opcao = leOpcao(3);
 
         switch (opcao) {
             case 1:
                 GestaoGinasio.clearScreen();
-                System.out.println(); // Mét0do para marcar presenças
+                presencas();
                 break;
 
             case 2:
                 GestaoGinasio.clearScreen();
                 System.out.println("Consulta Geral de Aulas");
+                System.out.println();
                 consultaGeralAulas();
-                System.out.println(); // Met0do que lista todas as aulas no sistema (Ponderar se mostra a disponibilidade de vagas à frente)
-                System.out.println(); // (Implementar?) Questionar se deseja inscrever em alguma aula livre
                 break;
 
             case 3:
