@@ -213,7 +213,7 @@ public class Estatisticas {
                 System.out.println("Erro: Professor com username " + professorUsername + " não encontrado.");
             }
 
-            System.out.printf("%d. %s (Username: %s) - %d aulas\n", contador + 1, nomeProfessor, professorUsername, totalAulas);
+            System.out.printf("%d. %s (Username: %s) - %d aulas\n", contador + 1, nomeProfessor, utilizador.getId(), totalAulas);
             contador++;
         }
     }

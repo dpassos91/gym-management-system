@@ -68,11 +68,7 @@ public class Recepcionista extends Utilizador {
                 }
                 case 3 -> {
                     GestaoGinasio.clearScreen();
-                    //menuRecepcionistaMenuGestaoFinanceira();
-                    System.out.println("O que deseja fazer?");
-                    System.out.println("1. Receber Pagamentos"); // Mét0do para receber pagamentos
-                    System.out.println("2. Consultar Salário"); // Mét0do com o valor base + 0.5€ p/ Aluno, se existirem mais de 50 alunos. Contar alunos e quando eles atingirem o valor actualizar o salário
-                    System.out.println();
+                    menuRecepcionistaMenuGestaoFinanceira();
                 }
                 case 4 -> {
                     GestaoGinasio.clearScreen();
@@ -581,8 +577,9 @@ public class Recepcionista extends Utilizador {
                 int escolha = Integer.parseInt(verificadorInputs.verificaInputString()); // Capturar possível NumberFormatException em produção
                 if (escolha > 0 && escolha <= subs.size()) {
                     Subscricao subEscolhida = subs.get(escolha - 1);
+                    LocalDate dataRegisto = LocalDate.now();
                     JSONObject aluno = Aluno.criarAluno(username, password, nome, nif);
-                    novoUtilizador = new Aluno(aluno, subEscolhida);
+                    novoUtilizador = new Aluno(aluno, subEscolhida, dataRegisto);
                 } else {
                     System.out.println("Opção inválida de subscrição.");
                     return;
@@ -1321,6 +1318,32 @@ public class Recepcionista extends Utilizador {
         List<Aula> aulas = ginasio.getAulas();
         Estatisticas estatisticas = new Estatisticas(aulas);
         estatisticas.mostrarEstatisticas();
+    }
+
+    // Mét0do de Menu para Gestão Financeira
+    protected void menuRecepcionistaMenuGestaoFinanceira() {
+        System.out.println("O que deseja fazer?");
+        System.out.println("1. Receber Pagamentos"); // Mét0do para receber pagamentos
+        System.out.println("2. Consultar Salário"); // Mét0do com o valor base + 0.5€ p/ Aluno, se existirem mais de 50 alunos. Contar alunos e quando eles atingirem o valor actualizar o salário
+    }
+
+    // Mét0do para validar o pagamento do aluno
+    public void validarPagamento(Aluno aluno) {
+        double valorEsperado = aluno.getSubscricao().getCustoMensal();
+        System.out.println("Valor esperado: " + valorEsperado);
+        System.out.print("Digite o valor pago pelo aluno: ");
+
+        Scanner scanner = new Scanner(System.in);
+        double valorPago = scanner.nextDouble();
+
+        if (valorPago == valorEsperado) {
+            aluno.registarPagamento(); // Registra o pagamento no histórico do aluno
+            Pagamento ultimoPagamento = aluno.getHistoricoPagamentos().get(aluno.getHistoricoPagamentos().size() - 1);
+            ultimoPagamento.validarPagamento(); // Marca o último pagamento como validado
+            System.out.println("Pagamento validado com sucesso para " + aluno.getNome());
+        } else {
+            System.out.println("Valor do pagamento inválido.");
+        }
     }
 
     // toJSONObject para gravação em ficheiro

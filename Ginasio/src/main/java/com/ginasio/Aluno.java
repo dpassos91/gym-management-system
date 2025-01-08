@@ -1,9 +1,13 @@
 package com.ginasio;
 
+//TODO
+// Lombok
+
 import lombok.Getter;
 import lombok.Setter;
 import org.json.JSONObject;
 
+import java.time.LocalDate;
 import java.util.*;
 
 public class Aluno extends Utilizador {
@@ -17,9 +21,18 @@ public class Aluno extends Utilizador {
     @Getter
     private List<Aula> aulas = new ArrayList<>();
 
-    public Aluno(JSONObject jsonObject, Subscricao subscricao) {
+    // Armazena data de inscrição do aluno
+    @Getter
+    protected LocalDate dataInscricao;
+
+    // Armazena histórico de pagamentos do aluno
+    private List<Pagamento> historicoPagamentos; // Histórico de pagamentos
+
+    public Aluno(JSONObject jsonObject, Subscricao subscricao, LocalDate dataInscricao) {
         super(jsonObject);
         this.subscricao = subscricao;
+        this.dataInscricao = dataInscricao;
+        this.historicoPagamentos = new ArrayList<>(); // Inicializa a lista de pagamentos
     }
 
     // Mét0do para consulta Geral de Aulas do ponto de vista do Aluno
@@ -60,8 +73,8 @@ public class Aluno extends Utilizador {
                     menuAlunoGestaoAulas();
                     break;
                 case 3:
-                    System.out.println();
-                    System.out.println("Gestão Financeira em manutenção. Boas festas!");
+                    GestaoGinasio.clearScreen();
+                    menuAlunoGestaoFinanceira();
                     break;
                 case 4:
                     GestaoGinasio.clearScreen();
@@ -307,6 +320,51 @@ public class Aluno extends Utilizador {
         System.out.println("Inscrição na aula de " + aula.getTipoAula().getNome() + " cancelada com sucesso!");
     }
 
+    // Mét0do menu de gestão financeira
+    protected void menuAlunoGestaoFinanceira() {
+        System.out.println("O que deseja fazer?");
+        System.out.println("1. Efectuar pagamentos");
+        System.out.println("2. Consultar histórico de pagamentos");
+        System.out.println("3. Voltar atrás");
+        System.out.println();
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(3);
+
+        switch (opcao) {
+            case 1 -> {
+                GestaoGinasio.clearScreen();
+                registarPagamento();
+            }
+            case 2 -> {}
+            case 3 -> {
+                GestaoGinasio.clearScreen();
+                menuAluno();
+            }
+        }
+    }
+
+    // Mét0do para registar um pagamento (sem validação)
+    public void registarPagamento() {
+        double valorPago = this.subscricao.getCustoMensal(); // Obtém o custo mensal da subscrição
+        Pagamento pagamento = new Pagamento(LocalDate.now(), valorPago); // Cria um novo pagamento
+        historicoPagamentos.add(pagamento); // Adiciona ao histórico
+        pagamento.validarPagamento(); // Marca o pagamento como validado
+        System.out.println("Pagamento de " + valorPago + " registado com sucesso!");
+    }
+
+    public List<Pagamento> getHistoricoPagamentos() {
+        return historicoPagamentos;
+    }
+
+    // Mét0do para consultar o histórico de pagamentos
+    public void consultarHistoricoPagamentos() {
+        System.out.println("Histórico de Pagamentos:");
+        for (Pagamento pagamento : historicoPagamentos) {
+            System.out.println("Data: " + pagamento.getDataPagamento() + ", Valor: " + pagamento.getValor() + ", Validado: " + pagamento.valido());
+        }
+    }
+
     // Mét0do que cria um objeto JSON para um novo aluno, caso o utilizador atual seja rececionista
     public static JSONObject criarAluno(String username, String password, String nome, int NIF) {
         if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
@@ -332,6 +390,15 @@ public class Aluno extends Utilizador {
         jsonObject.put("tipo", this.getTipo());
         jsonObject.put("NIF", this.getNIF());
         jsonObject.put("subscricao", this.getSubscricao().toJSONObject());
+
+        // Converte LocalDate para String no formato ISO-8601
+        LocalDate dataInscricao = this.getDataInscricao();
+        if (dataInscricao != null) {
+            jsonObject.put("dataInscricao", dataInscricao.toString()); // Formato: "YYYY-MM-DD"
+        } else {
+            jsonObject.put("dataInscricao", JSONObject.NULL); // Ou pode omitir a chave
+        }
+
         return jsonObject;
     }
 }
