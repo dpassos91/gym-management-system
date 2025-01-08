@@ -14,7 +14,7 @@ public class GravaFicheiros {
 
     private static final Logger log = LogManager.getLogger("LoggerGinasio");
     private static final String DATAPATH = "files//";
-    private static final ConfigReader configReader = new ConfigReader();
+    private static final ConfigLeitor configReader = new ConfigLeitor();
 
     public static void gravarAlteracoes(String tipoFicheiro, JSONArray jsonArray) {
         String filePath = DATAPATH + configReader.getProperty("caminho" + tipoFicheiro);

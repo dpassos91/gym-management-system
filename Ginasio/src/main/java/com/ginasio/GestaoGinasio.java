@@ -16,7 +16,7 @@ public class GestaoGinasio {
 
     static final Logger logger = LogManager.getLogger("LoggerGinasio");
 
-    static final ConfigReader configReader = new ConfigReader();
+    static final ConfigLeitor configReader = new ConfigLeitor();
 
     private String username;
     private String password;

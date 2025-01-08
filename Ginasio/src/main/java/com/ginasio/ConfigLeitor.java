@@ -4,9 +4,7 @@ import java.io.FileInputStream;
 import java.util.Properties;
 import java.util.logging.Logger;
 
-//TODO
-// As mensagens não deveriam estar em PT?
-public class ConfigReader {
+public class ConfigLeitor {
     private final Logger logger = Logger.getLogger(
             Thread.currentThread().getStackTrace()[0].getClassName());
 
@@ -17,13 +15,13 @@ public class ConfigReader {
             FileInputStream fileInputStream = new FileInputStream("src/main/resources/config.properties");
             properties.load(fileInputStream);
         } catch (Exception e) {
-            logger.info("Unable to read Properties file.");
+            logger.info("Impossível ler ficheiro de propriedades.");
         }
         return properties;
     }
 
     public String getProperty(String key) {
-        ConfigReader configReader = new ConfigReader();
+        ConfigLeitor configReader = new ConfigLeitor();
         Properties properties = configReader.initProp();
         return properties.getProperty(key);
     }
