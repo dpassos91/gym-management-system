@@ -66,6 +66,13 @@ public class GestaoGinasio {
         lerAlunos();
         lerProfessores();
         lerRecepcionistas();
+
+        // Após carregar todos os utilizadores, inicialize o contador de IDs
+        List<Utilizador> todosUtilizadores = new ArrayList<>();
+        todosUtilizadores.addAll(getUtilizadores().values()); // Supondo que getUtilizadores() retorna um Map<String, Utilizador>
+
+        Utilizador.inicializarContadorID(todosUtilizadores);
+
     }
 
     // Mét0do para carregar e criar objectos Aluno a partir de um arquivo JSON
