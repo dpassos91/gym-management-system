@@ -236,7 +236,19 @@
             "dataInicio": "2024-01-01",
             "dia": "SUNDAY"
         },
-        "alunos": [],
+        "alunos": [{
+            "subscricao": {
+                "limiteAulas": -1,
+                "nome": "Livre Trânsito",
+                "custoMensal": 69
+            },
+            "password": "KckDgiKj79OEBwG70rRTcG2+oIFeYJUtaY80waCtWg==",
+            "tipo": "aluno",
+            "nome": "Mariana",
+            "NIF": 66666,
+            "id": "A003",
+            "username": "melo"
+        }],
         "capacidade": 12,
         "idAula": "L013",
         "professorId": "P004",
@@ -247,57 +259,21 @@
         }
     },
     {
-        "presencas": [
-            {
-                "alunoId": "A001",
-                "presente": true
-            },
-            {
-                "alunoId": "A003",
-                "presente": false
-            }
-        ],
+        "presencas": [],
         "horario": {
             "dataFim": "2024-12-31",
-            "inicio": "12:00",
-            "fim": "13:00",
+            "inicio": "08:00",
+            "fim": "09:00",
             "dataInicio": "2024-01-01",
             "dia": "MONDAY"
         },
-        "alunos": [
-            {
-                "subscricao": {
-                    "limiteAulas": 2,
-                    "nome": "Regular",
-                    "custoMensal": 59.9
-                },
-                "password": "5k4DanrHrvUHdlfTFtqiiemd61g0rNw6Wu2sXaMGoQ==",
-                "tipo": "aluno",
-                "nome": "Camilo",
-                "NIF": 23456,
-                "id": "A001",
-                "username": "camilo"
-            },
-            {
-                "subscricao": {
-                    "limiteAulas": -1,
-                    "nome": "Livre Trânsito",
-                    "custoMensal": 69
-                },
-                "password": "KckDgiKj79OEBwG70rRTcG2+oIFeYJUtaY80waCtWg==",
-                "tipo": "aluno",
-                "nome": "Mariana",
-                "NIF": 66666,
-                "id": "A003",
-                "username": "melo"
-            }
-        ],
-        "capacidade": 10,
+        "alunos": [],
+        "capacidade": 30,
         "idAula": "L014",
         "professorId": "P003",
         "tipoAula": {
             "nome": "Teste",
-            "intensidade": "Intensivo",
+            "intensidade": "Acessível",
             "descricao": "Aula de teste"
         }
     }

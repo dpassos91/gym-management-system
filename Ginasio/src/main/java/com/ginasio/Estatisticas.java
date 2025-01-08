@@ -162,7 +162,7 @@ public class Estatisticas {
     }
 
     public Professor encontrarProfessorPorId(String id) {
-        Map<String, Utilizador> utilizadores = gestaoGinasio.getUtilizadores();
+        Map<String, Utilizador> utilizadores = Ginasio.getInstance().getUtilizadores();
         Utilizador utilizador = utilizadores.get(id);
         if (utilizador instanceof Professor) {
             return (Professor) utilizador;
