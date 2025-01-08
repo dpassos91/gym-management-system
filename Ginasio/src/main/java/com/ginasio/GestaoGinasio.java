@@ -238,6 +238,85 @@ public class GestaoGinasio {
     // Mét0do para login no sistema
     public void exibirLogin() {
         VerificadorInputs verificadorInputs = new VerificadorInputs();
+
+        while (true) {
+        System.out.println("Bem-vindo ao Ginásio");
+        System.out.print("Credenciais existentes:" + utilizadores + "\n");
+        System.out.println("Introduza as suas credenciais");
+
+
+            System.out.print("Username: ");
+            username = verificadorInputs.verificaInputString();
+
+            System.out.print("Password: ");
+            password = verificadorInputs.verificaInputString();
+
+            Utilizador utilizador = utilizadores.get(username);
+
+            if (utilizador == null) {
+                logger.error("Username não encontrado --> User: " + username);
+                System.out.println();
+                System.out.println("Username não encontrado.");
+            } else {
+                String passwordDesencriptada;
+                try {
+                    passwordDesencriptada = Encriptacao.desencriptaPassword(utilizador.getPassword());
+                } catch (Exception e) {
+                    logger.error("Erro ao desencriptar a senha", e);
+                    System.out.println("Ocorreu um erro. Por favor, tente novamente.");
+                    continue;
+                }
+
+                if (passwordDesencriptada.equals(password)) {
+                    System.out.println("Login efetuado com sucesso, a redirecionar:");
+                    utilizadorActual = utilizador;
+
+                    if (utilizadorActual instanceof Recepcionista recepcionista) {
+                        clearScreen();
+                        logger.info("Login de Recepcionista efetuado --> User: " + utilizador.getUsername());
+                        recepcionista.menuRecepcionista();
+                    } else if (utilizadorActual instanceof Professor professor) {
+                        clearScreen();
+                        logger.info("Login de Professor efetuado --> User: " + utilizador.getUsername());
+                        professor.menuProfessor();
+                    } else if (utilizadorActual instanceof Aluno aluno) {
+                        clearScreen();
+                        logger.info("Login de Aluno efetuado --> User: " + utilizador.getUsername());
+                        aluno.menuAluno();
+                    }
+                    return;
+                } else {
+                    logger.error("Senha incorreta --> User: " + username);
+                    System.out.println();
+                    System.out.println("Password incorreta.");
+                }
+            }
+
+            System.out.println();
+            System.out.println("Deseja tentar novamente?");
+            System.out.println("1. Sim");
+            System.out.println("2. Não");
+            System.out.println();
+            System.out.print("Escolha uma opção: ");
+
+            //TODO
+            // Ver metodo leOpcao (mudança para static)
+
+            int escolha = Utilizador.leOpcao(2);
+
+            if (escolha == 2) {
+                GestaoGinasio.clearScreen();
+                logger.info("Sessão encerrada sem autenticação.");
+                System.out.println("Obrigado por utilizar os nossos serviços :)");
+                logout();
+                return;
+            }
+            clearScreen();
+        }
+    }
+
+    /*public void exibirLogin() {
+        VerificadorInputs verificadorInputs = new VerificadorInputs();
         System.out.println("Bem-vindo ao Ginásio");
         System.out.print("Credenciais existentes:" + utilizadores + "\n");
         System.out.println("Introduza as suas credenciais");
@@ -277,29 +356,32 @@ public class GestaoGinasio {
             }
         } else {
             logger.error("Credenciais inválidas --> User: " + username);
-            System.out.print("Credenciais inválidas. Deseja tentar novamente? (sim/não): ");
-            String resposta = verificadorInputs.verificaInputString().toLowerCase();
+            System.out.println();
+            System.out.println("Credenciais inválidas. Deseja tentar novamente?");
+            System.out.println("1. Sim");
+            System.out.println("2. Não");
+            System.out.println();
+            System.out.print("Escolha uma opção: ");
 
             //TODO
-            // Colocar como no resto do programa com escolha e de 1 e 2
+            // Perguntar ao Nuno se é boa prática chamar aqui o utilizador
 
-            while (!resposta.equals("não") && !resposta.equals("sim")) {
-                System.out.print("Resposta inválida. Por favor, responda com 'sim' ou 'não': ");
-                resposta = verificadorInputs.verificaInputString().toLowerCase();
-            }
-            if (resposta.equals("sim")) {
-                clearScreen();
-                exibirLogin();
-            }
+            int escolha = utilizador.leOpcao(2);
 
-            if (resposta.equals("não")) {
-                GestaoGinasio.clearScreen();
-                logger.info("Sessão encerrada sem autenticação.");
-                System.out.println("Obrigado por utilizar os nossos serviços :)");
-                logout();
+            switch (escolha) {
+                case 1:
+                    clearScreen();
+                    exibirLogin();
+                    break;
+                case 2:
+                    GestaoGinasio.clearScreen();
+                    logger.info("Sessão encerrada sem autenticação.");
+                    System.out.println("Obrigado por utilizar os nossos serviços :)");
+                    logout();
+                    break;
             }
         }
-    }
+    }*/
 
     // Mét0do para logout do sistema
     public void logout() {

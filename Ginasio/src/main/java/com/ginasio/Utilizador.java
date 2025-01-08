@@ -59,8 +59,11 @@ public abstract class Utilizador {
         return prefix + String.format("%03d", novoId);
     }
 
+    //TODO
+    // Mudança para static para permitir validação no início do programa. Boa prática?
+
     // Mét0do para ler e validar a opção escolhida
-    public int leOpcao(int maxOpcao) {
+    public static int leOpcao(int maxOpcao) {
         int opcao;
         while (true) {
             try {
