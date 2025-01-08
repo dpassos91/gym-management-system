@@ -138,7 +138,7 @@ public class Estatisticas {
         }
     }
 
-    // Mét0do para mostrar o top5 alunos com maior dívida
+    // Mét0do para mostrar o top5 alunos com maior dívidagit
 
     // Mét0do para mostrar professores com mais aulas lecionadas
     public void mostrarTop5ProfessoresMaisHoras() {
@@ -236,4 +236,6 @@ public class Estatisticas {
 
         return null; // Retorna null se não encontrar um professor
     }
+
+    //Deixado aqui propositadamente para perceber o que se passa com o git
 }
