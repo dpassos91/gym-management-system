@@ -56,22 +56,52 @@ public class VerificadorInputs {
     }
 
     // Mét0do que valida e recolhe um nome de utilizador conforme critérios específicos
-    public String verificaUsername(){
+    public String verificaUsername() {
         String username;
         Pattern pattern = Pattern.compile("^[a-z]{5,12}$");
         Matcher matcher;
-        do{
+        boolean usernameValido;
+
+        do {
             System.out.print("Escolha um username para o Utilizador: ");
-            username = new VerificadorInputs().verificaInputString();
+            username = this.verificaInputString();
             assert username != null;
             matcher = pattern.matcher(username);
+            usernameValido = matcher.matches();
 
-            if (!matcher.matches()) {
+            if (!usernameValido) {
                 System.out.println("Username inválido. Deve ter entre 5 a 12 caracteres e letras de \"a\" a \"z\", minúsculas.");
+            } else if (Ginasio.getInstance().getUtilizadores().containsKey(username)) {
+                System.out.println("Este username já está em uso. Por favor, escolha outro.");
+                usernameValido = false;
             }
-        } while(!matcher.matches() && !Ginasio.getInstance().getUtilizadores().containsKey(username));
+        } while (!usernameValido);
+
         return username;
     }
+
+
+
+
+
+
+
+//    public String verificaUsername(){
+//        String username;
+//        Pattern pattern = Pattern.compile("^[a-z]{5,12}$");
+//        Matcher matcher;
+//        do{
+//            System.out.print("Escolha um username para o Utilizador: ");
+//            username = new VerificadorInputs().verificaInputString();
+//            assert username != null;
+//            matcher = pattern.matcher(username);
+//
+//            if (!matcher.matches()) {
+//                System.out.println("Username inválido. Deve ter entre 5 a 12 caracteres e letras de \"a\" a \"z\", minúsculas.");
+//            }
+//        } while(!matcher.matches() && !Ginasio.getInstance().getUtilizadores().containsKey(username));
+//        return username;
+//    }
 
     // Mét0do que valida e recolhe uma palavra-passe de utilizador conforme critérios específicos.
     public String verificaPassword(){

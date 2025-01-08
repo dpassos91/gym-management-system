@@ -9,7 +9,7 @@
         "tipo": "aluno",
         "nome": "Olivia",
         "NIF": 123456789,
-        "id": "A001",
+        "id": "A008",
         "username": "oliveira"
     },
     {
@@ -24,19 +24,6 @@
         "NIF": 23456,
         "id": "A001",
         "username": "camilo"
-    },
-    {
-        "subscricao": {
-            "limiteAulas": -1,
-            "nome": "Livre Trânsito",
-            "custoMensal": 69
-        },
-        "password": "KckDgiKj79OEBwG70rRTcG2+oIFeYJUtaY80waCtWg==",
-        "tipo": "aluno",
-        "nome": "Mariana",
-        "NIF": 66666,
-        "id": "A003",
-        "username": "melo"
     },
     {
         "subscricao": {
@@ -57,12 +44,64 @@
             "nome": "Regular",
             "custoMensal": 59.9
         },
-        "password": "11z8Y0XDu1CqEdf7WOI0hoIT5E7gVg/vY8zWuwqJ8g==",
+        "password": "6h7ea+bRv+xRlHYTe7ppL0+c8ULXTh2/itLhikuToA==",
         "tipo": "aluno",
-        "nome": "Felipe",
-        "NIF": 33333,
-        "id": "A002",
-        "username": "freitas"
+        "nome": "Lara",
+        "NIF": 60606,
+        "id": "A006",
+        "username": "lopes"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": -1,
+            "nome": "Livre Trânsito",
+            "custoMensal": 69
+        },
+        "password": "Alberto123",
+        "tipo": "aluno",
+        "nome": "Alberto",
+        "NIF": 987654321,
+        "id": "A010",
+        "username": "albertino"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": 0,
+            "nome": "Off-Peak",
+            "custoMensal": 49
+        },
+        "password": "Cesar123",
+        "tipo": "aluno",
+        "nome": "Otavio",
+        "NIF": 987654321,
+        "id": "A009",
+        "username": "cesar"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": -1,
+            "nome": "Livre Trânsito",
+            "custoMensal": 69
+        },
+        "password": "Carlos123",
+        "tipo": "aluno",
+        "nome": "carlos",
+        "NIF": 987654321,
+        "id": "A007",
+        "username": "carvalheiro"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": -1,
+            "nome": "Livre Trânsito",
+            "custoMensal": 69
+        },
+        "password": "KckDgiKj79OEBwG70rRTcG2+oIFeYJUtaY80waCtWg==",
+        "tipo": "aluno",
+        "nome": "Mariana",
+        "NIF": 66666,
+        "id": "A003",
+        "username": "melo"
     },
     {
         "subscricao": {
@@ -70,12 +109,12 @@
             "nome": "Regular",
             "custoMensal": 59.9
         },
-        "password": "6h7ea+bRv+xRlHYTe7ppL0+c8ULXTh2/itLhikuToA==",
+        "password": "11z8Y0XDu1CqEdf7WOI0hoIT5E7gVg/vY8zWuwqJ8g==",
         "tipo": "aluno",
-        "nome": "Lara",
-        "NIF": 60606,
-        "id": "A006",
-        "username": "lopes"
+        "nome": "Felipe",
+        "NIF": 33333,
+        "id": "A002",
+        "username": "freitas"
     },
     {
         "subscricao": {

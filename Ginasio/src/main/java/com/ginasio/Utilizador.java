@@ -462,5 +462,14 @@ public abstract class Utilizador {
                 ", nome='" + nome + '\'' +
                 '}';
     }
+
+    public static void inicializarContadorID(Collection<Utilizador> utilizadores) {
+        for (Utilizador utilizador : utilizadores) {
+            String className = utilizador.getClass().getSimpleName();
+            String idStr = utilizador.getId().substring(1); // Remove o prefixo
+            int id = Integer.parseInt(idStr);
+            contadorIDPorClasse.merge(className, id, Integer::max);
+        }
+    }
 }
 
