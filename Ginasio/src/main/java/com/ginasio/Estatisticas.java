@@ -11,9 +11,6 @@ public class Estatisticas {
     }
 
     public void mostrarEstatisticas() {
-        // GestaoGinasio ginasio = Ginasio.getInstance();
-        // boolean continua = true;
-
         System.out.println("O que deseja ver?");
         System.out.println("1. Top 5 Aulas com maior presença");
         System.out.println("2. Top 5 Aulas com menor presença");
@@ -45,17 +42,25 @@ public class Estatisticas {
                 GestaoGinasio.clearScreen();
                 listarAlunosComMaisPresencas();
             }
-            case 5 -> {}
+            case 5 -> {
+            }
             case 6 -> {
                 GestaoGinasio.clearScreen();
                 mostrarTop5ProfessoresMaisHoras();
             }
-            case 7 -> {}
-            case 8 -> {}
+            case 7 -> {
+                GestaoGinasio.clearScreen();
+                mostrarTop5ProfessoresMenosHoras();
+            }
+            case 8 -> {
+                GestaoGinasio.clearScreen();
+                mostrarEstatisticas();
+            }
         }
 
     }
 
+    // Mét0do para mostrar top5 de aulas com mais presenças
     private void mostrarTop5AulasMaisPresencas() {
         System.out.println("Top 5 Aulas com Mais Presenças:");
         List<Aula> aulasSorted = new ArrayList<>(aulas);
@@ -63,6 +68,7 @@ public class Estatisticas {
         mostrarTop5(aulasSorted);
     }
 
+    // Mét0do para mostrar top5 de aulas com menos presenças
     private void mostrarTop5AulasMenosPresencas() {
         System.out.println("Top 5 Aulas com Menos Presenças:");
         List<Aula> aulasSorted = new ArrayList<>(aulas);
@@ -71,6 +77,7 @@ public class Estatisticas {
         mostrarTop5(aulasSorted);
     }
 
+    // Mét0do para mostrar top 5
     private void mostrarTop5(List<Aula> aulasSorted) {
         for (int i = 0; i < Math.min(5, aulasSorted.size()); i++) {
             Aula aula = aulasSorted.get(i);
@@ -79,6 +86,7 @@ public class Estatisticas {
         }
     }
 
+    // Mét0do para mostrar alunos que nunca participaram numa aula
     public void listarAlunosSemParticipacao() {
         GestaoGinasio ginasio = Ginasio.getInstance();
         List<Aluno> todosAlunos = ginasio.getUtilizadores().values().stream()
@@ -106,6 +114,7 @@ public class Estatisticas {
         }
     }
 
+    // Mét0do para mostrar alunos com mais presenças em aulas
     public void listarAlunosComMaisPresencas() {
         Map<Aluno, Integer> presencasPorAluno = new HashMap<>();
 
@@ -129,99 +138,104 @@ public class Estatisticas {
         }
     }
 
+    // Mét0do para mostrar o top5 alunos com maior dívidagit
+
+    // Mét0do para mostrar professores com mais aulas lecionadas
     public void mostrarTop5ProfessoresMaisHoras() {
         System.out.println("Top 5 de Professores com maior número de aulas lecionadas:");
 
-        // Criar um mapa para armazenar o total de aulas por ID de professor
-        Map<String, Integer> aulasPorProfessorId = new HashMap<>();
+        Map<String, Integer> aulasPorProfessorUsername = new HashMap<>();
 
-        // Contar o número de aulas para cada ID de professor
+        // Contabiliza o número de aulas por professor usando username
         for (Aula aula : aulas) {
-            String professorId = aula.getProfessorId(); // Obtém o ID do professor como String
-            aulasPorProfessorId.put(professorId, aulasPorProfessorId.getOrDefault(professorId, 0) + 1);
+            String professorUsername = aula.professor.getUsername(); // Usando getUsername
+            aulasPorProfessorUsername.put(professorUsername, aulasPorProfessorUsername.getOrDefault(professorUsername, 0) + 1);
         }
 
-        // Ordenar os IDs dos professores pelo número de aulas (decrescente)
-        List<Map.Entry<String, Integer>> listaOrdenada = new ArrayList<>(aulasPorProfessorId.entrySet());
+        // Ordena a lista de professores com base no número de aulas
+        List<Map.Entry<String, Integer>> listaOrdenada = new ArrayList<>(aulasPorProfessorUsername.entrySet());
         listaOrdenada.sort((e1, e2) -> e2.getValue().compareTo(e1.getValue()));
 
-        // Exibir os top 5 professores
         int contador = 0;
         for (Map.Entry<String, Integer> entry : listaOrdenada) {
             if (contador >= 5) break;
-            String professorId = entry.getKey();
+
+            String professorUsername = entry.getKey();
             int totalAulas = entry.getValue();
 
-            // Aqui você pode buscar o nome do professor a partir do ID
-            Professor professor = encontrarProfessorPorId(professorId); // Método fictício para obter o Professor pelo ID
-            String nomeProfessor = (professor != null) ? professor.getNome() : "Desconhecido";
+            // Obtém o utilizador correspondente ao username do professor
+            Utilizador utilizador = encontrarProfessorPorUsername(professorUsername);
 
-            System.out.printf("%d. %s (ID: %s) - %d aulas\n", contador + 1, nomeProfessor, professorId, totalAulas);
+            // Verifica se o utilizador foi encontrado e obtém o nome
+            String nomeProfessor = (utilizador instanceof Professor) ? utilizador.getNome() : "Desconhecido";
+
+            // Se o nome for "Desconhecido", loga um erro para depuração
+            if (nomeProfessor.equals("Desconhecido")) {
+                System.out.println("Erro: Professor com username " + professorUsername + " não encontrado.");
+            }
+
+            System.out.printf("%d. %s (ID: %s) - %d aulas\n", contador + 1, nomeProfessor, utilizador.getId(), totalAulas);
             contador++;
         }
     }
 
-    public Professor encontrarProfessorPorId(String id) {
-        Map<String, Utilizador> utilizadores = Ginasio.getInstance().getUtilizadores();
-        Utilizador utilizador = utilizadores.get(id);
-        if (utilizador instanceof Professor) {
-            return (Professor) utilizador;
+    // Mét0do para mostrar professores com menos aulas lecionadas
+    public void mostrarTop5ProfessoresMenosHoras() {
+        System.out.println("Top 5 de Professores com menor número de aulas lecionadas:");
+
+        Map<String, Integer> aulasPorProfessorUsername = new HashMap<>();
+
+        // Contabiliza o número de aulas por professor usando username
+        for (Aula aula : aulas) {
+            String professorUsername = aula.professor.getUsername(); // Usando getUsername
+            aulasPorProfessorUsername.put(professorUsername, aulasPorProfessorUsername.getOrDefault(professorUsername, 0) + 1);
         }
-        return null; // Retorna null se não encontrar ou se não for um Professor
+
+        // Ordena a lista de professores com base no número de aulas em ordem crescente
+        List<Map.Entry<String, Integer>> listaOrdenada = new ArrayList<>(aulasPorProfessorUsername.entrySet());
+        listaOrdenada.sort(Map.Entry.comparingByValue()); // Ordena em ordem crescente
+
+        int contador = 0;
+        for (Map.Entry<String, Integer> entry : listaOrdenada) {
+            if (contador >= 5) break;
+
+            String professorUsername = entry.getKey();
+            int totalAulas = entry.getValue();
+
+            // Obtém o utilizador correspondente ao username do professor
+            Utilizador utilizador = encontrarProfessorPorUsername(professorUsername);
+
+            // Verifica se o utilizador foi encontrado e obtém o nome
+            String nomeProfessor = (utilizador instanceof Professor) ? utilizador.getNome() : "Desconhecido";
+
+            // Se o nome for "Desconhecido", loga um erro para depuração
+            if (nomeProfessor.equals("Desconhecido")) {
+                System.out.println("Erro: Professor com username " + professorUsername + " não encontrado.");
+            }
+
+            System.out.printf("%d. %s (Username: %s) - %d aulas\n", contador + 1, nomeProfessor, professorUsername, totalAulas);
+            contador++;
+        }
     }
 
-    /*public void mostrarTop5ProfessoresMaisHoras() {
-        System.out.println("Top 5 de Professores com maior número de aulas lecionadas:");
-
-        // Criar um mapa para armazenar o total de aulas por professor
-        Map<Professor, Integer> aulasPorProfessor = new HashMap<>();
-
-        // Contar o número de aulas para cada professor
-        for (Aula aula : aulas) {
-            Professor professor = aula.getProfessor();
-            aulasPorProfessor.put(professor, aulasPorProfessor.getOrDefault(professor, 0) + 1);
+    // Mét0do para encontrar professor por username
+    public Utilizador encontrarProfessorPorUsername(String username) {
+        if (username == null || username.isEmpty()) {
+            return null;
         }
 
-        // Ordenar os professores pelo número de aulas (decrescente)
-        List<Map.Entry<Professor, Integer>> listaOrdenada = new ArrayList<>(aulasPorProfessor.entrySet());
-        listaOrdenada.sort((e1, e2) -> e2.getValue().compareTo(e1.getValue()));
+        GestaoGinasio ginasio = Ginasio.getInstance();
+        Map<String, Utilizador> utilizadores = ginasio.getUtilizadores();
 
-        // Exibir os top 5 professores
-        int contador = 0;
-        for (Map.Entry<Professor, Integer> entry : listaOrdenada) {
-            if (contador >= 5) break;
-            Professor professor = entry.getKey();
-            int totalAulas = entry.getValue();
-            System.out.printf("%d. %s - %d aulas\n", contador + 1, professor.getNome(), totalAulas);
-            contador++;
-        }
-    }*/
-
-    /*public void mostrarTop5ProfessoresMaisHoras() {
-        System.out.println("Top 5 de Professores com maior número de horas de aulas lecionadas:");
-
-        // Criar um mapa para armazenar o total de horas por professor
-        Map<Professor, Integer> horasPorProfessor = new HashMap<>();
-
-        // Calcular o total de horas para cada professor
-        for (Aula aula : aulas) {
-            Professor professor = aula.getProfessorId();
-            int duracaoAula = aula.getDuracao(); // Assumindo que a duração está em horas
-            horasPorProfessor.put(professor, horasPorProfessor.getOrDefault(professor, 0) + duracaoAula);
+        // Percorre o mapa para encontrar o utilizador pelo username
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador.getUsername().equals(username)) {
+                return utilizador; // Retorna o utilizador encontrado
+            }
         }
 
-        // Ordenar os professores pelo número de horas (decrescente)
-        List<Map.Entry<Professor, Integer>> listaOrdenada = new ArrayList<>(horasPorProfessor.entrySet());
-        listaOrdenada.sort((e1, e2) -> e2.getValue().compareTo(e1.getValue()));
+        return null; // Retorna null se não encontrar um professor
+    }
 
-        // Exibir os top 5 professores
-        int contador = 0;
-        for (Map.Entry<Professor, Integer> entry : listaOrdenada) {
-            if (contador >= 5) break;
-            Professor professor = entry.getKey();
-            int totalHoras = entry.getValue();
-            System.out.printf("%d. %s - %d horas\n", contador + 1, professor.getNome(), totalHoras);
-            contador++;
-        }
-    }*/
+    //Deixado aqui propositadamente para perceber o que se passa com o git
 }

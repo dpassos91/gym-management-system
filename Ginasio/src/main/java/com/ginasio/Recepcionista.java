@@ -1186,7 +1186,7 @@ public class Recepcionista extends Utilizador {
                 .filter(prof ->
                         ginasio.getAulas().stream()
                                 .noneMatch(aulaExistente ->
-                                        aulaExistente.getProfessorId().equals(prof.getId()) &&
+                                        aulaExistente.professor.getId().equals(prof.getId()) &&
                                                 aulaExistente.getHorario().conflitoHorarios(novoHorario)))
                 .findFirst();
 
