@@ -17,8 +17,9 @@ import static com.ginasio.GestaoGinasio.logger;
 public abstract class Utilizador {
     // Armazena contadores de ID por classe
     private static final Map<String, Integer> contadorIDPorClasse = new HashMap<>();
-    // Getter para id
+    // Getter e Setter para id
     @Getter
+    @Setter
     private String id;
     // Getter e Setter para username
     @Getter

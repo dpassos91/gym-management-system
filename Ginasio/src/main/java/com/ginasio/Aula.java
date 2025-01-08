@@ -20,7 +20,8 @@ public class Aula {
     // Getter e Setter para professor
     @Getter
     @Setter
-    public String professorId;
+    //public String professorId;
+    public Professor professor;
     // Getter e Setter para tipo de aula
     @Getter
     @Setter
@@ -40,11 +41,12 @@ public class Aula {
     public Aula(JSONObject jsonObject) {
         this.limiteParticipantes = jsonObject.getInt("capacidade");
         Horario horario = new Horario(jsonObject.getJSONObject("horario"));
-        String profId = jsonObject.getString("professorId");
-        Professor professor = null;
+        Professor professor = new Professor(jsonObject.getJSONObject("professor"));
+        //String profId = jsonObject.getString("professor");
+        //Professor professor = null;
         for (Utilizador utilizador : Ginasio.getInstance().getUtilizadores().values()) {
             if (utilizador instanceof Professor prof) {
-                if (prof.getId().equals(profId)) {
+                if (prof.getId().equals(professor.getId())) {
                     professor = (Professor) utilizador;
                     break;
                 }
@@ -55,7 +57,7 @@ public class Aula {
         TipoAula tipoAula = new TipoAula(jsonObject.getJSONObject("tipoAula"));
 
         this.horario = horario;
-        this.professorId = profId;
+        this.professor = professor;
         this.tipoAula = tipoAula;
         // optString Lê id a partir do ficheiro, e se não houver aplica o mét0do para gerar
         this.idAula = jsonObject.optString("idAula", gerarIdAula());
@@ -141,7 +143,7 @@ public class Aula {
                 this.getHorario().getHoraInicio(),
                 this.getHorario().getHoraFim(),
                 (this.getLimiteParticipantes() - this.getAlunosInscritos().size()),
-                this.getProfessorId(),
+                this.professor.getId(),
                 this.getTipoAula().getDescricao(),
                 this.getTipoAula().getIntensidade());
     }
@@ -187,7 +189,16 @@ public class Aula {
         tipoAulaJson.put("intensidade", this.tipoAula.getIntensidade());
         jsonObject.put("tipoAula", tipoAulaJson);
 
-        jsonObject.put("professorId", this.getProfessorId());
+        // Adicionar Professor
+        JSONObject professorJson = new JSONObject();
+        professorJson.put("nome", this.professor.getNome());
+        professorJson.put("tipo", this.professor.getTipo());
+        professorJson.put("NIF", this.professor.getNIF());
+        professorJson.put("id", this.professor.getId());
+        professorJson.put("username", this.professor.getUsername());
+        jsonObject.put("professor", professorJson);
+
+        //jsonObject.put("professorId", this.getProfessorId());
         jsonObject.put("capacidade", this.getLimiteParticipantes());
 
         // Adicionar alunos inscritos
