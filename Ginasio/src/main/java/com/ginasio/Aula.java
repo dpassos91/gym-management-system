@@ -41,19 +41,21 @@ public class Aula {
     public Aula(JSONObject jsonObject) {
         this.limiteParticipantes = jsonObject.getInt("capacidade");
         Horario horario = new Horario(jsonObject.getJSONObject("horario"));
-        Professor professor = new Professor(jsonObject.getJSONObject("professor"));
-        //String profId = jsonObject.getString("professor");
-        //Professor professor = null;
-        for (Utilizador utilizador : Ginasio.getInstance().getUtilizadores().values()) {
-            if (utilizador instanceof Professor prof) {
-                if (prof.getId().equals(professor.getId())) {
-                    professor = (Professor) utilizador;
+
+        Professor professor = null;
+
+        for(Utilizador utilizador : Ginasio.getInstance().getUtilizadores().values()){
+            if(utilizador instanceof Professor prof){
+                JSONObject profJSONObject = jsonObject.getJSONObject("professor");
+                if(profJSONObject.getString("id").equals(prof.getId())){
+                    professor = prof;
                     break;
                 }
             }
         }
 
-        assert professor != null;
+        // Assert para parar caso professor seja null
+        Objects.requireNonNull(professor);
         TipoAula tipoAula = new TipoAula(jsonObject.getJSONObject("tipoAula"));
 
         this.horario = horario;
@@ -196,7 +198,7 @@ public class Aula {
         professorJson.put("NIF", this.professor.getNIF());
         professorJson.put("id", this.professor.getId());
         professorJson.put("username", this.professor.getUsername());
-        professorJson.put("password", this.professor.getPassword());
+        //professorJson.put("password", this.professor.getPassword());
         jsonObject.put("professor", professorJson);
 
         //jsonObject.put("professorId", this.getProfessorId());

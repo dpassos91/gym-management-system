@@ -199,7 +199,7 @@ public class Professor extends Utilizador {
         System.out.println();
     }
 
-    // Mét0do que converte informações de Professor para formato JSON
+    // Mét0do que converte informações de Professor para formato JSON (leitura e gravação do professor.json)
     public JSONObject toJSONObject() {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("username", this.getUsername());

@@ -249,9 +249,9 @@ public class GestaoGinasio {
         VerificadorInputs verificadorInputs = new VerificadorInputs();
 
         while (true) {
-        System.out.println("Bem-vindo ao Ginásio");
-        System.out.print("Credenciais existentes:" + utilizadores + "\n");
-        System.out.println("Introduza as suas credenciais");
+            System.out.println("Bem-vindo ao Ginásio");
+            System.out.print("Credenciais existentes:" + utilizadores + "\n");
+            System.out.println("Introduza as suas credenciais");
 
 
             System.out.print("Username: ");
@@ -422,12 +422,8 @@ public class GestaoGinasio {
         JSONArray jsonArray = new JSONArray();
         for (Utilizador utilizador : utilizadores.values()) {
             if (utilizador instanceof Professor professor) {
+                //Mét0do separada por forma a não gravar informação sensível, como a password.
                 JSONObject jsonObject = professor.toJSONObject();
-//                try {
-//                    jsonObject.put("password", Encriptacao.encriptaPassword(jsonObject.getString("password")));
-//                } catch (Exception e) {
-//                    throw new RuntimeException(e);
-//                }
                 jsonArray.put(jsonObject);
             }
         }
