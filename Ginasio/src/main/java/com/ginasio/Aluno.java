@@ -369,7 +369,7 @@ public class Aluno extends Utilizador {
 
     public static JSONObject criarAluno(String username, String password, String nome, int NIF) {
         if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
-            throw new RuntimeException("Querias batatinhas com enguias! :)");
+            throw new RuntimeException("Querias batatinhas com enguias! :)"); //TODO É PARA FICAR?
         } else {
             return new JSONObject(Map.of(
                     "username", username,
