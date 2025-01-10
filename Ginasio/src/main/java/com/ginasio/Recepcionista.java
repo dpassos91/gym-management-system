@@ -292,50 +292,61 @@ public class Recepcionista extends Utilizador {
     public void alterarSubscricao() {
         VerificadorInputs verificadorInputs = new VerificadorInputs();
         GestaoGinasio ginasio = Ginasio.getInstance();
+
         listarAlunos();
         System.out.println();
         System.out.print("Digite o ID do aluno cuja subscrição deseja alterar: ");
         String alunoID = verificadorInputs.verificaInputString();
 
-        // Acesso ao hashmap de utilizadores para encontrar o aluno
-        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
-        Utilizador aluno = ginasio.encontrarUtilizadorPorID(alunoID);
-        System.out.println();
-        if (aluno instanceof Aluno) {
-            System.out.println("Nome: " + aluno.getNome());
-            System.out.println("NIF: " + aluno.getNIF());
-            System.out.println("Username: " + aluno.getUsername());
-            System.out.println("Tipo de Subscrição: " + ((Aluno) aluno).getSubscricao().getNome());
-            System.out.println("ID: " + aluno.getId());
-
-            // Listar as subscrições disponíveis
-            ArrayList<Subscricao> subs = ginasio.getSubs();
-            System.out.println();
-            System.out.println("Subscrições disponíveis:");
-            for (int i = 0; i < subs.size(); i++) {
-                System.out.println((i + 1) + ". " + subs.get(i).getNome());
-            }
-
-            // Solicitar escolha da nova subscrição
-            System.out.println();
-            System.out.print("Escolha a nova subscrição: ");
-            int escolha = Integer.parseInt(verificadorInputs.verificaInputString()); // Capturar possível NumberFormatException em produção
-            if (escolha > 0 && escolha <= subs.size()) {
-                ((Aluno) aluno).setSubscricao(subs.get(escolha - 1));
-                System.out.printf("Subscrição alterada com sucesso para: %s%n", ((Aluno) aluno).getSubscricao().getNome());
-
-                // TODO
-                //  verificar porque não apresenta a mensagem de sucesso na consola
-
-                logger.info("Subscrição alterada com sucesso para: %s".formatted(((Aluno) aluno).getSubscricao().getNome()));
-                ginasio.atualizarAlunos();
-            } else {
-                System.out.println("Opção inválida.");
-            }
-        } else {
-            System.out.println("Nenhum aluno encontrado com o ID fornecido.");
+        Utilizador utilizador = ginasio.encontrarUtilizadorPorID(alunoID);
+        if (!(utilizador instanceof Aluno)) {
+            System.out.println("Utilizador não encontrado ou não é um aluno.");
+            return;
         }
 
+        Aluno aluno = (Aluno) utilizador;
+        exibirInformacoesAluno(aluno);
+
+        Subscricao novaSubscricao = escolherNovaSubscricao(aluno, ginasio.getSubs());
+        if (novaSubscricao != null) {
+            aluno.setSubscricao(novaSubscricao);
+            System.out.println("\nSubscrição alterada com sucesso para: " + novaSubscricao.getNome() + ".");
+        }
+    }
+
+    // Mét0do para exibir infos sobre aluno
+    private void exibirInformacoesAluno(Aluno aluno) {
+        System.out.println("\nInformações do Aluno:");
+        System.out.println("Nome: " + aluno.getNome());
+        System.out.println("NIF: " + aluno.getNIF());
+        System.out.println("Username: " + aluno.getUsername());
+        System.out.println("Tipo de Subscrição: " + aluno.getSubscricao().getNome());
+        System.out.println("ID: " + aluno.getId());
+    }
+
+    // Mét0do para escolher nova subscrição para um aluno
+    private Subscricao escolherNovaSubscricao(Aluno aluno, ArrayList<Subscricao> subs) {
+        Subscricao escolha;
+
+        do {
+            System.out.println("\nTipos de subscrições disponíveis:");
+            for (int i = 0; i < subs.size(); i++) {
+                Subscricao sub = subs.get(i);
+                System.out.printf("%d. %s | Limitações: %s | Custo Mensal: %.2f€\n",
+                        i + 1, sub.getNome(), sub.getDescricaoLimiteAulas(), sub.getCustoMensal());
+            }
+
+            System.out.print("\nEscolha uma opção: ");
+            int opcao = leOpcao(3);
+            escolha = subs.get(opcao - 1);
+
+            if (escolha.getNome().equals(aluno.getSubscricao().getNome())) {
+                System.out.println("A subscrição escolhida é igual à subscrição atual.");
+                System.out.println("Por favor, escolha uma subscrição diferente.");
+            }
+        } while (escolha.getNome().equals(aluno.getSubscricao().getNome()));
+
+        return escolha;
     }
 
     // Mét0do para alterar username
@@ -1172,22 +1183,36 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para validar o pagamento do aluno
     public void validarPagamento(Aluno aluno) {
-        double valorEsperado = aluno.getSubscricao().getCustoMensal();
-        System.out.println("Valor esperado: " + valorEsperado);
-        System.out.print("Digite o valor pago pelo aluno: ");
+        VerificadorInputs verificador = new VerificadorInputs();
+        List<Pagamento> pagamentosPendentes = aluno.getPagamentosSolicitados();
 
-        Scanner scanner = new Scanner(System.in);
-        double valorPago = scanner.nextDouble();
-
-        if (valorPago == valorEsperado) {
-            aluno.registarPagamento();
-            Pagamento ultimoPagamento = aluno.getHistoricoPagamentos().get(aluno.getHistoricoPagamentos().size() - 1);
-            ultimoPagamento.validarPagamento();
-            System.out.println("Pagamento validado com sucesso para " + aluno.getNome());
-        } else {
-            System.out.println("Valor do pagamento inválido.");
+        if (pagamentosPendentes.isEmpty()) {
+            System.out.println("Não há pagamentos pendentes para " + aluno.getNome());
+            return;
         }
+
+        System.out.println("Pagamentos solicitados por " + aluno.getNome() + " " + aluno.getId() + " :");
+        for (int i = 0; i < pagamentosPendentes.size(); i++) {
+            System.out.println((i + 1) + ". " + pagamentosPendentes.get(i));
+        }
+
+        System.out.println("Qual dos pagamentos deseja validar? ");
+        System.out.print("Escolha uma opção: ");
+        int escolha = verificador.verificaInputInt();
+
+        if (escolha < 1 || escolha > pagamentosPendentes.size()) {
+            System.out.println("Escolha inválida.");
+            return;
+        }
+
+        Pagamento pagamentoEscolhido = pagamentosPendentes.get(escolha - 1);
+        pagamentoEscolhido.validar();
+        aluno.getHistoricoPagamentos().add(pagamentoEscolhido);
+        pagamentosPendentes.remove(escolha - 1);
+
+        System.out.println("Pagamento validado com sucesso: " + pagamentoEscolhido);
     }
+
 
     // toJSONObject para gravação em ficheiro
     public JSONObject toJSONObject() {

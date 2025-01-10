@@ -172,7 +172,7 @@ public class Aluno extends Utilizador {
             System.out.print("Escolha uma opção: ");
             opcao2 = leOpcao(subs.size());
 
-            escolha = subs.get(opcao2 - 1); // Porque os índices começam em 0
+            escolha = subs.get(opcao2 - 1);
 
             if (escolha.getNome().equals(getSubscricao().getNome())) {
                 System.out.println("A subscrição escolhida é igual à sua subscrição atual.");
