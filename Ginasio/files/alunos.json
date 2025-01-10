@@ -15,6 +15,20 @@
     },
     {
         "subscricao": {
+            "limiteAulas": 0,
+            "nome": "Off-Peak",
+            "custoMensal": 49
+        },
+        "password": "TestePass1",
+        "tipo": "aluno",
+        "dataInscricao": "2025-01-10",
+        "nome": "teste",
+        "NIF": 123456789,
+        "id": "A009",
+        "username": "testeuser"
+    },
+    {
+        "subscricao": {
             "limiteAulas": 2,
             "nome": "Regular",
             "custoMensal": 59.9
@@ -43,9 +57,9 @@
     },
     {
         "subscricao": {
-            "limiteAulas": 2,
-            "nome": "Regular",
-            "custoMensal": 59.9
+            "limiteAulas": 0,
+            "nome": "Off-Peak",
+            "custoMensal": 49
         },
         "password": "DY0mmZYgGWpGOTjOhMtHO6PR/Bv4PzC0/YcZvKdUvQ==",
         "tipo": "aluno",
@@ -53,7 +67,7 @@
         "nome": "Paulo",
         "NIF": 99999,
         "id": "A004",
-        "username": "pinto"
+        "username": "pinta"
     },
     {
         "subscricao": {
