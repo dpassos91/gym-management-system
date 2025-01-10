@@ -256,8 +256,7 @@ public class Recepcionista extends Utilizador {
         menuPesquisa.adicionarOpcao("Pesquisar aluno por nome", this::listarAlunosNome);
         menuPesquisa.adicionarOpcao("Pesquisar aluno por NIF", this::listarAlunosNIF);
 
-        // Executa o submenu de pesquisa
-        menuPesquisa.executar();
+
         return menuPesquisa;
     }
 
@@ -357,6 +356,7 @@ public class Recepcionista extends Utilizador {
         menuGerirAlunos.adicionarOpcao("Alterar subscrição de aluno", this::alterarSubscricao);
         menuGerirAlunos.adicionarOpcao("Alterar username de aluno", this:: alterarUsernameAluno);
         menuGerirAlunos.adicionarOpcao("Cancelar conta de aluno", this::cancelarContaAluno);
+
         return menuGerirAlunos;
     }
 
