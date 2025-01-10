@@ -30,12 +30,6 @@ public class Professor extends Utilizador {
         }
     }
 
-    // Mét0do para consulta de salário do Professor
-    @Override
-    public void consultarSalario() {
-        super.consultarSalario();
-    }
-
     // Mét0do de menu geral de Professor
     protected void menuProfessor() {
         GestaoGinasio ginasio = Ginasio.getInstance();
@@ -168,7 +162,7 @@ public class Professor extends Utilizador {
         switch (opcao) {
             case 1:
                 GestaoGinasio.clearScreen();
-                consultarSalario();
+                consultaProfessorSalario();
                 break;
             case 2:
                 System.out.println("A voltar atrás...");
@@ -178,7 +172,8 @@ public class Professor extends Utilizador {
         }
     }
 
-    /*protected void consultaProfessorSalario() {
+    // Mét0do para consulta de salário do Professor
+    protected void consultaProfessorSalario() {
         GestaoGinasio ginasio = Ginasio.getInstance();
         List<Aluno> alunosList = new ArrayList<>();
 
@@ -192,16 +187,31 @@ public class Professor extends Utilizador {
             }
         }
 
+        //TODO
+        // Só pode assumir o prémio se a quantidade de alunos no ginásio for superior a 50.
+
         GestaoGinasio.clearScreen();
-        double bonusSalarial = (double) ginasio.utilizadores.size() / 2; //Está a dividir por 2 por causa do par hashmap (String, Utilizador)
+
+        // Verifica se existem pelo menos 50 alunos no ginásio
+        double bonusSalarial = 0.0;
+        if (alunosList.size() >= 50) {
+            bonusSalarial = 0.50 * alunosList.size();
+        }
+
+        // Calcula o salário final (base + bónus, se houver)
         double salarioFinal = salarioBase + bonusSalarial;
-        System.out.println("CONSULTA DE SALÁRIO ACTUAL");
-        System.out.println();
+
+        // Apresentação de Salário
+        System.out.println("CONSULTA DE SALÁRIO ACTUAL\n");
         System.out.println("Salário bruto: " + salarioBase + "€ (base)");
-        System.out.println("Bonus Salarial: " + bonusSalarial + "€ (0.50€ multiplicado por " + alunosList.size() + " alunos.");
-        System.out.println("Salário final: " + salarioFinal + "€"); // Met0do de consulta de salário
-        System.out.println();
-    }*/
+        if (bonusSalarial > 0) {
+            System.out.println("Bónus Salarial: " + bonusSalarial + "€ (0.50€ multiplicado por " + alunosList.size() + " alunos).");
+        } else {
+            System.out.println("Bonus Salarial:  0.00€ (menos de 50 alunos no ginásio).");
+        }
+        System.out.println("======================================================");
+        System.out.println("SALÁRIO FINAL: " + salarioFinal + "€\n");
+    }
 
     // Mét0do que converte informações de Professor para formato JSON (leitura e gravação do professor.json)
     public JSONObject toJSONObject() {

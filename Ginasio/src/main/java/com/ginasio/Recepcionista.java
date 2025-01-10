@@ -35,12 +35,6 @@ public class Recepcionista extends Utilizador {
         }
     }
 
-    // Mét0do para consulta de salário do Recepcionista
-    @Override
-    public void consultarSalario() {
-        super.consultarSalario();
-    }
-
     // Mét0do de Menu de Recepcionista
     public void menuRecepcionista() {
         Menu menuPrincipal = new Menu("Menu Principal");
@@ -1135,12 +1129,51 @@ public class Recepcionista extends Utilizador {
         estatisticas.mostrarEstatisticas(); //TODO Corrigir a forma como imprime as estatisicas e o menu das estatisticas
     }
 
+    /*
+    /**
+     * Cria o menu de Gestão Financeira com opções específicas.
+     *
+     * A necessidade de usar uma expressão lambda no mét0do `adicionarOpcao`
+     * deve-se ao fato de que o mét0do `validarPagamento()` é `void` e, portanto,
+     * não pode ser diretamente passado como argumento. O mét0do `adicionarOpcao`
+     * requer um objeto do tipo `Runnable`. Assim, a lambda encapsula a
+     * lógica de seleção e validação de pagamento (usando `selecionarAluno()` e
+     * `validarPagamento(aluno)`) dentro do padrão funcional exigido.
+     *
+     * @return um objeto {@code Menu} representando o menu de Gestão Financeira.
+     */
+
+
+    /**
+     * Cria e retorna um menu de gestão financeira para o sistema.
+     * Esse menu inclui opções para receber pagamentos e consultar salários,
+     * permitindo que funcionalidades específicas relacionadas à gestão financeira sejam executadas.
+     * <p>
+     * A opção "Receber Pagamentos" permite que o usuário selecione um aluno
+     * e valide o status de pagamento dele. Se nenhum aluno for selecionado,
+     * uma mensagem será exibida.
+     * A opção "Consultar Salário" destina-se a obter informações relacionadas a salários.
+     * Opções adicionais específicas para gestão financeira podem ser incluídas conforme necessário.
+     *
+     * @return um objeto {@code Menu} que representa o menu de gestão financeira
+     * com opções predefinidas e personalizáveis.
+     */
+
     // Mét0do de Menu para Gestão Financeira
     private Menu criarMenuGestaoFinanceira() {
         Menu menuGestaoFinanceira = new Menu("Gestão Financeira");
-        menuGestaoFinanceira.adicionarOpcao("Receber Pagamentos");
-        menuGestaoFinanceira.adicionarOpcao("Consultar Salário");
-        // Adicione opções específicas para gestão financeira aqui
+
+        // o mét0do validarPagamento() é void, não pode ser diretamente passado como argumento. A solução passa por usar uma lambda para criar o Runnable exigido pelo mét0do adicionarOpcao().
+        menuGestaoFinanceira.adicionarOpcao("Receber Pagamentos", () -> {
+            Aluno aluno = selecionarAluno(); // Seleciona o aluno
+            if (aluno != null) {
+                validarPagamento(aluno); // Valida o pagamento para o aluno
+            } else {
+                System.out.println("Nenhum aluno foi selecionado.");
+            }
+        });
+        menuGestaoFinanceira.adicionarOpcao("Consultar Salário", this::consultaRecepcionistaSalario);
+
         return menuGestaoFinanceira;
     }
 
@@ -1211,6 +1244,47 @@ public class Recepcionista extends Utilizador {
         pagamentosPendentes.remove(escolha - 1);
 
         System.out.println("Pagamento validado com sucesso: " + pagamentoEscolhido);
+    }
+
+
+
+    // Mét0do para consulta de salário do Recepcionista
+    protected void consultaRecepcionistaSalario() {
+        GestaoGinasio ginasio = Ginasio.getInstance();
+        List<Aluno> alunosList = new ArrayList<>();
+
+        // Acesso ao hashmap de utilizadores para encontrar o aluno
+        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+
+        // Itera sobre todos os utilizadores e filtrar apenas os alunos
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Aluno) {
+                alunosList.add((Aluno) utilizador);
+            }
+        }
+
+        GestaoGinasio.clearScreen();
+
+        // Verifica se existem pelo menos 50 alunos no ginásio
+        double bonusSalarial = 0.0;
+        if (alunosList.size() >= 50) {
+            bonusSalarial = 0.50 * alunosList.size();
+        }
+
+        // Calcula o salário final (base + bónus, se houver)
+        double salarioFinal = salarioBase + bonusSalarial;
+
+        // Apresentação de Salário
+        System.out.println("CONSULTA DE SALÁRIO ACTUAL\n");
+        System.out.println("Salário bruto: " + salarioBase + "€ (base)");
+        if (bonusSalarial > 0) {
+            System.out.println("Bónus Salarial: " + bonusSalarial + "€ (0.50€ multiplicado por " + alunosList.size() + " alunos).");
+        } else {
+            System.out.println("Bonus Salarial:  0.00€ (menos de 50 alunos no ginásio).");
+        }
+        System.out.println("======================================================");
+        System.out.println("SALÁRIO FINAL: " + salarioFinal + "€\n");
+
     }
 
 
