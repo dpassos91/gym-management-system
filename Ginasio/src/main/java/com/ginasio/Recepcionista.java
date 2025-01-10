@@ -1123,16 +1123,43 @@ public class Recepcionista extends Utilizador {
         return menuGestaoFinanceira;
     }
 
-
-
-/*
+    // Mét0do de Menu para Gestão Financeira
     protected void menuRecepcionistaMenuGestaoFinanceira() {
         System.out.println("O que deseja fazer?");
         System.out.println("1. Receber Pagamentos"); // Mét0do para receber pagamentos
-        System.out.println("2. Consultar Salário"); // Mét0do com o valor base + 0.5€ p/ Aluno, se existirem mais de 50 alunos. Contar alunos e quando eles atingirem o valor actualizar o salário
+        System.out.println("2. Consultar Salário");// Mét0do com o valor base + 0.5€ p/ Aluno, se existirem mais de 50 alunos. Contar alunos e quando eles atingirem o valor actualizar o salário
+        System.out.println("3. Voltar atrás");
+        System.out.println();
+        System.out.print("Escolha uma opção: ");
+
+        int opcao = leOpcao(3);
+
+        switch (opcao) {
+            case 1 -> {
+                GestaoGinasio.clearScreen();
+                VerificadorInputs verificador = new VerificadorInputs();
+                GestaoGinasio ginasio = Ginasio.getInstance();
+                System.out.print("Digite o username do aluno: ");
+                String username = verificador.verificaInputString();
+
+                Utilizador utilizador = ginasio.getUtilizadores().get(username);
+                if (utilizador instanceof Aluno aluno) {
+                    validarPagamento(aluno); // Chama o método de validação passando o aluno
+                } else {
+                    System.out.println("Utilizador não encontrado ou não é um aluno.");
+                }
+            }
+            case 2 -> {
+                GestaoGinasio.clearScreen();
+                consultarSalario();
+            }
+            case 3 -> {
+                GestaoGinasio.clearScreen();
+                menuRecepcionista();
+            }
+        }
     }
 
- */
 
     // Mét0do para validar o pagamento do aluno
     public void validarPagamento(Aluno aluno) {

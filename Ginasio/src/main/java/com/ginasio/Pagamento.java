@@ -1,4 +1,5 @@
 package com.ginasio;
+
 //TODO
 // Lombok
 
@@ -12,12 +13,11 @@ public class Pagamento {
     public Pagamento(LocalDate dataPagamento, double valor) {
         this.dataPagamento = dataPagamento;
         this.valor = valor;
-        this.valido = false;
+        this.valido = false; // Inicialmente não validado
     }
 
-    // Mét0do para validar o pagamento
-    public void validarPagamento() {
-        this.valido = true;
+    public void validar() {
+        this.valido = true; // Marca o pagamento como validado
     }
 
     public LocalDate getDataPagamento() {
@@ -28,8 +28,17 @@ public class Pagamento {
         return valor;
     }
 
-    public boolean valido() {
+    public boolean isValido() {
         return valido;
+    }
+
+    @Override
+    public String toString() {
+        return "Pagamento{" +
+                "dataPagamento=" + dataPagamento +
+                ", valor=" + valor +
+                ", valido=" + valido +
+                '}';
     }
 }
 

@@ -153,26 +153,49 @@ public abstract class Utilizador {
 
     // Mét0do para agendar aula
     protected void agendarAula() {
-        System.out.println("\nAULAS DISPONÍVEIS\n");
+        System.out.println("Aulas disponíveis");
+        System.out.println();
         List<Aula> aulas = Ginasio.getInstance().getAulas();
         for (Aula aula : aulas) {
             if ((aula.getLimiteParticipantes() - aula.getAlunosInscritos().size()) > 0) {
                 if (this instanceof Aluno) {
-                    System.out.println(aula.aulaDetalhes() + "\n");
-                }
-                if (this instanceof Recepcionista) {
                     System.out.println(aula.aulaDetalhes());
-                    System.out.print("Alunos Inscritos: "); //TODO não está a gravar alunos inscritos ao fechar o programa
+                    System.out.println();
+                } if (this instanceof Recepcionista) {
+                    System.out.println(aula.aulaDetalhes());
+                    System.out.print("Alunos Inscritos: ");
                     for (Aluno aluno : aula.getInscricoes()) {
                         System.out.print(aluno.getNome() + ", ");
                     }
-                    System.out.println("\n");
+                    System.out.println("\n");  // Nova linha após listar alunos
                 }
             }
         }
+        System.out.println();
 
+        if (this instanceof Aluno) {
+            System.out.println("Deseja inscrever-se em alguma destas aulas?");
+        } else if (this instanceof Recepcionista) {
+            System.out.println("Deseja inscrever um aluno em alguma destas aulas?");
+        }
 
-        System.out.print("\nIndique o ID da aula a agendar: ");
+        System.out.println("1. Sim");
+        System.out.println("2. Não");
+        System.out.print("Escolha uma opção: ");
+
+        int opcao2 = leOpcao(2);
+
+        if (opcao2 == 2) {
+            if (this instanceof Aluno) {
+                ((Aluno) this).menuAluno();
+            } else if (this instanceof Recepcionista) {
+                ((Recepcionista) this).menuRecepcionista();
+            }
+            return;
+        }
+
+        System.out.println();
+        System.out.print("Indique o ID da aula a agendar: ");
         VerificadorInputs verificador = new VerificadorInputs();
         String ID = verificador.verificaInputString();
 
@@ -197,6 +220,31 @@ public abstract class Utilizador {
         }
 
         if (aulaEncontrada.get()) {
+            System.out.println();
+            System.out.println("Aula escolhida");
+            System.out.println(aulaSelecionada.aulaDetalhes());
+            System.out.println();
+
+            if (this instanceof Aluno) {
+                System.out.println("Confirma que pretende inscrever-se nesta aula de " + aulaSelecionada.getTipoAula().getNome() + "?");
+            } else if (this instanceof Recepcionista) {
+                System.out.println("Confirma que pretende inscrever o aluno nesta aula de " + aulaSelecionada.getTipoAula().getNome() + "?");
+            }
+
+            System.out.println("1. Sim");
+            System.out.println("2. Não");
+            System.out.print("Escolha uma opção: ");
+
+            int opcao3 = leOpcao(2);
+
+            if (opcao3 == 2) {
+                if (this instanceof Aluno) {
+                    ((Aluno) this).menuAluno();
+                } else if (this instanceof Recepcionista) {
+                    ((Recepcionista) this).menuRecepcionista();
+                }
+                return;
+            }
 
             if (this instanceof Aluno) {
                 inscricaoAula(aulaSelecionada, (Aluno) this);
@@ -204,7 +252,7 @@ public abstract class Utilizador {
                 Aluno alunoSelecionado = ((Recepcionista) this).selecionarAluno();
                 if (alunoSelecionado != null) {
                     inscricaoAula(aulaSelecionada, alunoSelecionado);
-
+                    //alunoSelecionado.adicionarAula(aulaSelecionada);
                 }
             }
         }
@@ -331,9 +379,8 @@ public abstract class Utilizador {
 
     // Mét0do que gere o processo de marcação de presenças numa aula específica
     protected void marcarPresencas() {
-        GestaoGinasio.clearScreen();
         consultaGeralAulas();
-        System.out.print("\nDigite o ID da aula que deseja marcar presenças: ");
+        System.out.print("Digite o ID da aula que deseja marcar presenças: ");
         String ID = new VerificadorInputs().verificaInputString();
 
         // Verificação de ID de aula fornecido existe
@@ -416,9 +463,39 @@ public abstract class Utilizador {
                 '}';
     }
 
+    // Mét0do para consulta de salário
+    public void consultarSalario() {
+        if (this instanceof Professor || this instanceof Recepcionista) {
+            mostrarSalario();
+        } else {
+            System.out.println("Este utilizador não tem permissão para consultar salários.");
+        }
+    }
+
+    // Méto0do que gera o processo de consulta de salário
+    protected void mostrarSalario() {
+        GestaoGinasio ginasio = Ginasio.getInstance();
+        double salarioBase = getSalarioBase();
+        int numeroDeAlunos = ginasio.contarAlunos();
+        double bonusSalarial = calcularBonusSalarial(numeroDeAlunos);
+        double salarioFinal = salarioBase + bonusSalarial;
+
+        System.out.println("Consulta de Salário");
+        System.out.println();
+        System.out.println("Salário bruto: " + salarioBase + "€ (base)");
+        System.out.println("Bónus Salarial: " + bonusSalarial + "€");
+        System.out.println("Salário final: " + salarioFinal + "€");
+    }
+
+    // Mét0do abstrato para obter o salário base
+    protected abstract double getSalarioBase();
+
+    // Mét0do para calcular bónus salarial
+    protected double calcularBonusSalarial(int numeroDeAlunos) {
+        return (numeroDeAlunos > 50) ? (numeroDeAlunos * 0.50) : 0;
+    }
 
     // Mét0do que inicializa o mapa de contadores de ID (contadorIDPorClasse) para cada classe de Utilizador, garantindo que novos IDs gerados sejam únicos e sequenciais com base nos IDs existentes
-
     public static void inicializarContadorID(Collection<Utilizador> utilizadores) {
         for (Utilizador utilizador : utilizadores) {
             String className = utilizador.getClass().getSimpleName();

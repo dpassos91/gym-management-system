@@ -5,10 +5,13 @@ package com.ginasio;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.json.JSONArray;
 import org.json.JSONObject;
-
 import java.time.LocalDate;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 public class Aluno extends Utilizador {
     // Setter para a Subscricao, permite alterar a subscrição do aluno
@@ -25,14 +28,17 @@ public class Aluno extends Utilizador {
     @Getter
     protected LocalDate dataInscricao;
 
-    // Armazena histórico de pagamentos do aluno
-    private List<Pagamento> historicoPagamentos; // Histórico de pagamentos
+    // Armazena histórico de pagamentos do aluno (quando pagamentos são validados pelo Recepcionista)
+    private List<Pagamento> historicoPagamentos = new ArrayList<>();
+
+    // Armazena as solicitações de pagamento do aluno
+    private List<Pagamento> pagamentosSolicitados = new ArrayList<>();
 
     public Aluno(JSONObject jsonObject, Subscricao subscricao, LocalDate dataInscricao) {
         super(jsonObject);
         this.subscricao = subscricao;
         this.dataInscricao = dataInscricao;
-        this.historicoPagamentos = new ArrayList<>(); // Inicializa a lista de pagamentos
+        this.historicoPagamentos = new ArrayList<>();
     }
 
     // Mét0do para consulta Geral de Aulas do ponto de vista do Aluno
@@ -43,6 +49,12 @@ public class Aluno extends Utilizador {
             System.out.println(aula.aulaDetalhes());
             System.out.println();
         }
+    }
+
+    // Mét0do abstracto para retorno de salário (no caso de aluno é 0)
+    @Override
+    protected double getSalarioBase() {
+        return 0;
     }
 
     // Mét0do de Menu de Aluno
@@ -64,23 +76,24 @@ public class Aluno extends Utilizador {
             int opcao = leOpcao(4);
 
             switch (opcao) {
-                case 1:
+                case 1 -> {
                     GestaoGinasio.clearScreen();
                     menuAlunoGestaoConta();
-                    break;
-                case 2:
+                }
+                case 2 -> {
                     GestaoGinasio.clearScreen();
                     menuAlunoGestaoAulas();
-                    break;
-                case 3:
+                }
+                case 3 -> {
                     GestaoGinasio.clearScreen();
                     menuAlunoGestaoFinanceira();
-                    break;
-                case 4:
+                }
+                case 4 -> {
                     GestaoGinasio.clearScreen();
                     ginasio.logout();
                     continua = false; // Encerra o loop
                     continue; // Salta para a verificação final sem perguntar se quer continuar
+                }
             }
 
             // Condição para voltar ao início do menu ou para sair do programa
@@ -104,8 +117,7 @@ public class Aluno extends Utilizador {
 
     // Mét0do de Menu de Gestão de Conta do Aluno
     protected void menuAlunoGestaoConta() {
-        System.out.println(" == GESTÃO DE CONTA == ");
-        System.out.println();
+        System.out.println("O que deseja fazer?");
         System.out.println("1. Alterar Password");
         System.out.println("2. Alterar Subscrição");
         System.out.println("3. Voltar atrás");
@@ -144,7 +156,7 @@ public class Aluno extends Utilizador {
 
         if (opcao == 2) {
             menuAluno();
-            return; // Evita a execução do código seguinte
+            return;
         }
 
         ArrayList<Subscricao> subs = Ginasio.getInstance().getSubs();
@@ -155,9 +167,9 @@ public class Aluno extends Utilizador {
             System.out.println();
             System.out.println("Os tipos de subscrições disponíveis são:");
             for (int i = 0; i < subs.size(); i++) {
-                System.out.println((i + 1) + ". " + subs.get(i).getNome() + " | Limite de aulas: "
-                        + subs.get(i).getLimiteAulas() + " | Custo Mensal: " + subs.get(i).getCustoMensal()
-                        + "€");
+                System.out.println((i + 1) + ". " + subs.get(i).getNome() + " | Limitações: "
+                        + subs.get(i).getDescricaoLimiteAulas() + " | Custo Mensal: "
+                        + subs.get(i).getCustoMensal() + "€");
             }
             System.out.println();
             System.out.print("Escolha uma opção: ");
@@ -169,9 +181,9 @@ public class Aluno extends Utilizador {
                 System.out.println("A subscrição escolhida é igual à sua subscrição atual.");
                 System.out.println("Se deseja mudar o tipo de subscrição, escolha uma das outras opções providenciadas.");
             }
-        } while (escolha.getNome().equals(getSubscricao().getNome())); // Continua enquanto a escolha for igual à atual
+        } while (escolha.getNome().equals(getSubscricao().getNome())); // Continua enquanto a escolha for igual à actual
 
-        // Atualize a subscrição do aluno aqui
+        // Atualiza a subscrição do aluno aqui
         this.subscricao = escolha;
         System.out.println();
         System.out.println("Subscrição alterada com sucesso para: " + escolha.getNome() + ".");
@@ -203,8 +215,6 @@ public class Aluno extends Utilizador {
                 System.out.println("Consulta Geral de Aulas");
                 System.out.println();
                 consultaGeralAulas();
-                System.out.println(); // Met0do que lista todas as aulas no sistema (Ponderar se mostra a disponibilidade de vagas à frente)
-                System.out.println(); // (Implementar?) Questionar se deseja inscrever em alguma aula livre
             }
             case 4 -> {
                 System.out.println("A voltar atrás...");
@@ -213,9 +223,6 @@ public class Aluno extends Utilizador {
             }
         }
     }
-
-    // Mét0do para agendar sessões de aula
-    /*protected void agendarSessaoAula() {*/
 
     // Mét0do para gerir as inscrições numa aula
     // Mostra as aulas inscritas do aluno e caso nao esteja inscrito a nenhuma permite a inscrição
@@ -231,6 +238,7 @@ public class Aluno extends Utilizador {
             System.out.println("Deseja inscrever-se numa aula?");
             System.out.println("1. Sim");
             System.out.println("2. Não");
+            System.out.println();
             System.out.print("Escolha uma opção: ");
 
             int opcao = leOpcao(2);
@@ -253,17 +261,16 @@ public class Aluno extends Utilizador {
             // Exibir detalhes das aulas inscritas
             getAulas().forEach(aula -> System.out.println(aula.aulaDetalhes()));
 
-            // Perguntar se deseja cancelar alguma aula
             System.out.println();
             System.out.println("Deseja cancelar alguma das aulas a que está inscrito(a)?");
             System.out.println("1. Sim");
             System.out.println("2. Não");
+            System.out.println();
             System.out.print("Escolha uma opção: ");
 
             int opcao = leOpcao(2);
 
             if (opcao == 1) {
-                // Selecionar a aula para cancelar a inscrição
                 System.out.println();
                 System.out.print("Indique o ID da aula de que deseja cancelar a inscrição: ");
                 VerificadorInputs verificador = new VerificadorInputs();
@@ -334,7 +341,7 @@ public class Aluno extends Utilizador {
         switch (opcao) {
             case 1 -> {
                 GestaoGinasio.clearScreen();
-                registarPagamento();
+                solicitarPagamento();
             }
             case 2 -> {}
             case 3 -> {
@@ -344,32 +351,40 @@ public class Aluno extends Utilizador {
         }
     }
 
-    // Mét0do para registar um pagamento (sem validação)
-    public void registarPagamento() {
-        double valorPago = this.subscricao.getCustoMensal(); // Obtém o custo mensal da subscrição
-        Pagamento pagamento = new Pagamento(LocalDate.now(), valorPago); // Cria um novo pagamento
-        historicoPagamentos.add(pagamento); // Adiciona ao histórico
-        pagamento.validarPagamento(); // Marca o pagamento como validado
-        System.out.println("Pagamento de " + valorPago + " registado com sucesso!");
+    // Mét0do para solicitar pagamento
+    public void solicitarPagamento() {
+        Pagamento novoPagamento = new Pagamento(LocalDate.now(), this.getSubscricao().getCustoMensal());
+        pagamentosSolicitados.add(novoPagamento);
+        System.out.println("Solicitação de pagamento registaada: " + novoPagamento);
     }
 
+    // Mét0do que retorna uma nova lista contendo todos os pagamentos solicitados
+    public List<Pagamento> getPagamentosSolicitados() {
+        return new ArrayList<>(pagamentosSolicitados);
+    }
+
+    // Mét0do que adiciona um pagamento ao histórico de pagamentos
+    public void adicionarHistorico(Pagamento pagamento) {
+        historicoPagamentos.add(pagamento);
+    }
+
+    // Mét0do que retorna uma nova lista contendo todos os pagamentos validados
     public List<Pagamento> getHistoricoPagamentos() {
-        return historicoPagamentos;
+        return new ArrayList<>(historicoPagamentos);
     }
 
     // Mét0do para consultar o histórico de pagamentos
     public void consultarHistoricoPagamentos() {
         System.out.println("Histórico de Pagamentos:");
         for (Pagamento pagamento : historicoPagamentos) {
-            System.out.println("Data: " + pagamento.getDataPagamento() + ", Valor: " + pagamento.getValor() + ", Validado: " + pagamento.valido());
+            System.out.println("Data: " + pagamento.getDataPagamento() + ", Valor: " + pagamento.getValor() + ", Validado: " + pagamento.isValido());
         }
     }
 
     // Mét0do que cria um objeto JSON para um novo aluno, caso o utilizador atual seja rececionista
-
     public static JSONObject criarAluno(String username, String password, String nome, int NIF) {
         if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
-            throw new RuntimeException("Querias batatinhas com enguias! :)"); //TODO É PARA FICAR?
+            throw new RuntimeException("Querias batatinhas com enguias! :)");
         } else {
             return new JSONObject(Map.of(
                     "username", username,
@@ -400,6 +415,29 @@ public class Aluno extends Utilizador {
             jsonObject.put("dataInscricao", JSONObject.NULL); // Ou pode omitir a chave
         }
 
+        // Adiciona os pagamentos solicitados ao JSON
+        JSONArray pagamentosSolicitadosArray = new JSONArray();
+        for (Pagamento pagamento : pagamentosSolicitados) {
+            JSONObject pagamentoJson = new JSONObject();
+            pagamentoJson.put("dataPagamento", pagamento.getDataPagamento().toString());
+            pagamentoJson.put("valor", pagamento.getValor());
+            pagamentoJson.put("valido", pagamento.isValido()); // Adiciona o estado de validação
+            pagamentosSolicitadosArray.put(pagamentoJson);
+        }
+        jsonObject.put("pagamentosSolicitados", pagamentosSolicitadosArray);
+
+        // Adiciona o histórico de pagamentos ao JSON
+        JSONArray historicoPagamentosArray = new JSONArray();
+        for (Pagamento pagamento : historicoPagamentos) {
+            JSONObject pagamentoJson = new JSONObject();
+            pagamentoJson.put("dataPagamento", pagamento.getDataPagamento().toString());
+            pagamentoJson.put("valor", pagamento.getValor());
+            pagamentoJson.put("valido", pagamento.isValido()); // Adiciona o estado de validação
+            historicoPagamentosArray.put(pagamentoJson);
+        }
+        jsonObject.put("historicoPagamentos", historicoPagamentosArray);
+
         return jsonObject;
     }
+
 }

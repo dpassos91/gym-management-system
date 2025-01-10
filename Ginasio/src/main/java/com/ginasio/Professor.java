@@ -1,5 +1,6 @@
 package com.ginasio;
 
+import lombok.Getter;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
@@ -7,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 
 public class Professor extends Utilizador {
+    @Getter
     double salarioBase;
 
     public Professor(JSONObject jsonObject) {
@@ -14,7 +16,7 @@ public class Professor extends Utilizador {
         this.salarioBase = 2400d;
     }
 
-    // Mét0do para consulta de aulas mediante a classe
+    // Mét0do para consulta de aulas
     public void consultaGeralAulas() {
         List<Aula> aulas = Ginasio.getInstance().getAulas();
         for (Aula aula : aulas) {
@@ -26,6 +28,12 @@ public class Professor extends Utilizador {
             System.out.println();  // Nova linha após listar alunos
             System.out.println();  // Linha extra para separar as aulas
         }
+    }
+
+    // Mét0do para consulta de salário do Professor
+    @Override
+    public void consultarSalario() {
+        super.consultarSalario();
     }
 
     // Mét0do de menu geral de Professor
@@ -160,7 +168,7 @@ public class Professor extends Utilizador {
         switch (opcao) {
             case 1:
                 GestaoGinasio.clearScreen();
-                consultaProfessorSalario();
+                consultarSalario();
                 break;
             case 2:
                 System.out.println("A voltar atrás...");
@@ -170,8 +178,7 @@ public class Professor extends Utilizador {
         }
     }
 
-    // Mét0do para consulta de salário do Professor
-    protected void consultaProfessorSalario() {
+    /*protected void consultaProfessorSalario() {
         GestaoGinasio ginasio = Ginasio.getInstance();
         List<Aluno> alunosList = new ArrayList<>();
 
@@ -185,9 +192,6 @@ public class Professor extends Utilizador {
             }
         }
 
-        //TODO
-        // Só pode assumir o prémio se a quantidade de alunos no ginásio for superior a 50.
-
         GestaoGinasio.clearScreen();
         double bonusSalarial = (double) ginasio.utilizadores.size() / 2; //Está a dividir por 2 por causa do par hashmap (String, Utilizador)
         double salarioFinal = salarioBase + bonusSalarial;
@@ -197,7 +201,7 @@ public class Professor extends Utilizador {
         System.out.println("Bonus Salarial: " + bonusSalarial + "€ (0.50€ multiplicado por " + alunosList.size() + " alunos.");
         System.out.println("Salário final: " + salarioFinal + "€"); // Met0do de consulta de salário
         System.out.println();
-    }
+    }*/
 
     // Mét0do que converte informações de Professor para formato JSON (leitura e gravação do professor.json)
     public JSONObject toJSONObject() {
