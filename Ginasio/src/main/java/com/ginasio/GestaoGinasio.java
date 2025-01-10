@@ -248,7 +248,7 @@ public class GestaoGinasio {
 
         while (true) {
             System.out.println("Bem-vindo ao Ginásio");
-            System.out.print("Credenciais existentes:" + utilizadores + "\n");
+            //System.out.print("Credenciais existentes:" + utilizadores + "\n");
             System.out.println("Introduza as suas credenciais");
 
 

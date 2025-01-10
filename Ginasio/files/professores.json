@@ -16,14 +16,6 @@
         "username": "rocha"
     },
     {
-        "password": "SD3gPPF1/bEqEHDErw7YGnyYnGgb8dSyaz2vhsQf0Q==",
-        "tipo": "prof",
-        "nome": "Miguel",
-        "NIF": 22222,
-        "id": "P002",
-        "username": "matos"
-    },
-    {
         "password": "erlOe6XCLthx7IE7ykKX2dAZLaXtl/kFARfb/Gzu6w==",
         "tipo": "prof",
         "nome": "Clara",
@@ -38,6 +30,14 @@
         "NIF": 80808,
         "id": "P007",
         "username": "ferreira"
+    },
+    {
+        "password": "SD3gPPF1/bEqEHDErw7YGnyYnGgb8dSyaz2vhsQf0Q==",
+        "tipo": "prof",
+        "nome": "Miguel",
+        "NIF": 22222,
+        "id": "P002",
+        "username": "matos"
     },
     {
         "password": "Sn34S6NTBB+XqB6Sqy4uaP+mixJ9IwuXIoj4W2Wcpw==",

@@ -18,23 +18,6 @@
     },
     {
         "subscricao": {
-            "limiteAulas": 0,
-            "nome": "Off-Peak",
-            "custoMensal": 49
-        },
-        "password": "TestePass1",
-        "tipo": "aluno",
-        "historicoPagamentos": [],
-        "dataInscricao": "2025-01-10",
-        "nome": "teste",
-        "NIF": 123456789,
-        "id": "A009",
-        "pagamentosSolicitados": [],
-        "saldoDivida": 0,
-        "username": "testeuser"
-    },
-    {
-        "subscricao": {
             "limiteAulas": 2,
             "nome": "Regular",
             "custoMensal": 59.9
@@ -49,40 +32,6 @@
         "pagamentosSolicitados": [],
         "saldoDivida": 239.6,
         "username": "camilo"
-    },
-    {
-        "subscricao": {
-            "limiteAulas": -1,
-            "nome": "Livre Trânsito",
-            "custoMensal": 69
-        },
-        "password": "KckDgiKj79OEBwG70rRTcG2+oIFeYJUtaY80waCtWg==",
-        "tipo": "aluno",
-        "historicoPagamentos": [],
-        "dataInscricao": "2024-08-21",
-        "nome": "Mariana",
-        "NIF": 66666,
-        "id": "A003",
-        "pagamentosSolicitados": [],
-        "saldoDivida": 276,
-        "username": "melo"
-    },
-    {
-        "subscricao": {
-            "limiteAulas": 2,
-            "nome": "Regular",
-            "custoMensal": 59.9
-        },
-        "password": "11z8Y0XDu1CqEdf7WOI0hoIT5E7gVg/vY8zWuwqJ8g==",
-        "tipo": "aluno",
-        "historicoPagamentos": [],
-        "dataInscricao": "2024-11-16",
-        "nome": "Felipe",
-        "NIF": 33333,
-        "id": "A002",
-        "pagamentosSolicitados": [],
-        "saldoDivida": 59.9,
-        "username": "freitas"
     },
     {
         "subscricao": {
@@ -117,6 +66,74 @@
         "pagamentosSolicitados": [],
         "saldoDivida": 119.8,
         "username": "lopes"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": 0,
+            "nome": "Off-Peak",
+            "custoMensal": 49
+        },
+        "password": "TestePass1",
+        "tipo": "aluno",
+        "historicoPagamentos": [],
+        "dataInscricao": "2025-01-10",
+        "nome": "teste",
+        "NIF": 123456789,
+        "id": "A009",
+        "pagamentosSolicitados": [],
+        "saldoDivida": 0,
+        "username": "testeuser"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": -1,
+            "nome": "Livre Trânsito",
+            "custoMensal": 69
+        },
+        "password": "KckDgiKj79OEBwG70rRTcG2+oIFeYJUtaY80waCtWg==",
+        "tipo": "aluno",
+        "historicoPagamentos": [],
+        "dataInscricao": "2024-08-21",
+        "nome": "Mariana",
+        "NIF": 66666,
+        "id": "A003",
+        "pagamentosSolicitados": [],
+        "saldoDivida": 276,
+        "username": "melo"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": 0,
+            "nome": "Off-Peak",
+            "custoMensal": 49
+        },
+        "password": "21/9A8UfF7uP6S7ePtiX8o9RYxJBUFP/nliuIXjFtJ5wBoydUA==",
+        "tipo": "aluno",
+        "historicoPagamentos": [],
+        "dataInscricao": "2025-01-10",
+        "nome": "joao",
+        "NIF": 223344556,
+        "id": "A010",
+        "pagamentosSolicitados": [],
+        "saldoDivida": 0,
+        "username": "joaoz"
+    },
+    {
+        "subscricao": {
+            "limiteAulas": 2,
+            "nome": "Regular",
+            "custoMensal": 59.9
+        },
+        "password": "11z8Y0XDu1CqEdf7WOI0hoIT5E7gVg/vY8zWuwqJ8g==",
+        "tipo": "aluno",
+        "historicoPagamentos": [],
+        "dataInscricao": "2024-11-16",
+        "nome": "Felipe",
+        "NIF": 33333,
+        "id": "A002",
+        "pagamentosSolicitados": [],
+        "saldoDivida": 59.9,
+        "username": "freitas"
     },
     {
         "subscricao": {
