@@ -195,23 +195,26 @@ public class Aula {
         JSONObject professorJson = new JSONObject();
         professorJson.put("nome", this.professor.getNome());
         professorJson.put("tipo", this.professor.getTipo());
-        professorJson.put("NIF", this.professor.getNIF());
         professorJson.put("id", this.professor.getId());
         professorJson.put("username", this.professor.getUsername());
-        //professorJson.put("password", this.professor.getPassword());
         jsonObject.put("professor", professorJson);
 
-        //jsonObject.put("professorId", this.getProfessorId());
         jsonObject.put("capacidade", this.getLimiteParticipantes());
 
         // Adicionar alunos inscritos
         JSONArray alunosArray = new JSONArray();
         for (Aluno aluno : this.getInscricoes()) {
-            //
-            alunosArray.put(aluno.toJSONObject());
+            JSONObject alunoJson = new JSONObject();
+            alunoJson.put("id", aluno.getId());
+            alunoJson.put("nome", aluno.getNome());
+            alunoJson.put("username", aluno.getUsername());
+            alunoJson.put("subscricao", aluno.getSubscricao().getNome());
+            alunoJson.put("tipo", aluno.getTipo());
+            alunosArray.put(alunoJson);
         }
         jsonObject.put("alunos", alunosArray);
 
+        // Adicionar presenças
         JSONArray presencasArray = new JSONArray();
         for (Map.Entry<Aluno, Boolean> entry : presencas.entrySet()) {
             JSONObject presencaJson = new JSONObject();

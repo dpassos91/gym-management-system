@@ -2,12 +2,17 @@ package com.ginasio;
 
 //TODO
 // JSON?
+// Lombok
+
+import lombok.Setter;
 
 import java.time.LocalDate;
 
 public class Pagamento {
     private LocalDate dataPagamento;
     private double valor;
+    // Setter para pagamento valido
+    @Setter
     private boolean valido;
 
     public Pagamento(LocalDate dataPagamento, double valor) {

@@ -6,6 +6,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -31,11 +32,17 @@ public class Aluno extends Utilizador {
     // Armazena as solicitações de pagamento do aluno
     private List<Pagamento> pagamentosSolicitados = new ArrayList<>();
 
-    public Aluno(JSONObject jsonObject, Subscricao subscricao, LocalDate dataInscricao) {
+    // Armazena saldo em dívida
+    @Getter
+    @Setter
+    private double saldoDivida;
+
+    public Aluno(JSONObject jsonObject, Subscricao subscricao, LocalDate dataInscricao, double saldoDivida) {
         super(jsonObject);
         this.subscricao = subscricao;
         this.dataInscricao = dataInscricao;
         this.historicoPagamentos = new ArrayList<>();
+        this.saldoDivida = saldoDivida;
     }
 
     // Mét0do para consulta Geral de Aulas do ponto de vista do Aluno
@@ -79,8 +86,6 @@ public class Aluno extends Utilizador {
         return menuGestaoConta;
     }
 
-    //TODO
-    // Não está a gravar
     // Mét0do para alterar a própria subscrição do aluno
     private void alterarSubscricao() {
         GestaoGinasio.clearScreen();
@@ -351,6 +356,10 @@ public class Aluno extends Utilizador {
         System.out.println("PAGAMENTOS\n");
         Pagamento novoPagamento = new Pagamento(LocalDate.now(), this.getSubscricao().getCustoMensal());
         pagamentosSolicitados.add(novoPagamento);
+
+        // Atualiza o saldo de dívida
+        saldoDivida += novoPagamento.getValor();
+
         System.out.println("Solicitação de pagamento registada: " + novoPagamento);
         System.out.println("Aguarda validação dos serviços de Gestão Financeira");
     }
@@ -363,6 +372,11 @@ public class Aluno extends Utilizador {
     // Mét0do que adiciona um pagamento ao histórico de pagamentos
     public void adicionarHistorico(Pagamento pagamento) {
         historicoPagamentos.add(pagamento);
+
+        // Atualiza o saldo de dívida se o pagamento for válido
+        if (pagamento.isValido()) {
+            saldoDivida -= pagamento.getValor();
+        }
     }
 
     // Mét0do que retorna uma nova lista contendo todos os pagamentos validados
@@ -394,7 +408,6 @@ public class Aluno extends Utilizador {
         }
     }
 
-    // Mét0do que converte os dados do utilizador para um objeto JSON, incluindo a subscrição associada
     public JSONObject toJSONObject() {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("id", this.getId());
@@ -410,16 +423,18 @@ public class Aluno extends Utilizador {
         if (dataInscricao != null) {
             jsonObject.put("dataInscricao", dataInscricao.toString()); // Formato: "YYYY-MM-DD"
         } else {
-            jsonObject.put("dataInscricao", JSONObject.NULL); // Ou pode omitir a chave
+            jsonObject.put("dataInscricao", JSONObject.NULL);
         }
+
+        // Adiciona o saldo em dívida ao JSON
+        jsonObject.put("saldoDivida", this.saldoDivida); // Inclui o saldo em dívida
 
         // Adiciona os pagamentos solicitados ao JSON
         JSONArray pagamentosSolicitadosArray = new JSONArray();
         for (Pagamento pagamento : pagamentosSolicitados) {
             JSONObject pagamentoJson = new JSONObject();
-            pagamentoJson.put("dataPagamento", pagamento.getDataPagamento().toString());
+            pagamentoJson.put("dataSolicitação", pagamento.getDataPagamento().toString());
             pagamentoJson.put("valor", pagamento.getValor());
-            pagamentoJson.put("valido", pagamento.isValido()); // Adiciona o estado de validação
             pagamentosSolicitadosArray.put(pagamentoJson);
         }
         jsonObject.put("pagamentosSolicitados", pagamentosSolicitadosArray);
@@ -437,5 +452,16 @@ public class Aluno extends Utilizador {
 
         return jsonObject;
     }
+
+
+    // Mét0do para calcular o saldo em dívida
+    private double calcularSaldoDivida() {
+        LocalDate dataAtual = LocalDate.now(); // Data atual
+        long mesesDesdeInscricao = ChronoUnit.MONTHS.between(dataInscricao, dataAtual); // Meses desde a inscrição
+        double custoMensal = this.getSubscricao().getCustoMensal(); // Custo mensal da subscrição
+
+        return mesesDesdeInscricao * custoMensal; // Saldo em dívida
+    }
+
 
 }

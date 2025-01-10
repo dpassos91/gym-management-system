@@ -96,7 +96,8 @@ public class GestaoGinasio {
                 if (jsonObject instanceof JSONObject alunoJsonObject) {
                     Subscricao subscricao = new Subscricao(alunoJsonObject.getJSONObject("subscricao"));
                     LocalDate dataInscricao = LocalDate.parse(alunoJsonObject.getString("dataInscricao"));
-                    Utilizador utilizador = new Aluno(alunoJsonObject, subscricao, dataInscricao);
+                    double saldoDivida = alunoJsonObject.optDouble("saldoDivida", 0);
+                    Utilizador utilizador = new Aluno(alunoJsonObject, subscricao, dataInscricao, saldoDivida);
                     adicionarUtilizador(utilizador);
                 }
             });
@@ -304,9 +305,6 @@ public class GestaoGinasio {
             System.out.println("2. Não");
             System.out.println();
             System.out.print("Escolha uma opção: ");
-
-            //TODO
-            // Ver metodo leOpcao (mudança para static)
 
             int escolha = Utilizador.leOpcao(2);
 

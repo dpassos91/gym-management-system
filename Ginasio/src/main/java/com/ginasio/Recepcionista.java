@@ -155,11 +155,12 @@ public class Recepcionista extends Utilizador {
     private Menu criarMenuGestaoFinanceira() {
         Menu menuGestaoFinanceira = new Menu("Gestão Financeira");
 
-        // o mét0do validarPagamento() é void, não pode ser diretamente passado como argumento. A solução passa por usar uma lambda para criar o Runnable exigido pelo mét0do adicionarOpcao().
+        // o mét0do validarPagamento() é void, não pode ser diretamente passado como argumento.
+        // A solução passa por usar uma lambda para criar o Runnable exigido pelo mét0do adicionarOpcao().
         menuGestaoFinanceira.adicionarOpcao("Receber Pagamentos", () -> {
             Aluno aluno = selecionarAluno(); // Seleciona o aluno
             if (aluno != null) {
-                validarPagamento(aluno); // Valida o pagamento para o aluno
+                validarPagamento(aluno.getUsername()); // Valida o pagamento para o aluno
             } else {
                 System.out.println("Nenhum aluno foi selecionado.");
             }
@@ -717,25 +718,27 @@ public class Recepcionista extends Utilizador {
     }
 
     /**
-     * Mét0do para criar um novo utilizador no sistema.
-     * Este mét0do permite a criação de um utilizador do tipo Aluno, Professor ou Rececionista,
-     * solicitando as informações necessárias para cada tipo e validando os dados inseridos.
-     * As informações recolhidas incluem nome, NIF, nome de utilizador e palavra-passe.
-     *
-     * Regras de validação:
-     * - O nome deve conter entre 3 e 15 caracteres e apenas letras do alfabeto PT-PT.
-     * - O NIF deve ter exatamente 9 dígitos.
-     *
-     * Dependendo do tipo de utilizador selecionado:
-     * - Alunos devem selecionar o tipo de subscrição desejado a partir de uma lista disponível.
-     *
-     * Após a criação, o utilizador é adicionado ao sistema e as alterações são persistidas.
-     *
-     * Em caso de erro durante a validação dos dados ou entrada inválida, são exibidas mensagens de erro
-     * e o utilizador é solicitado a corrigir a entrada.
-     *
-     * Exceção:
-     * - Lança RuntimeException se o tipo de utilizador for inválido ao salvar.
+     * Mét0do para criar e adicionar um novo utilizador no sistema do ginásio.
+     * Este mét0do realiza a validação dos dados de entrada do utilizador, incluindo nome, NIF, username e password,
+     * e permite selecionar o tipo de utilizador a ser criado: Aluno, Professor ou Recepcionista.
+     * Após uma escolha válida, o utilizador é criado e adicionado ao sistema.
+     * <p>
+     * O comportamento do mét0do inclui:
+     * - Validação do nome, garantindo que tem entre 3 a 15 caracteres e contém apenas letras válidas.
+     * - Verificação do NIF, que deve ser um número inteiro com exatamente 9 dígitos.
+     * - Validação do username e password.
+     * - Associação de um tipo de utilizador, dependendo da escolha:
+     * - "Aluno": É necessário selecionar uma subscrição válida.
+     * - "Professor" ou "Recepcionista": Informações relevantes são armazenadas no formato JSON.
+     * - Adição do novo utilizador ao sistema do ginásio.
+     * - Atualização da lista correspondente à classe do utilizador criado (Alunos, Professores ou Recepcionistas).
+     * <p>
+     * Exceções potenciais:
+     * - {@code RuntimeException}: Caso o tipo do utilizador criado não seja reconhecido ou válido durante o salvamento.
+     * <p>
+     * Processos adicionais:
+     * - Utiliza padrões e verificações regulares para garantir a integridade dos dados inseridos.
+     * - Inclui interações no terminal solicitando as entradas do utilizador.
      */
     // Mét0do para criar Utilizador
     public void criarUtilizador() {
@@ -850,43 +853,6 @@ public class Recepcionista extends Utilizador {
         }
     }
 
-    /**
-     * Este mét0do é responsável pela criação de uma aula no sistema.<br>
-     * Implementa um fluxo interativo que guia o utilizador pelos diferentes passos necessários<br>
-     * para a definição dos parâmetros de uma nova aula e a sua integração no sistema.<br>
-     *
-     * <b>Funcionalidades principais:</b><br>
-     *
-     * 1. <b>Criação do horário da aula:</b>
-     *    O utilizador define o horário em que a aula será realizada, garantindo que esta esteja
-     *    alinhada com a disponibilidade do ginásio e do professor associado.<br>
-     *
-     * 2. <b>Definição do tipo de aula:</b>
-     *    O sistema oferece uma lista de tipos pré-definidos de aulas, permitindo que o utilizador
-     *    escolha o tipo desejado (e.g., Yoga, Musculação, Pilates, etc.).<br>
-     *
-     * 3. <b>Associação de um professor à aula:</b>
-     *    O utilizador seleciona um professor disponível para ministrar a aula, garantindo que
-     *    a sua disponibilidade seja respeitada.<br>
-     *
-     * 4. <b>Definição do limite de participantes:</b>
-     *    O utilizador é solicitado a definir o número de participantes da aula, respeitando
-     *    os valores mínimos (10) e máximos (30) disponíveis no sistema.<br>
-     *
-     * 5. <b>Configuração da duração da aula:</b>
-     *    É definido que toda aula criada tem a duração fixa de 1 hora, simplificando o processo.<br>
-     *
-     * 6. <b>Registo da periodicidade da aula:</b>
-     *    Todas as aulas criadas são automaticamente registadas como aulas semanais, refletindo
-     *    no agendamento do ginásio.<br>
-     *
-     * As informações fornecidas durante o processo são encapsuladas num objeto JSON,
-     * que é posteriormente utilizado para criar um novo objeto da classe Aula.
-     * Por fim, esta nova aula é adicionada à lista de aulas do sistema.<br>
-     *
-     * <b>Nota:</b> Os limites de participantes válidos para uma aula variam
-     * entre 10 (mínimo) e 30 (máximo).<br>
-     */
     // Mét0do para criar uma aula
     public void criarAula() {
         // Pressupostos a ter em conta na criação de uma aula
@@ -928,12 +894,27 @@ public class Recepcionista extends Utilizador {
         JSONObject aulaJSONObject = new JSONObject();
         JSONObject jsonObjectHorario = horario.toJSONObject();
         JSONObject tipoAulaJSONObject = tipoAula.toJSONObject();
-        String profId = professorID; // TODO RESOLVER ESTA DESGRAÇA
+        String profId = professorID;
+        Professor professor = null;
+        for (Utilizador utilizador : ginasio.getUtilizadores().values()) {
+            if (utilizador instanceof Professor prof) {
+                if (profId.equals(prof.getId())) {
+                    professor = prof;
+                    break;
+                }
+            }
+        }
+
+        Objects.requireNonNull(professor);
+
+        JSONObject professorJson = professor.toJSONObject();
+        professorJson.remove("password");
+        professorJson.remove("NIF");
+        aulaJSONObject.put("professor", professorJson);
         aulaJSONObject.put("horario", jsonObjectHorario);
         aulaJSONObject.put("tipoAula", tipoAulaJSONObject);
         JSONArray jsonArray = new JSONArray();
         aulaJSONObject.put("alunos", jsonArray);
-        aulaJSONObject.put("professorId", profId);
         aulaJSONObject.put("capacidade", limiteParticipantes);
         aulaJSONObject.put("idAula", Aula.gerarIdAula());
         ginasio.getAulas().add(new Aula(aulaJSONObject));
@@ -1112,6 +1093,143 @@ public class Recepcionista extends Utilizador {
      * @param subs Lista de subscrições disponíveis para seleção.
      * @return A nova subscrição escolhida para o aluno.<br>
      */
+    /**
+     * Mét0do para criar e adicionar um novo utilizador no sistema do ginásio.
+     * Este mét0do realiza a validação dos dados de entrada do utilizador, incluindo nome, NIF, username e password,
+     * e permite selecionar o tipo de utilizador a ser criado: Aluno, Professor ou Recepcionista.
+     * Após uma escolha válida, o utilizador é criado e adicionado ao sistema.
+     * <p>
+     * O comportamento do mét0do inclui:
+     * - Validação do nome, garantindo que tem entre 3 a 15 caracteres e contém apenas letras válidas.
+     * - Verificação do NIF, que deve ser um número inteiro com exatamente 9 dígitos.
+     * - Validação do username e password.
+     * - Associação de um tipo de utilizador, dependendo da escolha:
+     * - "Aluno": É necessário selecionar uma subscrição válida.
+     * - "Professor" ou "Recepcionista": Informações relevantes são armazenadas no formato JSON.
+     * - Adição do novo utilizador ao sistema do ginásio.
+     * - Atualização da lista correspondente à classe do utilizador criado (Alunos, Professores ou Recepcionistas).
+     * <p>
+     * Exceções potenciais:
+     * - {@code RuntimeException}: Caso o tipo do utilizador criado não seja reconhecido ou válido durante o salvamento.
+     * <p>
+     * Processos adicionais:
+     * - Utiliza padrões e verificações regulares para garantir a integridade dos dados inseridos.
+     * - Inclui interações no terminal solicitando as entradas do utilizador.
+     */
+    // Mét0do para criar Utilizador
+    public void criarUtilizador() {
+        GestaoGinasio ginasio = Ginasio.getInstance();
+        VerificadorInputs verificadorInputs = new VerificadorInputs();
+
+        // Acesso ao hashmap de utilizadores para encontrar o aluno
+        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+
+        Pattern pattern = Pattern.compile("^[a-zA-Záéíóúãâêîôûçãáàâêô\\s]+$");
+        String nome;
+        do {
+            System.out.print("Introduza o nome do Utilizador: ");
+            nome = verificadorInputs.verificaInputString();
+
+            // Verifica se o nome é válido
+            if (nome.length() < 3 || nome.length() > 15 || !pattern.matcher(nome).matches()) {
+                System.out.println("Nome inválido! O nome deve ter entre 3 e 15 caracteres e conter apenas letras do alfabeto PT-PT.");
+            }
+        } while (nome.length() < 3 || nome.length() > 15 || !pattern.matcher(nome).matches());
+
+        // Verifica se a entrada é um número inteiro e tem exatamente 9 dígitos
+        int nif;
+        boolean nifValido = false;
+
+        do {
+            System.out.print("Introduza o NIF (9 dígitos): ");
+            nif = verificadorInputs.verificaInputInt();
+
+            if (String.valueOf(nif).length() == 9) {
+                System.out.println("O NIF tem exatamente 9 dígitos.");
+                nifValido = true;
+            } else {
+                System.out.println("O NIF não tem exatamente 9 dígitos.");
+            }
+        } while (!nifValido);
+
+
+        // Validação de username
+        String username = verificadorInputs.verificaUsername();
+
+        String password = verificadorInputs.verificaPassword();
+
+        System.out.println();
+        System.out.println("Que tipo de utilizador deseja criar?");
+        System.out.println("1. Aluno");
+        System.out.println("2. Professor");
+        System.out.println("3. Recepcionista");
+        System.out.print("Escolha uma opção: ");
+        int opcao = leOpcao(3);
+
+        Utilizador novoUtilizador;
+
+        switch (opcao) {
+            case 1 -> {
+                ArrayList<Subscricao> subs = ginasio.getSubs();
+                System.out.println();
+                System.out.println("Subscrições disponíveis:");
+                for (int i = 0; i < subs.size(); i++) {
+                    System.out.println((i + 1) + ". " + subs.get(i).getNome());
+                }
+                System.out.println();
+                System.out.print("Escolha o tipo de subscrição: ");
+                int escolha = Integer.parseInt(verificadorInputs.verificaInputString()); // Capturar possível NumberFormatException em produção
+                if (escolha > 0 && escolha <= subs.size()) {
+                    Subscricao subEscolhida = subs.get(escolha - 1);
+                    LocalDate dataRegisto = LocalDate.now();
+                    double divida = selecionarAluno().getSaldoDivida();
+                    JSONObject aluno = Aluno.criarAluno(username, password, nome, nif);
+                    novoUtilizador = new Aluno(aluno, subEscolhida, dataRegisto, divida);
+                } else {
+                    System.out.println("Opção inválida de subscrição.");
+                    return;
+                }
+            }
+            case 2 -> {
+                JSONObject jsonObject = new JSONObject(Map.of(
+                        "username", username,
+                        "password", password,
+                        "tipo", "professor",
+                        "nome", nome,
+                        "NIF", nif
+                ));
+                novoUtilizador = new Professor(jsonObject);
+            }
+            case 3 -> {
+                JSONObject recepcionista = retornaJSONRecepcionista(username, password, nome, nif);
+                novoUtilizador = new Recepcionista(recepcionista);
+            }
+            default -> {
+                System.out.println("Opção inválida.");
+                return;
+            }
+        }
+
+        ginasio.adicionarUtilizador(novoUtilizador);
+        System.out.println("Utilizador adicionado com sucesso!");
+
+        switch (novoUtilizador.getClass().getSimpleName()) {
+            case "Aluno" -> {
+                ginasio.atualizarAlunos();
+            }
+            case "Professor" -> {
+                ginasio.atualizarProfessores();
+            }
+            case "Recepcionista" -> {
+                ginasio.atualizarRecepcionistas();
+            }
+            default -> {
+                logger.error("Tipo de Utilizador não válido ao salvar");
+                throw new RuntimeException();
+            }
+        }
+    }
+
     // Mét0do para escolher nova subscrição para um aluno
     private Subscricao escolherNovaSubscricao(Aluno aluno, ArrayList<Subscricao> subs) {
         Subscricao escolha;
@@ -1525,36 +1643,38 @@ public class Recepcionista extends Utilizador {
      * histórico de pagamentos e outros dados necessários para a validação.<br>
      */
     // Mét0do para validar o pagamento do aluno
-    public void validarPagamento(Aluno aluno) {
-        VerificadorInputs verificador = new VerificadorInputs();
-        List<Pagamento> pagamentosPendentes = aluno.getPagamentosSolicitados();
+    public void validarPagamento(String username) {
+        Aluno alunoEncontrado = Ginasio.getInstance().getUtilizadores().values().stream()
+                .filter(u -> u instanceof Aluno)
+                .map(u -> (Aluno) u)
+                .filter(aluno -> aluno.getUsername().equals(username))
+                .findFirst() //
+                .orElse(null); //
 
-        if (pagamentosPendentes.isEmpty()) {
-            System.out.println("Não há pagamentos pendentes para " + aluno.getNome());
-            return;
+        if (alunoEncontrado != null) {
+            List<Pagamento> pagamentosSolicitados = alunoEncontrado.getPagamentosSolicitados();
+            if (!pagamentosSolicitados.isEmpty()) {
+                Pagamento pagamento = pagamentosSolicitados.get(0);
+                pagamento.setValido(true);
+
+                alunoEncontrado.adicionarHistorico(pagamento);
+
+                // Atualiza o saldo em dívida do aluno
+                alunoEncontrado.setSaldoDivida(alunoEncontrado.getSaldoDivida() - pagamento.getValor());
+
+                System.out.println("Pagamento validado com sucesso para " + alunoEncontrado.getNome());
+                System.out.println("Pagamento: " + pagamento);
+                System.out.println("Valor em dívida: " + alunoEncontrado.getSaldoDivida() + "€");
+            } else {
+                System.out.println("Nenhuma solicitação de pagamento encontrada para " + alunoEncontrado.getNome() +
+                        " , com o username " + alunoEncontrado.getUsername());
+            }
+        } else {
+            System.out.println("Aluno não encontrado.");
         }
-
-        System.out.println("Pagamentos solicitados por " + aluno.getNome() + " " + aluno.getId() + " :");
-        for (int i = 0; i < pagamentosPendentes.size(); i++) {
-            System.out.println((i + 1) + ". " + pagamentosPendentes.get(i));
-        }
-
-        System.out.println("Qual dos pagamentos deseja validar? ");
-        System.out.print("Escolha uma opção: ");
-        int escolha = verificador.verificaInputInt();
-
-        if (escolha < 1 || escolha > pagamentosPendentes.size()) {
-            System.out.println("Escolha inválida.");
-            return;
-        }
-
-        Pagamento pagamentoEscolhido = pagamentosPendentes.get(escolha - 1);
-        pagamentoEscolhido.validar();
-        aluno.getHistoricoPagamentos().add(pagamentoEscolhido);
-        pagamentosPendentes.remove(escolha - 1);
-
-        System.out.println("Pagamento validado com sucesso: " + pagamentoEscolhido);
     }
+
+
 
     /**
      * Converte o objeto atual numa representação JSONObject.<br>
@@ -1566,17 +1686,17 @@ public class Recepcionista extends Utilizador {
      * @return Um JSONObject contendo a representação serializada dos dados do objeto.<br>
      */
     // toJSONObject para gravação em ficheiro
-    public JSONObject toJSONObject() {
-        JSONObject jsonObject = new JSONObject();
-        jsonObject.put("username", this.getUsername());
-        jsonObject.put("password", this.getPassword());
-        jsonObject.put("tipo", this.getTipo());
-        jsonObject.put("nome", this.getNome());
-        jsonObject.put("NIF", this.getNIF());
-        jsonObject.put("id", this.getId());
-        // Adicione outros atributos conforme necessário
-        return jsonObject;
-    }
+public JSONObject toJSONObject() {
+    JSONObject jsonObject = new JSONObject();
+    jsonObject.put("username", this.getUsername());
+    jsonObject.put("password", this.getPassword());
+    jsonObject.put("tipo", this.getTipo());
+    jsonObject.put("nome", this.getNome());
+    jsonObject.put("NIF", this.getNIF());
+    jsonObject.put("id", this.getId());
+    // Adicione outros atributos conforme necessário
+    return jsonObject;
+}
 
     /**
      * Constrói e retorna um JSONObject contendo informações sobre um rececionista,
