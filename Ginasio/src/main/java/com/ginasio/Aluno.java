@@ -1,8 +1,5 @@
 package com.ginasio;
 
-//TODO
-// Lombok
-
 import lombok.Getter;
 import lombok.Setter;
 import org.json.JSONArray;

@@ -35,6 +35,15 @@ public class Subscricao {
         this.limiteAulas = jsonObject.getInt("limiteAulas");
     }
 
+    // Mét0do para obter a descrição do limite de aulas
+    public String getDescricaoLimiteAulas() {
+        return switch (limiteAulas) {
+            case -1 -> "Ilimitado";
+            case 0 -> "Ilimitado (excepto entre as 17h e as 20h)";
+            default -> limiteAulas + " aulas por semana";
+        };
+    }
+
     // Mét0do equals para verificação da subscrição de alunos
     @Override
     public boolean equals(Object obj) {

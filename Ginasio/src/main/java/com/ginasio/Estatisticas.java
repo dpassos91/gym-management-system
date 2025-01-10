@@ -236,6 +236,4 @@ public class Estatisticas {
 
         return null; // Retorna null se não encontrar um professor
     }
-
-    //Deixado aqui propositadamente para perceber o que se passa com o git
 }

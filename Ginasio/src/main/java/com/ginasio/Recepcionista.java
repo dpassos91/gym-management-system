@@ -31,6 +31,11 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    @Override
+    protected double getSalarioBase() {
+        return 0;
+    }
+
     // Mét0do de Menu de Recepcionista
     public void menuRecepcionista() {
         Menu menuPrincipal = new Menu("Menu Principal");

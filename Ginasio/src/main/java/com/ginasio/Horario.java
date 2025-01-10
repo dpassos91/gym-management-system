@@ -10,27 +10,24 @@ import java.time.LocalTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-//TODO
-// Lombok para getters e setters?
-
 public class Horario {
-    // LEGENDA
+    // Getter e Setter para DayOfWeek
     @Getter
     @Setter
     private DayOfWeek diaSemana;
-    // LGENDA
+    // Getter e Setter para LocalTime
     @Getter
     @Setter
     private LocalTime horaInicio;
-    // LEGENDA
+    // Getter e Setter para LocalTime
     @Getter
     @Setter
     private LocalTime horaFim;
-    // LEGENDA
+    // Getter e Setter para LocalDate
     @Getter
     @Setter
     private LocalDate dataInicio;
-    // LEGENDA
+    // Getter e Setter para LocalDate
     @Getter
     @Setter
     private LocalDate dataFim;
@@ -45,7 +42,6 @@ public class Horario {
         this.dataInicio = dataInicio;
         this.dataFim = dataFim;
     }
-
     public Horario(JSONObject jsonObject) {
         String inicio = jsonObject.getString("inicio");
         String fim = jsonObject.getString("fim");
