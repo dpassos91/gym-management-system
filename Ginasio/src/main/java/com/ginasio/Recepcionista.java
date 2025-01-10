@@ -46,8 +46,6 @@ public class Recepcionista extends Utilizador {
         Menu menuPrincipal = new Menu("Menu Principal");
 
         // Adiciona submenus ao menu principal
-        System.out.printf("Bem-vindo(a) %s!%n", this.getNome());
-        System.out.println(ginasio.getUtilizadorActual().getId());
         menuPrincipal.adicionarSubmenu("Gestão Utilizadores", criarMenuGestaoUtilizadores());
         menuPrincipal.adicionarSubmenu("Gestão Aulas", criarMenuGestaoAulas());
         menuPrincipal.adicionarSubmenu("Gestão Financeira", criarMenuGestaoFinanceira()); //TODO FICÁMOS AQUI PARA CONTINUAR
@@ -145,10 +143,8 @@ public class Recepcionista extends Utilizador {
         return menuGestaoUtilizadores;
     }
 
-
     // Mét0do para listar todos os alunos
     public void listarAlunos() {
-
         GestaoGinasio.clearScreen();
         System.out.println("LISTA DE ALUNOS\n");
         // Cria uma lista para armazenar apenas os objetos Aluno
