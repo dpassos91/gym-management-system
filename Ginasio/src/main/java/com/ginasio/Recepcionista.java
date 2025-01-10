@@ -550,12 +550,27 @@ public class Recepcionista extends Utilizador {
         JSONObject aulaJSONObject = new JSONObject();
         JSONObject jsonObjectHorario = horario.toJSONObject();
         JSONObject tipoAulaJSONObject = tipoAula.toJSONObject();
-        String profId = professorID; // TODO RESOLVER ESTA DESGRAÇA
+        String profId = professorID;
+        Professor professor = null;
+        for (Utilizador utilizador : ginasio.getUtilizadores().values()) {
+            if (utilizador instanceof Professor prof) {
+                if(profId.equals(prof.getId())) {
+                    professor = prof;
+                    break;
+                }
+            }
+        }
+
+        Objects.requireNonNull(professor);
+
+        JSONObject professorJson = professor.toJSONObject();
+        professorJson.remove("password");
+        professorJson.remove("NIF");
+        aulaJSONObject.put("professor", professorJson);
         aulaJSONObject.put("horario", jsonObjectHorario);
         aulaJSONObject.put("tipoAula", tipoAulaJSONObject);
         JSONArray jsonArray = new JSONArray();
         aulaJSONObject.put("alunos", jsonArray);
-        aulaJSONObject.put("professorId", profId);
         aulaJSONObject.put("capacidade", limiteParticipantes);
         aulaJSONObject.put("idAula", Aula.gerarIdAula());
         ginasio.getAulas().add(new Aula(aulaJSONObject));

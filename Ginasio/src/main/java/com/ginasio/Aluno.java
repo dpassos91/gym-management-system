@@ -79,8 +79,6 @@ public class Aluno extends Utilizador {
         return menuGestaoConta;
     }
 
-    //TODO
-    // Não está a gravar
     // Mét0do para alterar a própria subscrição do aluno
     private void alterarSubscricao() {
         GestaoGinasio.clearScreen();

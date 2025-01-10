@@ -305,9 +305,6 @@ public class GestaoGinasio {
             System.out.println();
             System.out.print("Escolha uma opção: ");
 
-            //TODO
-            // Ver metodo leOpcao (mudança para static)
-
             int escolha = Utilizador.leOpcao(2);
 
             if (escolha == 2) {
