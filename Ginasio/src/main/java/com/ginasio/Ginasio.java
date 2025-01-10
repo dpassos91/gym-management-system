@@ -16,6 +16,7 @@ public class Ginasio {
     public static void main(String[] args) {
         instance = new GestaoGinasio();
 
+
         instance.inicializarSubscricoes();
         instance.inicializarUtilizadores();
         instance.inicializarAulas();
@@ -25,6 +26,3 @@ public class Ginasio {
         //instance.atualizarTudo();
     }
 }
-
-// TODO
-// REMOVER A PUTA DO RELATORIO DO PROJECTO

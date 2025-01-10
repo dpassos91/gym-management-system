@@ -33,79 +33,110 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do de Menu de Recepcionista
+
     public void menuRecepcionista() {
-        //TODO
-        // Chamamos Ginasio.getInstance() e sempre que necessário ao longo do programa.
-        // É mesmo assim ou deveria estar noutro sítio para não se estar sempre a chamar?
+        Menu menuPrincipal = new Menu("Menu Principal");
 
-        GestaoGinasio ginasio = Ginasio.getInstance();
-        boolean continua = true;
+        // Adiciona submenus ao menu principal
+        menuPrincipal.adicionarSubmenu("Gestão Utilizadores", criarMenuGestaoUtilizadores());
+        menuPrincipal.adicionarSubmenu("Gestão Aulas", criarMenuGestaoAulas());
+        menuPrincipal.adicionarSubmenu("Gestão Financeira", criarMenuGestaoFinanceira());
+        menuPrincipal.adicionarOpcao("Consultar Estatísticas", this::exibirEstatisticas);
+        menuPrincipal.adicionarOpcao("Alterar Password");
 
-        System.out.printf("Bem-vindo(a) %s!%n", this.getNome());
-        System.out.println(ginasio.getUtilizadorActual().getId());
-
-        while (continua) {
-            System.out.println("O que deseja fazer?");
-            System.out.println("1. Gestão Utilizadores");
-            System.out.println("2. Gestão Aulas");
-            System.out.println("3. Gestão Financeira");
-            System.out.println("4. Consultar Estatísticas");
-            System.out.println("5. Alterar Password");
-            System.out.println("6. Logout");
-            System.out.println();
-            System.out.print("Escolha uma opção: ");
-
-            int opcao = leOpcao(6);
-
-            switch (opcao) {
-                case 1 -> {
-                    GestaoGinasio.clearScreen();
-                    menuRecepcionistaMenuGestaoUtilizadores();
-                }
-                case 2 -> {
-                    GestaoGinasio.clearScreen();
-                    menuGestaoAulas();
-                }
-                case 3 -> {
-                    GestaoGinasio.clearScreen();
-                    menuRecepcionistaMenuGestaoFinanceira();
-                }
-                case 4 -> {
-                    GestaoGinasio.clearScreen();
-                    exibirEstatisticas();
-                }
-                case 5 -> {
-                    GestaoGinasio.clearScreen();
-                    alterarPassword();
-                }
-                case 6 -> {
-                    GestaoGinasio.clearScreen();
-                    ginasio.logout();
-                    continua = false; // Encerra o loop
-                    continue; // Salta para a verificação final sem perguntar se quer continuar
-                }
-            }
-
-            // Condição para voltar ao início do menu ou para sair do programa
-            System.out.println("\n" + ginasio.getUtilizadorActual().getNome() + ", deseja efectuar mais alguma operação?");
-            System.out.println("1. Sim");
-            System.out.println("2. Não");
-            System.out.print("Escolha uma opção: ");
-            int resposta = leOpcao(2);
-
-            if (resposta == 2) {
-                ginasio.logout();
-                continua = false;
-                System.out.println("Obrigado por utilizar os nossos serviços :)");
-            }
-
-            if (continua) {
-                GestaoGinasio.clearScreen();
-            }
-        }
+        // Executa o menu principal
+        menuPrincipal.executar();
     }
 
+
+//    public void menuRecepcionista() {
+//        //TODO
+//        // Chamamos Ginasio.getInstance() e sempre que necessário ao longo do programa.
+//        // É mesmo assim ou deveria estar noutro sítio para não se estar sempre a chamar?
+//
+//        GestaoGinasio ginasio = Ginasio.getInstance();
+//        boolean continua = true;
+//
+//        System.out.printf("Bem-vindo(a) %s!%n", this.getNome());
+//        System.out.println(ginasio.getUtilizadorActual().getId());
+//
+//        while (continua) {
+//            System.out.println("O que deseja fazer?");
+//            System.out.println("1. Gestão Utilizadores");
+//            System.out.println("2. Gestão Aulas");
+//            System.out.println("3. Gestão Financeira");
+//            System.out.println("4. Consultar Estatísticas");
+//            System.out.println("5. Alterar Password");
+//            System.out.println("6. Logout");
+//            System.out.println();
+//            System.out.print("Escolha uma opção: ");
+//
+//            int opcao = leOpcao(6);
+//
+//            switch (opcao) {
+//                case 1 -> {
+//                    GestaoGinasio.clearScreen();
+//                    menuRecepcionistaMenuGestaoUtilizadores();
+//                }
+//                case 2 -> {
+//                    GestaoGinasio.clearScreen();
+//                    menuGestaoAulas();
+//                }
+//                case 3 -> {
+//                    GestaoGinasio.clearScreen();
+//                    menuRecepcionistaMenuGestaoFinanceira();
+//                }
+//                case 4 -> {
+//                    GestaoGinasio.clearScreen();
+//                    exibirEstatisticas();
+//                }
+//                case 5 -> {
+//                    GestaoGinasio.clearScreen();
+//                    alterarPassword();
+//                }
+//                case 6 -> {
+//                    GestaoGinasio.clearScreen();
+//                    ginasio.logout();
+//                    continua = false; // Encerra o loop
+//                    continue; // Salta para a verificação final sem perguntar se quer continuar
+//                }
+//            }
+//
+//            // Condição para voltar ao início do menu ou para sair do programa
+//            System.out.println("\n" + ginasio.getUtilizadorActual().getNome() + ", deseja efectuar mais alguma operação?");
+//            System.out.println("1. Sim");
+//            System.out.println("2. Não");
+//            System.out.print("Escolha uma opção: ");
+//            int resposta = leOpcao(2);
+//
+//            if (resposta == 2) {
+//                ginasio.logout();
+//                continua = false;
+//                System.out.println("Obrigado por utilizar os nossos serviços :)");
+//            }
+//
+//            if (continua) {
+//                GestaoGinasio.clearScreen();
+//            }
+//        }
+//    }
+
+
     // Menu Gestão de Utilizadores
+    private Menu criarMenuGestaoUtilizadores() {
+        Menu menuGestaoUtilizadores = new Menu("Gestão Utilizadores");
+        menuGestaoUtilizadores.adicionarOpcao("Listar Alunos");
+        menuGestaoUtilizadores.adicionarOpcao("Pesquisar Alunos");
+        menuGestaoUtilizadores.adicionarSubmenu("Gerir Alunos", criarMenuGerirAlunos());
+        menuGestaoUtilizadores.adicionarOpcao("Registo de Novos Utilizadores");
+        menuGestaoUtilizadores.adicionarOpcao("Listar Professores");
+        menuGestaoUtilizadores.adicionarOpcao("Listar Recepcionistas");
+        menuGestaoUtilizadores.adicionarOpcao("Actualizar Password Utilizadores");
+        return menuGestaoUtilizadores;
+    }
+
+
+    /*
     public void menuRecepcionistaMenuGestaoUtilizadores() {
         System.out.println("O que deseja fazer?");
         System.out.println("1. Listar Alunos");
@@ -157,6 +188,8 @@ public class Recepcionista extends Utilizador {
             }
         }
     }
+
+     */
 
     // Mét0do para listar todos os alunos
     public void listarAlunos() {
@@ -218,6 +251,18 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do Menu de Pesquisa de Alunos por nome ou NIF
     public void menuPesquisaNomeNIF() {
+        Menu menuPesquisa = new Menu("Pesquisa de Alunos");
+
+        menuPesquisa.adicionarOpcao("Pesquisar aluno por nome");
+        menuPesquisa.adicionarOpcao("Pesquisar aluno por NIF");
+
+        // Executa o submenu de pesquisa
+        menuPesquisa.executar();
+    }
+
+
+/*
+    public void menuPesquisaNomeNIF() {
         System.out.println("O que deseja fazer?");
         System.out.println("1. Pesquisar aluno por nome");
         System.out.println("2. Pesquisar aluno por NIF");
@@ -242,6 +287,8 @@ public class Recepcionista extends Utilizador {
                 break;
         }
     }
+
+ */
 
     // Mét0d0 para listar alunos por nome
     public void listarAlunosNome() {
@@ -304,6 +351,16 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do Menu de Gestão de Alunos
+    private Menu criarMenuGerirAlunos() {
+        Menu menuGerirAlunos = new Menu("Gerir Alunos");
+        menuGerirAlunos.adicionarOpcao("Alterar subscrição de aluno");
+        menuGerirAlunos.adicionarOpcao("Alterar username de aluno");
+        menuGerirAlunos.adicionarOpcao("Cancelar conta de aluno");
+        return menuGerirAlunos;
+    }
+
+
+    /*
     public void menuGerirAlunos() {
         System.out.println("O que deseja fazer?");
         System.out.println("1. Alterar subscrição de aluno");
@@ -334,6 +391,8 @@ public class Recepcionista extends Utilizador {
             }
         }
     }
+
+     */
 
     // Mét0do para alterar subscrição
     public void alterarSubscricao() {
@@ -767,7 +826,7 @@ public class Recepcionista extends Utilizador {
                 listarReceps();
             }
             case "Cancelar" -> {
-                menuRecepcionistaMenuGestaoUtilizadores();
+                criarMenuGestaoUtilizadores();
                 return;
             }
         }
@@ -824,6 +883,17 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do Menu de Gestão de Aulas
+    private Menu criarMenuGestaoAulas() {
+        Menu menuGestaoAulas = new Menu("Gestão Aulas");
+//        menuGestaoAulas.adicionarSubmenu("Gerir Aulas", menuGerirAulas());
+        menuGestaoAulas.adicionarOpcao("Gerir Presenças");
+        menuGestaoAulas.adicionarOpcao("Consulta Geral de Aulas");
+        menuGestaoAulas.adicionarOpcao("Agendar Sessões de Aulas");
+        // Adicione opções específicas para gestão de aulas aqui
+        return menuGestaoAulas;
+    }
+
+/*
     public void menuGestaoAulas() {
         System.out.println("O que deseja fazer?");
         System.out.println("1. Gerir Aulas");
@@ -860,6 +930,8 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+ */
+
     // Mét0do Menu Gerir Aulas (Criar + Cancelar Aulas)
     public void menuGerirAulas() {
         System.out.println("O que deseja fazer?");
@@ -882,7 +954,7 @@ public class Recepcionista extends Utilizador {
                 break;
             case 3:
                 GestaoGinasio.clearScreen();
-                menuGestaoAulas();
+//                menuGestaoAulas();
                 break;
         }
     }
@@ -1313,19 +1385,37 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do para exibir estatísticas
-    protected void exibirEstatisticas() {
+    public void exibirEstatisticas() {
         GestaoGinasio ginasio = Ginasio.getInstance();
         List<Aula> aulas = ginasio.getAulas();
+
+        if (aulas.isEmpty()) {
+            System.out.println("Não há aulas disponíveis para exibir estatísticas.");
+            return;
+        }
         Estatisticas estatisticas = new Estatisticas(aulas);
         estatisticas.mostrarEstatisticas();
     }
 
     // Mét0do de Menu para Gestão Financeira
+    private Menu criarMenuGestaoFinanceira() {
+        Menu menuGestaoFinanceira = new Menu("Gestão Financeira");
+        menuGestaoFinanceira.adicionarOpcao("Receber Pagamentos");
+        menuGestaoFinanceira.adicionarOpcao("Consultar Salário");
+        // Adicione opções específicas para gestão financeira aqui
+        return menuGestaoFinanceira;
+    }
+
+
+
+/*
     protected void menuRecepcionistaMenuGestaoFinanceira() {
         System.out.println("O que deseja fazer?");
         System.out.println("1. Receber Pagamentos"); // Mét0do para receber pagamentos
         System.out.println("2. Consultar Salário"); // Mét0do com o valor base + 0.5€ p/ Aluno, se existirem mais de 50 alunos. Contar alunos e quando eles atingirem o valor actualizar o salário
     }
+
+ */
 
     // Mét0do para validar o pagamento do aluno
     public void validarPagamento(Aluno aluno) {
