@@ -1,0 +1,338 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class Aluno {
+  + Aluno(JSONObject, Subscricao, LocalDate, double): 
+  - aulas: List<Aula>
+  # dataInscricao: LocalDate
+  - historicoPagamentos: List<Pagamento>
+  - pagamentosSolicitados: List<Pagamento>
+  - saldoDivida: double
+  - subscricao: Subscricao
+  # adicionarAula(Aula): void
+  + adicionarHistorico(Pagamento): void
+  - alterarSubscricao(): void
+  - calcularSaldoDivida(): double
+  + consultaGeralAulas(): void
+  + consultarHistoricoPagamentos(): void
+  + criarAluno(String, String, String, int): JSONObject
+  + gerirInscricoesAula(): void
+  + menuAluno(): void
+  - menuAlunoGestaoAulas(): Menu
+  - menuAlunoGestaoConta(): Menu
+  - menuAlunoGestaoFinanceira(): Menu
+  # removerInscricaoAula(Aula): void
+  + solicitarPagamento(): void
+  + toJSONObject(): JSONObject
+  + verificarAulasInscritas(): void
+   aulas: List<Aula>
+   dataInscricao: LocalDate
+   historicoPagamentos: List<Pagamento>
+   pagamentosSolicitados: List<Pagamento>
+   salarioBase: double
+   saldoDivida: double
+   subscricao: Subscricao
+}
+class Aula {
+  + Aula(JSONObject): 
+  # alunosInscritos: ArrayList<Aluno>
+  + horario: Horario
+  - limiteParticipantes: int
+  - presencas: Map<Aluno, Boolean>
+  + professor: Professor
+  + tipoAula: TipoAula
+  + assinalarPresenca(Aluno, boolean): void
+  + aulaDetalhes(): String
+  + gerarIdAula(): String
+  + inscreverAluno(Aluno): boolean
+  + removerAluno(Aluno): void
+  + toJSONObject(): JSONObject
+   IDAula: String
+   alunosInscritos: ArrayList<Aluno>
+   horario: Horario
+   inscricoes: List<Aluno>
+   limiteParticipantes: int
+   numeroPresencas: int
+   presencas: Map<Aluno, Boolean>
+   professor: Professor
+   tipoAula: TipoAula
+}
+class ConfigLeitor {
+  + ConfigLeitor(): 
+  + getProperty(String): String
+  + initProp(): Properties
+}
+class Encriptacao {
+  + Encriptacao(): 
+  + desencriptaPassword(String): String
+  + encriptaPassword(String): String
+  - loadOrGenerateKey(): void
+}
+class Estatisticas {
+  + Estatisticas(List<Aula>): 
+  + encontrarProfessorPorUsername(String): Utilizador
+  + listarAlunosComMaisPresencas(): void
+  + listarAlunosSemParticipacao(): void
+  + listarTop5AlunosComMaiorDivida(): void
+  + mostrarEstatisticas(): void
+  - mostrarTop5(List<Aula>): void
+  - mostrarTop5AulasMaisPresencas(): void
+  - mostrarTop5AulasMenosPresencas(): void
+  + mostrarTop5ProfessoresMaisHoras(): void
+  + mostrarTop5ProfessoresMenosHoras(): void
+}
+class GestaoGinasio {
+  + GestaoGinasio(): 
+  - aulas: ArrayList<Aula>
+  - horarios: ArrayList<Horario>
+  - scanner: Scanner
+  - subs: ArrayList<Subscricao>
+  - tipoAulas: ArrayList<TipoAula>
+  - utilizadorActual: Utilizador
+  # utilizadores: HashMap<String, Utilizador>
+  + adicionarUtilizador(Utilizador): void
+  + atualizarAlunos(): void
+  + atualizarAulas(): void
+  + atualizarProfessores(): void
+  + atualizarRecepcionistas(): void
+  + atualizarTudo(): void
+  + clearScreen(): void
+  + contarAlunos(): int
+  + encontrarUtilizadorPorID(String): Utilizador
+  + exibirLogin(): void
+  ~ inicializarAulas(): void
+  ~ inicializarSubscricoes(): void
+  ~ inicializarUtilizadores(): void
+  - lerAlunos(): void
+  - lerAulas(): void
+  - lerProfessores(): void
+  - lerRecepcionistas(): void
+  + logout(): void
+   aulas: ArrayList<Aula>
+   horarios: ArrayList<Horario>
+   scanner: Scanner
+   subs: ArrayList<Subscricao>
+   tipoAulas: ArrayList<TipoAula>
+   utilizadorActual: Utilizador
+   utilizadores: HashMap<String, Utilizador>
+}
+class GestaoGinasioTest {
+  + GestaoGinasioTest(): 
+  + desencriptaPassword(): void
+  + encriptaPassword(): void
+  + setUp(): void
+  + testLoginFalha(): void
+  + testLoginSucesso(): void
+  + testLogout(): void
+}
+class Ginasio {
+  + Ginasio(): 
+  - instance: GestaoGinasio
+  + main(String[]): void
+   instance: GestaoGinasio
+}
+class GravaFicheiros {
+  + GravaFicheiros(): 
+  + gravarAlteracoes(String, JSONArray): void
+}
+class Horario {
+  + Horario(JSONObject): 
+  + Horario(DayOfWeek, LocalTime, LocalTime, LocalDate, LocalDate): 
+  - dataFim: LocalDate
+  - dataInicio: LocalDate
+  - diaSemana: DayOfWeek
+  - horaFim: LocalTime
+  - horaInicio: LocalTime
+  + conflitoHorarios(Horario): boolean
+  + formatarDiaSemana(String): String
+  + toJSONObject(): JSONObject
+  + toString(): String
+   dataFim: LocalDate
+   dataInicio: LocalDate
+   diaSemana: DayOfWeek
+   horaFim: LocalTime
+   horaInicio: LocalTime
+}
+class LeitorFicheiros {
+  + LeitorFicheiros(): 
+  + readFile(String): File
+}
+class Menu {
+  + Menu(String): 
+  - menuPai: Menu
+  + adicionarOpcao(String): void
+  + adicionarOpcao(String, Runnable): void
+  + adicionarSubmenu(String, Menu): void
+  + executar(): void
+  - exibir(): void
+   menuPai: Menu
+}
+class OpcaoMenu {
+  + OpcaoMenu(String, Menu): 
+  + OpcaoMenu(String): 
+  + OpcaoMenu(String, Runnable): 
+  - descricao: String
+  + executar(): void
+   descricao: String
+}
+class Pagamento {
+  + Pagamento(LocalDate, double): 
+  - dataPagamento: LocalDate
+  - valido: boolean
+  - valor: double
+  + toString(): String
+  + validar(): void
+   dataPagamento: LocalDate
+   valido: boolean
+   valor: double
+}
+class Professor {
+  + Professor(JSONObject): 
+  ~ salarioBase: double
+  + consultaGeralAulas(): void
+  # consultaProfessorSalario(): void
+  - menuGestaoFinanceira(): Menu
+  + menuProfessor(): void
+  - menuProfessorGestaoAulas(): Menu
+  - menuProfessorGestaoConta(): Menu
+  + toJSONObject(): JSONObject
+   salarioBase: double
+}
+class Recepcionista {
+  + Recepcionista(JSONObject): 
+  ~ salarioBase: double
+  + alterarPasswordUtilizadores(): void
+  + alterarSubscricao(): void
+  + alterarUsernameAluno(): void
+  + associarProfessor(Horario): String
+  + cancelarAula(): void
+  + cancelarContaAluno(): void
+  + consultaGeralAulas(): void
+  # consultaRecepcionistaSalario(): void
+  + criarAula(): void
+  + criarHorario(): Horario
+  - criarMenuGerirAlunos(): Menu
+  - criarMenuGestaoAulas(): Menu
+  - criarMenuGestaoFinanceira(): Menu
+  - criarMenuGestaoUtilizadores(): Menu
+  + criarTipoAula(): TipoAula
+  + criarUtilizador(): void
+  - escolherNovaSubscricao(Aluno, ArrayList<Subscricao>): Subscricao
+  + exibirEstatisticas(): void
+  - exibirInformacoesAluno(Aluno): void
+  - imprimirColunas(List<List<String>>): void
+  + listarAlunos(): void
+  + listarAlunosNIF(): void
+  + listarAlunosNome(): void
+  - listarProfs(): void
+  - listarReceps(): void
+  + menuGerirAulas(): Menu
+  + menuPesquisaNomeNIF(): Menu
+  + menuRecepcionista(): void
+  - retornaJSONRecepcionista(String, String, String, int): JSONObject
+  # selecionarAluno(): Aluno
+  + toJSONObject(): JSONObject
+  + validarPagamento(String): void
+   salarioBase: double
+}
+class SistemaMenu {
+  + SistemaMenu(Aluno): 
+  + SistemaMenu(Professor): 
+  + SistemaMenu(Recepcionista): 
+  + SistemaMenu(): 
+  - criarMenuGerirAlunos(): Menu
+  - criarMenuGestaoAulas(): Menu
+  - criarMenuGestaoFinanceira(): Menu
+  - criarMenuGestaoUtilizadores(): Menu
+  - criarMenuPesquisaAlunos(): Menu
+  - criarMenuPrincipal(): Menu
+  + main(String[]): void
+}
+class SubLivreTransito {
+  + SubLivreTransito(): 
+}
+class SubOffPeak {
+  + SubOffPeak(): 
+  - estaHorarioPonta: boolean
+   estaHorarioPonta: boolean
+}
+class SubRegular {
+  + SubRegular(): 
+}
+class Subscricao {
+  + Subscricao(JSONObject): 
+  + Subscricao(String, double, int): 
+  - custoMensal: double
+  - limiteAulas: int
+  - nome: String
+  + equals(Object): boolean
+  + hashCode(): int
+  + toJSONObject(): JSONObject
+   custoMensal: double
+   descricaoLimiteAulas: String
+   limiteAulas: int
+   nome: String
+}
+class TipoAula {
+  + TipoAula(JSONObject): 
+  + TipoAula(String, String, String): 
+  + descricao: String
+  + intensidade: String
+  + nome: String
+  + toJSONObject(): JSONObject
+  + toString(): String
+   descricao: String
+   intensidade: String
+   nome: String
+}
+class Utilizador {
+  + Utilizador(JSONObject): 
+  - NIF: int
+  - id: String
+  - nome: String
+  - password: String
+  - tipo: String
+  - username: String
+  + agendar(): void
+  # agendarAula(): void
+  + alterarPassword(): void
+  + consultaGeralAulas(): void
+  # contarAulasInscritasNaSemana(LocalDate, Aluno): int
+  # converterDayOfWeekParaLocalDate(DayOfWeek, LocalDate): LocalDate
+  # gerarID(): String
+  # horaPonta(LocalTime, LocalTime): boolean
+  + inicializarContadorID(Collection<Utilizador>): void
+  # inscricaoAula(Aula, Aluno): void
+  + leHoraAula(): int
+  + leOpcao(int): int
+  # marcarPresencas(): void
+  + presencas(): void
+  + toString(): String
+  # verificadorInscricao(Aula, Aluno): boolean
+  # verificarSubscricao(Aula, Aluno): boolean
+   NIF: int
+   id: String
+   nome: String
+   password: String
+   salarioBase: double
+   tipo: String
+   username: String
+}
+class VerificadorInputs {
+  + VerificadorInputs(): 
+  + verificaInputInt(): int
+  + verificaInputString(): String
+  + verificaPassword(): String
+  + verificaUsername(): String
+}
+
+Aluno              -[#000082,plain]-^  Utilizador        
+Professor          -[#000082,plain]-^  Utilizador        
+Recepcionista      -[#000082,plain]-^  Utilizador        
+SubLivreTransito   -[#000082,plain]-^  Subscricao        
+SubOffPeak         -[#000082,plain]-^  Subscricao        
+SubRegular         -[#000082,plain]-^  Subscricao        
+@enduml
