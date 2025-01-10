@@ -46,6 +46,8 @@ public class Recepcionista extends Utilizador {
         Menu menuPrincipal = new Menu("Menu Principal");
 
         // Adiciona submenus ao menu principal
+        System.out.printf("Bem-vindo(a) %s!%n", this.getNome());
+        System.out.println(ginasio.getUtilizadorActual().getId());
         menuPrincipal.adicionarSubmenu("Gestão Utilizadores", criarMenuGestaoUtilizadores());
         menuPrincipal.adicionarSubmenu("Gestão Aulas", criarMenuGestaoAulas());
         menuPrincipal.adicionarSubmenu("Gestão Financeira", criarMenuGestaoFinanceira()); //TODO FICÁMOS AQUI PARA CONTINUAR
