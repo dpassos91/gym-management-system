@@ -15,7 +15,6 @@ public class Recepcionista extends Utilizador {
 
     public Recepcionista(JSONObject jsonObject) {
         super(jsonObject);
-        //this.ginasio = Ginasio.getInstance();
     }
 
     // Mét0do para consulta de aulas mediante a classe
@@ -125,13 +124,13 @@ public class Recepcionista extends Utilizador {
     // Menu Gestão de Utilizadores
     private Menu criarMenuGestaoUtilizadores() {
         Menu menuGestaoUtilizadores = new Menu("Gestão Utilizadores");
-        menuGestaoUtilizadores.adicionarOpcao("Listar Alunos");
-        menuGestaoUtilizadores.adicionarOpcao("Pesquisar Alunos");
+        menuGestaoUtilizadores.adicionarOpcao("Listar Alunos",this::listarAlunos);
+        menuGestaoUtilizadores.adicionarSubmenu("Pesquisar Alunos", menuPesquisaNomeNIF());
         menuGestaoUtilizadores.adicionarSubmenu("Gerir Alunos", criarMenuGerirAlunos());
-        menuGestaoUtilizadores.adicionarOpcao("Registo de Novos Utilizadores");
-        menuGestaoUtilizadores.adicionarOpcao("Listar Professores");
-        menuGestaoUtilizadores.adicionarOpcao("Listar Recepcionistas");
-        menuGestaoUtilizadores.adicionarOpcao("Actualizar Password Utilizadores");
+        menuGestaoUtilizadores.adicionarOpcao("Registo de Novos Utilizadores", this::criarUtilizador);
+        menuGestaoUtilizadores.adicionarOpcao("Listar Professores", this::listarProfs);
+        menuGestaoUtilizadores.adicionarOpcao("Listar Recepcionistas", this::listarReceps);
+        menuGestaoUtilizadores.adicionarOpcao("Actualizar Password Utilizadores", this::alterarPasswordUtilizadores);
         return menuGestaoUtilizadores;
     }
 
@@ -250,14 +249,16 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do Menu de Pesquisa de Alunos por nome ou NIF
-    public void menuPesquisaNomeNIF() {
+    public Menu menuPesquisaNomeNIF() {
         Menu menuPesquisa = new Menu("Pesquisa de Alunos");
 
-        menuPesquisa.adicionarOpcao("Pesquisar aluno por nome");
-        menuPesquisa.adicionarOpcao("Pesquisar aluno por NIF");
+        menuPesquisa.adicionarSubmenu("TESTE", this.criarMenuGerirAlunos());
+        menuPesquisa.adicionarOpcao("Pesquisar aluno por nome", this::listarAlunosNome);
+        menuPesquisa.adicionarOpcao("Pesquisar aluno por NIF", this::listarAlunosNIF);
 
         // Executa o submenu de pesquisa
         menuPesquisa.executar();
+        return menuPesquisa;
     }
 
 
@@ -353,9 +354,9 @@ public class Recepcionista extends Utilizador {
     // Mét0do Menu de Gestão de Alunos
     private Menu criarMenuGerirAlunos() {
         Menu menuGerirAlunos = new Menu("Gerir Alunos");
-        menuGerirAlunos.adicionarOpcao("Alterar subscrição de aluno");
-        menuGerirAlunos.adicionarOpcao("Alterar username de aluno");
-        menuGerirAlunos.adicionarOpcao("Cancelar conta de aluno");
+        menuGerirAlunos.adicionarOpcao("Alterar subscrição de aluno", this::alterarSubscricao);
+        menuGerirAlunos.adicionarOpcao("Alterar username de aluno", this:: alterarUsernameAluno);
+        menuGerirAlunos.adicionarOpcao("Cancelar conta de aluno", this::cancelarContaAluno);
         return menuGerirAlunos;
     }
 
@@ -1386,6 +1387,7 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para exibir estatísticas
     public void exibirEstatisticas() {
+        GestaoGinasio.clearScreen();
         GestaoGinasio ginasio = Ginasio.getInstance();
         List<Aula> aulas = ginasio.getAulas();
 
@@ -1394,7 +1396,7 @@ public class Recepcionista extends Utilizador {
             return;
         }
         Estatisticas estatisticas = new Estatisticas(aulas);
-        estatisticas.mostrarEstatisticas();
+        estatisticas.mostrarEstatisticas(); //TODO Corrigir a forma como imprime as estatisicas e o menu das estatisticas
     }
 
     // Mét0do de Menu para Gestão Financeira

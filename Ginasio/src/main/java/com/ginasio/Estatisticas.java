@@ -54,7 +54,7 @@ public class Estatisticas {
             }
             case 8 -> {
                 GestaoGinasio.clearScreen();
-                mostrarEstatisticas();
+                mostrarEstatisticas(); // TODO corrigir este voltar atrás
             }
         }
 

@@ -27,7 +27,7 @@ public class Menu {
     }
 
     public void adicionarSubmenu(String descricao, Menu submenu) {
-        submenu.setMenuPai(this);
+//        submenu.setMenuPai(this);
         opcoes.add(new OpcaoMenu(descricao, submenu));
     }
 
@@ -46,6 +46,7 @@ public class Menu {
     }
 
     private void exibir() {
+        GestaoGinasio.clearScreen();
         System.out.println(ANSI_RED + "\n=== " + titulo + " ===" + ANSI_RESET);
         for (int i = 0; i < opcoes.size(); i++) {
             System.out.println(ANSI_CYAN + (i + 1) + "." + ANSI_RESET + " " + opcoes.get(i).getDescricao());
