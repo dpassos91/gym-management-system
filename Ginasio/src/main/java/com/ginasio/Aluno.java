@@ -4,11 +4,13 @@ import lombok.Getter;
 import lombok.Setter;
 import org.json.JSONArray;
 import org.json.JSONObject;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.IntStream;
 
 public class Aluno extends Utilizador {
     // Setter para a Subscricao, permite alterar a subscrição do aluno
@@ -41,6 +43,8 @@ public class Aluno extends Utilizador {
     // Mét0do para consulta Geral de Aulas do ponto de vista do Aluno
     @Override
     public void consultaGeralAulas() {
+        GestaoGinasio.clearScreen();
+        System.out.println("CONSULTA GERAL DE AULAS\n");
         List<Aula> aulas = Ginasio.getInstance().getAulas();
         for (Aula aula : aulas) {
             System.out.println(aula.aulaDetalhes());
@@ -55,8 +59,18 @@ public class Aluno extends Utilizador {
     }
 
     // Mét0do de Menu de Aluno
-    protected void menuAluno() {
-        GestaoGinasio ginasio = Ginasio.getInstance();
+    public void menuAluno() {
+        Menu menuPrincipal = new Menu("Menu Principal");
+
+        // Adiciona submenus ao menu principal
+        menuPrincipal.adicionarSubmenu("Gestão de Conta", menuAlunoGestaoConta());
+        menuPrincipal.adicionarSubmenu("Gestão de Aulas", menuAlunoGestaoAulas());
+        menuPrincipal.adicionarSubmenu("Gestão Financeira", menuAlunoGestaoFinanceira());
+
+        // Executa o menu principal
+        menuPrincipal.executar();
+    }
+        /*GestaoGinasio ginasio = Ginasio.getInstance();
         boolean continua = true;
 
         System.out.println("Bem-vindo(a) " + ginasio.getUtilizadorActual().getNome() + "!");
@@ -110,38 +124,55 @@ public class Aluno extends Utilizador {
                 GestaoGinasio.clearScreen();
             }
         }
+    }*/
+
+    private Menu menuAlunoGestaoConta() {
+        Menu menuGestaoConta = new Menu("Gestão de Conta");
+
+        // Adiciona submenus ao menu principal
+        menuGestaoConta.adicionarOpcao("Alterar Password", this::alterarPassword);
+        menuGestaoConta.adicionarOpcao("Alterar Subscrição", this::alterarSubscricao);
+        return menuGestaoConta;
     }
 
-    // Mét0do de Menu de Gestão de Conta do Aluno
-    protected void menuAlunoGestaoConta() {
-        System.out.println("O que deseja fazer?");
-        System.out.println("1. Alterar Password");
-        System.out.println("2. Alterar Subscrição");
-        System.out.println("3. Voltar atrás");
-        System.out.println();
-        System.out.print("Escolha uma opção: ");
-
-        int opcao = leOpcao(3);
-
-        switch (opcao) {
-            case 1 -> {
-                GestaoGinasio.clearScreen();
-                alterarPassword();
-            }
-            case 2 -> {
-                GestaoGinasio.clearScreen();
-                alterarSubscricao();
-            }
-            case 3 -> {
-                System.out.println("A voltar atrás...");
-                GestaoGinasio.clearScreen();
-                menuAluno();
-            }
-        }
-    }
-
+    //TODO
+    // Não está a gravar
     // Mét0do para alterar a própria subscrição do aluno
-    protected void alterarSubscricao() {
+    private void alterarSubscricao() {
+        GestaoGinasio.clearScreen();
+        System.out.println("ALTERAR SUBSCRIÇÃO\n");
+        System.out.println(getNome() + ", a sua subscrição atual é: " + getSubscricao().getNome() + ".");
+        ArrayList<Subscricao> subs = Ginasio.getInstance().getSubs();
+
+        Subscricao escolha;
+        do {
+            System.out.println();
+            System.out.println("Os tipos de subscrições disponíveis são:");
+            IntStream.range(0, subs.size()).forEach(i -> {
+                Subscricao sub = subs.get(i);
+                System.out.printf("%d. %s | Limitações: %s | Custo Mensal: %.2f€%n",
+                        i + 1, sub.getNome(), sub.getDescricaoLimiteAulas(), sub.getCustoMensal());
+            });
+
+            System.out.println();
+            System.out.print("Escolha uma opção: ");
+            int opcao2 = leOpcao(subs.size());
+
+            escolha = subs.get(opcao2 - 1);
+
+            if (escolha.getNome().equals(getSubscricao().getNome())) {
+                System.out.println("A subscrição escolhida é igual à sua subscrição atual.");
+                System.out.println("Se deseja mudar o tipo de subscrição, escolha uma das outras opções providenciadas.");
+            }
+        } while (escolha.getNome().equals(getSubscricao().getNome()));
+
+        // Atualiza a subscrição do aluno aqui
+        this.subscricao = escolha;
+        System.out.println();
+        System.out.println("Subscrição alterada com sucesso para: " + escolha.getNome() + ".");
+    }
+
+    /*protected void alterarSubscricao() {
         System.out.println(getNome() + ", a sua subscrição atual é: " + getSubscricao().getNome() + ".");
         System.out.println();
         System.out.println("Tem a certeza que deseja alterar a sua subscrição atual?");
@@ -184,55 +215,67 @@ public class Aluno extends Utilizador {
         this.subscricao = escolha;
         System.out.println();
         System.out.println("Subscrição alterada com sucesso para: " + escolha.getNome() + ".");
-    }
+    }*/
 
-    // Mét0do de Menu de Gestão de Aulas do Aluno
-    protected void menuAlunoGestaoAulas() {
-        System.out.println("O que deseja fazer?");
-        System.out.println("1. Agendar sessões de Aulas");
-        System.out.println("2. Visualizar Aulas em que está inscrito");
-        System.out.println("3. Consulta Geral de Aulas");
-        System.out.println("4. Voltar atrás");
-        System.out.println();
-        System.out.print("Escolha uma opção: ");
+        /*// Mét0do de Menu de Gestão de Aulas do Aluno
+        protected void menuAlunoGestaoAulas () {
+            System.out.println("O que deseja fazer?");
+            System.out.println("1. Agendar sessões de Aulas");
+            System.out.println("2. Visualizar Aulas em que está inscrito");
+            System.out.println("3. Consulta Geral de Aulas");
+            System.out.println("4. Voltar atrás");
+            System.out.println();
+            System.out.print("Escolha uma opção: ");
 
-        int opcao = leOpcao(4);
+            int opcao = leOpcao(4);
 
-        switch (opcao) {
-            case 1 -> {
-                GestaoGinasio.clearScreen();
-                agendar();
+            switch (opcao) {
+                case 1 -> {
+                    GestaoGinasio.clearScreen();
+                    agendar();
+                }
+                case 2 -> {
+                    GestaoGinasio.clearScreen();
+                    gerirInscricoesAula();
+                }
+                case 3 -> {
+                    GestaoGinasio.clearScreen();
+                    System.out.println("Consulta Geral de Aulas");
+                    System.out.println();
+                    consultaGeralAulas();
+                }
+                case 4 -> {
+                    System.out.println("A voltar atrás...");
+                    GestaoGinasio.clearScreen();
+                    menuAluno();
+                }
             }
-            case 2 -> {
-                GestaoGinasio.clearScreen();
-                gerirInscricoesAula();
-            }
-            case 3 -> {
-                GestaoGinasio.clearScreen();
-                System.out.println("Consulta Geral de Aulas");
-                System.out.println();
-                consultaGeralAulas();
-            }
-            case 4 -> {
-                System.out.println("A voltar atrás...");
-                GestaoGinasio.clearScreen();
-                menuAluno();
-            }
-        }
+        }*/
+
+    private Menu menuAlunoGestaoAulas() {
+        Menu menuGestaoAulas = new Menu("Gestão de Aulas");
+
+        // Adiciona submenus ao menu principal
+        menuGestaoAulas.adicionarOpcao("Agendar Aulas", this::agendar);
+        menuGestaoAulas.adicionarOpcao("Visualizar inscrições em Aulas", this::gerirInscricoesAula);
+        menuGestaoAulas.adicionarOpcao("Consulta Geral de Aulas", this::consultaGeralAulas);
+
+        return menuGestaoAulas;
     }
 
     // Mét0do para gerir as inscrições numa aula
     // Mostra as aulas inscritas do aluno e caso nao esteja inscrito a nenhuma permite a inscrição
     public void gerirInscricoesAula() {
-        System.out.println("Aulas em que está inscrito");
-        System.out.println("Total de aulas inscritas: " + getAulas().size());
+        GestaoGinasio.clearScreen();
+        System.out.println("INSCRIÇÕES\n");
+        System.out.print("Total de aulas inscritas: " + getAulas().size());
         System.out.println();
 
         if (getAulas().isEmpty()) {
             System.out.println("Ainda não está inscrito em nenhuma aula!");
             System.out.println("Está uma boa hora para se inscrever :)");
             System.out.println();
-            System.out.println("Deseja inscrever-se numa aula?");
+            /*System.out.println("Deseja inscrever-se numa aula?");
             System.out.println("1. Sim");
             System.out.println("2. Não");
             System.out.println();
@@ -245,7 +288,7 @@ public class Aluno extends Utilizador {
             } else {
                 System.out.println("A voltar ao menu principal...");
                 menuAluno();
-            }
+            }*/
         } else {
             verificarAulasInscritas();
             System.out.println();
@@ -259,7 +302,7 @@ public class Aluno extends Utilizador {
             getAulas().forEach(aula -> System.out.println(aula.aulaDetalhes()));
 
             System.out.println();
-            System.out.println("Deseja cancelar alguma das aulas a que está inscrito(a)?");
+            System.out.println("Deseja cancelar alguma inscrição?");
             System.out.println("1. Sim");
             System.out.println("2. Não");
             System.out.println();
@@ -321,38 +364,51 @@ public class Aluno extends Utilizador {
         this.aulas.remove(aula);
         aula.removerAluno(this);
         System.out.println();
-        System.out.println("Inscrição na aula de " + aula.getTipoAula().getNome() + " cancelada com sucesso!");
+        System.out.println("Inscrição na aula de " + aula.getTipoAula().getNome() + aula.getIDAula() + " cancelada com sucesso!");
     }
 
     // Mét0do menu de gestão financeira
-    protected void menuAlunoGestaoFinanceira() {
-        System.out.println("O que deseja fazer?");
-        System.out.println("1. Efectuar pagamentos");
-        System.out.println("2. Consultar histórico de pagamentos");
-        System.out.println("3. Voltar atrás");
-        System.out.println();
-        System.out.print("Escolha uma opção: ");
+        /*protected void menuAlunoGestaoFinanceira () {
+            System.out.println("O que deseja fazer?");
+            System.out.println("1. Efectuar pagamentos");
+            System.out.println("2. Consultar histórico de pagamentos");
+            System.out.println("3. Voltar atrás");
+            System.out.println();
+            System.out.print("Escolha uma opção: ");
 
-        int opcao = leOpcao(3);
+            int opcao = leOpcao(3);
 
-        switch (opcao) {
-            case 1 -> {
-                GestaoGinasio.clearScreen();
-                solicitarPagamento();
+            switch (opcao) {
+                case 1 -> {
+                    GestaoGinasio.clearScreen();
+                    solicitarPagamento();
+                }
+                case 2 -> {
+                }
+                case 3 -> {
+                    GestaoGinasio.clearScreen();
+                    menuAluno();
+                }
             }
-            case 2 -> {}
-            case 3 -> {
-                GestaoGinasio.clearScreen();
-                menuAluno();
-            }
-        }
+        }*/
+
+    private Menu menuAlunoGestaoFinanceira() {
+        Menu menuGestaoFinanceira = new Menu("Gestão Financeira");
+
+        // Adiciona submenus ao menu principal
+        menuGestaoFinanceira.adicionarOpcao("Efectuar Pagamentos", this::solicitarPagamento);
+        menuGestaoFinanceira.adicionarOpcao("Histórico de Pagamentos", this::consultarHistoricoPagamentos);
+        return menuGestaoFinanceira;
     }
 
     // Mét0do para solicitar pagamento
     public void solicitarPagamento() {
+        GestaoGinasio.clearScreen();
+        System.out.println("PAGAMENTOS\n");
         Pagamento novoPagamento = new Pagamento(LocalDate.now(), this.getSubscricao().getCustoMensal());
         pagamentosSolicitados.add(novoPagamento);
-        System.out.println("Solicitação de pagamento registaada: " + novoPagamento);
+        System.out.println("Solicitação de pagamento registada: " + novoPagamento);
+        System.out.println("Aguarda validação dos serviços de Gestão Financeira");
     }
 
     // Mét0do que retorna uma nova lista contendo todos os pagamentos solicitados
@@ -372,7 +428,8 @@ public class Aluno extends Utilizador {
 
     // Mét0do para consultar o histórico de pagamentos
     public void consultarHistoricoPagamentos() {
-        System.out.println("Histórico de Pagamentos:");
+        GestaoGinasio.clearScreen();
+        System.out.println("HISTÓRICO DE PAGAMENTOS:\n");
         for (Pagamento pagamento : historicoPagamentos) {
             System.out.println("Data: " + pagamento.getDataPagamento() + ", Valor: " + pagamento.getValor() + ", Validado: " + pagamento.isValido());
         }

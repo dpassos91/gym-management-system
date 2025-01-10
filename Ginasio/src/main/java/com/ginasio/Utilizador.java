@@ -108,10 +108,13 @@ public abstract class Utilizador {
     // Mét0do abstrato de consulta de aulas (diferente entre Aluno e Professor/Recepcionista)
     public abstract void consultaGeralAulas();
 
+    //TODO
+    // Não está a gravar a nova password
     // Mét0do para alteração de própria password
     public void alterarPassword() {
+        GestaoGinasio.clearScreen();
+        System.out.println("ALTERAR PASSWORD\n");
         System.out.print("Digite a sua password atual: ");
-        Scanner scanner = Ginasio.getInstance().getScanner();
         VerificadorInputs verificadorInputs = new VerificadorInputs();
 
         try {
@@ -119,16 +122,17 @@ public abstract class Utilizador {
 
             // Confirmação da password atual
             if (password.equals(Encriptacao.desencriptaPassword(this.password))) {
-                System.out.println("Password atual confirmada.");
+                System.out.println("Password atual confirmada.\n");
                 System.out.print("Digite a sua nova password: ");
                 String novaPassword = verificadorInputs.verificaInputString();
 
                 // Confirmação nova password
+                System.out.println();
                 System.out.print("Confirme a nova password: ");
                 String confirmaPassword = verificadorInputs.verificaInputString();
                 if (novaPassword.equals(confirmaPassword)) {
                     this.password = Encriptacao.encriptaPassword(novaPassword);
-                    System.out.println("Password alterada com sucesso.");
+                    System.out.println("\nPassword alterada com sucesso.");
                     logger.info("Password do user %s alterada com sucesso.".formatted(this.getUsername()));
                 } else {
                     System.out.println("As passwords introduzidas não são coincidentes.");
@@ -153,8 +157,9 @@ public abstract class Utilizador {
 
     // Mét0do para agendar aula
     protected void agendarAula() {
-        System.out.println("Aulas disponíveis");
-        System.out.println();
+        GestaoGinasio.clearScreen();
+        System.out.println("AGENDAR AULA\n");
+        System.out.println("Aulas disponíveis\n");
         List<Aula> aulas = Ginasio.getInstance().getAulas();
         for (Aula aula : aulas) {
             if ((aula.getLimiteParticipantes() - aula.getAlunosInscritos().size()) > 0) {
@@ -171,30 +176,7 @@ public abstract class Utilizador {
                 }
             }
         }
-        System.out.println();
 
-        if (this instanceof Aluno) {
-            System.out.println("Deseja inscrever-se em alguma destas aulas?");
-        } else if (this instanceof Recepcionista) {
-            System.out.println("Deseja inscrever um aluno em alguma destas aulas?");
-        }
-
-        System.out.println("1. Sim");
-        System.out.println("2. Não");
-        System.out.print("Escolha uma opção: ");
-
-        int opcao2 = leOpcao(2);
-
-        if (opcao2 == 2) {
-            if (this instanceof Aluno) {
-                ((Aluno) this).menuAluno();
-            } else if (this instanceof Recepcionista) {
-                ((Recepcionista) this).menuRecepcionista();
-            }
-            return;
-        }
-
-        System.out.println();
         System.out.print("Indique o ID da aula a agendar: ");
         VerificadorInputs verificador = new VerificadorInputs();
         String ID = verificador.verificaInputString();
@@ -225,26 +207,6 @@ public abstract class Utilizador {
             System.out.println(aulaSelecionada.aulaDetalhes());
             System.out.println();
 
-            if (this instanceof Aluno) {
-                System.out.println("Confirma que pretende inscrever-se nesta aula de " + aulaSelecionada.getTipoAula().getNome() + "?");
-            } else if (this instanceof Recepcionista) {
-                System.out.println("Confirma que pretende inscrever o aluno nesta aula de " + aulaSelecionada.getTipoAula().getNome() + "?");
-            }
-
-            System.out.println("1. Sim");
-            System.out.println("2. Não");
-            System.out.print("Escolha uma opção: ");
-
-            int opcao3 = leOpcao(2);
-
-            if (opcao3 == 2) {
-                if (this instanceof Aluno) {
-                    ((Aluno) this).menuAluno();
-                } else if (this instanceof Recepcionista) {
-                    ((Recepcionista) this).menuRecepcionista();
-                }
-                return;
-            }
 
             if (this instanceof Aluno) {
                 inscricaoAula(aulaSelecionada, (Aluno) this);
@@ -252,9 +214,10 @@ public abstract class Utilizador {
                 Aluno alunoSelecionado = ((Recepcionista) this).selecionarAluno();
                 if (alunoSelecionado != null) {
                     inscricaoAula(aulaSelecionada, alunoSelecionado);
-                    //alunoSelecionado.adicionarAula(aulaSelecionada);
                 }
             }
+
+            //System.out.println("Inscrição na aula " + aulaSelecionada.getIDAula() + " realizada com sucesso!");
         }
     }
 
@@ -317,8 +280,6 @@ public abstract class Utilizador {
         } else {
             System.out.println("Subscrição do aluno é nula.");
         }
-
-        System.out.println("Não estou a comparar a subscrição");
         return false;
     }
 
@@ -357,12 +318,7 @@ public abstract class Utilizador {
         // Verifica se o aluno já está inscrito nalguma aula que gere conflitos de horário
         for (Aula aulaInscrita : aluno.getAulas()) {
             if (aulaInscrita.getHorario().conflitoHorarios(novaAula.getHorario())) {
-                System.out.println();
-                System.out.println("Não é possível a inscrição na aula: " + novaAula.getTipoAula().getNome() +
-                        " | ID: " + novaAula.getIDAula() +
-                        " --> Conflito de horário com a aula: " + aulaInscrita.getTipoAula().getNome() +
-                        " | ID: " + aulaInscrita.getIDAula());
-                return false; // Há um conflito de horário
+                return false;
             }
         }
         return true;

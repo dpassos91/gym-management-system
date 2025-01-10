@@ -4,6 +4,10 @@ package com.ginasio;
 // JSON?
 
 import java.time.LocalDate;
+import java.time.format.TextStyle;
+import java.util.Locale;
+
+import static com.ginasio.Horario.formatarDiaSemana;
 
 public class Pagamento {
     private LocalDate dataPagamento;
@@ -41,11 +45,9 @@ public class Pagamento {
     // Mét0do que converte o objeto Pagamento numa representação textual
     @Override
     public String toString() {
-        return "Pagamento{" +
-                "dataPagamento=" + dataPagamento +
-                ", valor=" + valor +
-                ", valido=" + valido +
-                '}';
+        return String.format("Data de Pagamento -> %s | Valor: %s",
+                this.getDataPagamento(),
+                this.getValor());
     }
 }
 

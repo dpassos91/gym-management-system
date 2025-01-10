@@ -16,6 +16,7 @@ public class Menu {
 
     public Menu(String titulo) {
         this.titulo = titulo;
+
     }
 
     public void adicionarOpcao(String descricao) {

@@ -21,9 +21,9 @@ public class Recepcionista extends Utilizador {
         this.salarioBase = 1900d;
     }
 
-    // Mét0do para consulta de aulas mediante a classe
+    // Mét0do para consulta de geral de aulas
     public void consultaGeralAulas() {
-        System.out.println("CONSULTA GERAL DE AULAS");
+        System.out.println("CONSULTA GERAL DE AULAS\n");
         List<Aula> aulas = Ginasio.getInstance().getAulas();
         for (Aula aula : aulas) {
             System.out.println(aula.aulaDetalhes());
@@ -137,10 +137,8 @@ public class Recepcionista extends Utilizador {
         return menuGestaoUtilizadores;
     }
 
-
     // Mét0do para listar todos os alunos
     public void listarAlunos() {
-
         GestaoGinasio.clearScreen();
         System.out.println("LISTA DE ALUNOS\n");
         // Cria uma lista para armazenar apenas os objetos Aluno
@@ -280,7 +278,6 @@ public class Recepcionista extends Utilizador {
 
         return menuGerirAlunos;
     }
-
 
     // Mét0do para alterar subscrição
     public void alterarSubscricao() {
@@ -1300,4 +1297,7 @@ public class Recepcionista extends Utilizador {
         // Adicione outros atributos conforme necessário
         return jsonObject;
     }
+
+    //TODO
+    // Retirar depois do merge
 }
