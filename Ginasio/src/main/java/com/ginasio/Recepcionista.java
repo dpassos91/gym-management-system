@@ -12,9 +12,12 @@ import java.util.regex.Pattern;
 import static com.ginasio.GestaoGinasio.logger;
 
 public class Recepcionista extends Utilizador {
+    @Getter
+    double salarioBase;
 
     public Recepcionista(JSONObject jsonObject) {
         super(jsonObject);
+        this.salarioBase = 1900d;
     }
 
     // Mét0do para consulta de aulas mediante a classe
@@ -31,9 +34,10 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    // Mét0do para consulta de salário do Recepcionista
     @Override
-    protected double getSalarioBase() {
-        return 0;
+    public void consultarSalario() {
+        super.consultarSalario();
     }
 
     // Mét0do de Menu de Recepcionista
