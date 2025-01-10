@@ -352,6 +352,17 @@ public class GestaoGinasio {
         return null;
     }
 
+    // Mét0do para contar o número de alunos
+    public int contarAlunos() {
+        int contador = 0;
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Aluno) {
+                contador++;
+            }
+        }
+        return contador;
+    }
+
     // Mét0do para actualização geral de ficheiros
     public void atualizarTudo() {
         atualizarAulas(); // TODO remover comentário depois de as aulas estarem a gravar bem

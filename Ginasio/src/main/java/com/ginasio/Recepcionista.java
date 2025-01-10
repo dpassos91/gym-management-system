@@ -1165,7 +1165,6 @@ public class Recepcionista extends Utilizador {
         }
     }
 
-
     // Mét0do para validar o pagamento do aluno
     public void validarPagamento(Aluno aluno) {
         double valorEsperado = aluno.getSubscricao().getCustoMensal();
@@ -1176,9 +1175,9 @@ public class Recepcionista extends Utilizador {
         double valorPago = scanner.nextDouble();
 
         if (valorPago == valorEsperado) {
-            aluno.registarPagamento(); // Registra o pagamento no histórico do aluno
+            aluno.registarPagamento();
             Pagamento ultimoPagamento = aluno.getHistoricoPagamentos().get(aluno.getHistoricoPagamentos().size() - 1);
-            ultimoPagamento.validarPagamento(); // Marca o último pagamento como validado
+            ultimoPagamento.validarPagamento();
             System.out.println("Pagamento validado com sucesso para " + aluno.getNome());
         } else {
             System.out.println("Valor do pagamento inválido.");
