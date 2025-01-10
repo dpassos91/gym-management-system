@@ -32,7 +32,8 @@ public class SistemaMenu {
         // inventei aquilo do "new JSONObject abaixo! foi a única maneira do gajo parar de chorar!
         Recepcionista recepcionista = new Recepcionista(new JSONObject());
         Professor professor = new Professor(new JSONObject());
-        Aluno aluno = new Aluno(new JSONObject(),new Subscricao(new JSONObject()), LocalDate.now());
+        double saldoDivida = aluno.getSaldoDivida();
+        Aluno aluno = new Aluno(new JSONObject(),new Subscricao(new JSONObject()), LocalDate.now(), saldoDivida);
 
 
         // Passa a instância ao menu para contexto consoante o utilizador

@@ -13,6 +13,7 @@
         "NIF": 123456789,
         "id": "A008",
         "pagamentosSolicitados": [],
+        "saldoDivida": 294,
         "username": "oliveira"
     },
     {
@@ -29,6 +30,7 @@
         "NIF": 123456789,
         "id": "A009",
         "pagamentosSolicitados": [],
+        "saldoDivida": 0,
         "username": "testeuser"
     },
     {
@@ -45,6 +47,7 @@
         "NIF": 23456,
         "id": "A001",
         "pagamentosSolicitados": [],
+        "saldoDivida": 239.6,
         "username": "camilo"
     },
     {
@@ -61,6 +64,7 @@
         "NIF": 66666,
         "id": "A003",
         "pagamentosSolicitados": [],
+        "saldoDivida": 276,
         "username": "melo"
     },
     {
@@ -77,6 +81,7 @@
         "NIF": 33333,
         "id": "A002",
         "pagamentosSolicitados": [],
+        "saldoDivida": 59.9,
         "username": "freitas"
     },
     {
@@ -93,6 +98,7 @@
         "NIF": 99999,
         "id": "A004",
         "pagamentosSolicitados": [],
+        "saldoDivida": 539,
         "username": "pinta"
     },
     {
@@ -109,6 +115,7 @@
         "NIF": 60606,
         "id": "A006",
         "pagamentosSolicitados": [],
+        "saldoDivida": 119.8,
         "username": "lopes"
     },
     {
@@ -125,6 +132,7 @@
         "NIF": 30303,
         "id": "A005",
         "pagamentosSolicitados": [],
+        "saldoDivida": 690,
         "username": "correia"
     }
 ]

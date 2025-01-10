@@ -95,11 +95,12 @@ public class Recepcionista extends Utilizador {
     private Menu criarMenuGestaoFinanceira() {
         Menu menuGestaoFinanceira = new Menu("Gestão Financeira");
 
-        // o mét0do validarPagamento() é void, não pode ser diretamente passado como argumento. A solução passa por usar uma lambda para criar o Runnable exigido pelo mét0do adicionarOpcao().
+        // o mét0do validarPagamento() é void, não pode ser diretamente passado como argumento.
+        // A solução passa por usar uma lambda para criar o Runnable exigido pelo mét0do adicionarOpcao().
         menuGestaoFinanceira.adicionarOpcao("Receber Pagamentos", () -> {
             Aluno aluno = selecionarAluno(); // Seleciona o aluno
             if (aluno != null) {
-                validarPagamento(aluno); // Valida o pagamento para o aluno
+                validarPagamento(aluno.getUsername()); // Valida o pagamento para o aluno
             } else {
                 System.out.println("Nenhum aluno foi selecionado.");
             }
@@ -554,7 +555,7 @@ public class Recepcionista extends Utilizador {
         Professor professor = null;
         for (Utilizador utilizador : ginasio.getUtilizadores().values()) {
             if (utilizador instanceof Professor prof) {
-                if(profId.equals(prof.getId())) {
+                if (profId.equals(prof.getId())) {
                     professor = prof;
                     break;
                 }
@@ -801,8 +802,9 @@ public class Recepcionista extends Utilizador {
                 if (escolha > 0 && escolha <= subs.size()) {
                     Subscricao subEscolhida = subs.get(escolha - 1);
                     LocalDate dataRegisto = LocalDate.now();
+                    double divida = selecionarAluno().getSaldoDivida();
                     JSONObject aluno = Aluno.criarAluno(username, password, nome, nif);
-                    novoUtilizador = new Aluno(aluno, subEscolhida, dataRegisto);
+                    novoUtilizador = new Aluno(aluno, subEscolhida, dataRegisto, divida);
                 } else {
                     System.out.println("Opção inválida de subscrição.");
                     return;
@@ -1119,75 +1121,77 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0do para validar o pagamento do aluno
-    public void validarPagamento(Aluno aluno) {
-        VerificadorInputs verificador = new VerificadorInputs();
-        List<Pagamento> pagamentosPendentes = aluno.getPagamentosSolicitados();
+    public void validarPagamento(String username) {
+        Aluno alunoEncontrado = Ginasio.getInstance().getUtilizadores().values().stream()
+                .filter(u -> u instanceof Aluno)
+                .map(u -> (Aluno) u)
+                .filter(aluno -> aluno.getUsername().equals(username))
+                .findFirst() //
+                .orElse(null); //
 
-        if (pagamentosPendentes.isEmpty()) {
-            System.out.println("Não há pagamentos pendentes para " + aluno.getNome());
-            return;
+        if (alunoEncontrado != null) {
+            List<Pagamento> pagamentosSolicitados = alunoEncontrado.getPagamentosSolicitados();
+            if (!pagamentosSolicitados.isEmpty()) {
+                Pagamento pagamento = pagamentosSolicitados.get(0);
+                pagamento.setValido(true);
+
+                alunoEncontrado.adicionarHistorico(pagamento);
+
+                // Atualiza o saldo em dívida do aluno
+                alunoEncontrado.setSaldoDivida(alunoEncontrado.getSaldoDivida() - pagamento.getValor());
+
+                System.out.println("Pagamento validado com sucesso para " + alunoEncontrado.getNome());
+                System.out.println("Pagamento: " + pagamento);
+                System.out.println("Valor em dívida: " + alunoEncontrado.getSaldoDivida() + "€");
+            } else {
+                System.out.println("Nenhuma solicitação de pagamento encontrada para " + alunoEncontrado.getNome() +
+                        " , com o username " + alunoEncontrado.getUsername());
+            }
+        } else {
+            System.out.println("Aluno não encontrado.");
         }
-
-        System.out.println("Pagamentos solicitados por " + aluno.getNome() + " " + aluno.getId() + " :");
-        for (int i = 0; i < pagamentosPendentes.size(); i++) {
-            System.out.println((i + 1) + ". " + pagamentosPendentes.get(i));
-        }
-
-        System.out.println("Qual dos pagamentos deseja validar? ");
-        System.out.print("Escolha uma opção: ");
-        int escolha = verificador.verificaInputInt();
-
-        if (escolha < 1 || escolha > pagamentosPendentes.size()) {
-            System.out.println("Escolha inválida.");
-            return;
-        }
-
-        Pagamento pagamentoEscolhido = pagamentosPendentes.get(escolha - 1);
-        pagamentoEscolhido.validar();
-        aluno.getHistoricoPagamentos().add(pagamentoEscolhido);
-        pagamentosPendentes.remove(escolha - 1);
-
-        System.out.println("Pagamento validado com sucesso: " + pagamentoEscolhido);
     }
+
+
 
     // toJSONObject para gravação em ficheiro
-    public JSONObject toJSONObject() {
-        JSONObject jsonObject = new JSONObject();
-        jsonObject.put("username", this.getUsername());
-        jsonObject.put("password", this.getPassword());
-        jsonObject.put("tipo", this.getTipo());
-        jsonObject.put("nome", this.getNome());
-        jsonObject.put("NIF", this.getNIF());
-        jsonObject.put("id", this.getId());
-        // Adicione outros atributos conforme necessário
-        return jsonObject;
-    }
+public JSONObject toJSONObject() {
+    JSONObject jsonObject = new JSONObject();
+    jsonObject.put("username", this.getUsername());
+    jsonObject.put("password", this.getPassword());
+    jsonObject.put("tipo", this.getTipo());
+    jsonObject.put("nome", this.getNome());
+    jsonObject.put("NIF", this.getNIF());
+    jsonObject.put("id", this.getId());
+    // Adicione outros atributos conforme necessário
+    return jsonObject;
+}
 
-    /**
-     * Creates a JSON object representing a receptionist user with the provided properties.
-     * This method can only be invoked if the current user type is "recepcionista".
-     * If the current user lacks the necessary permissions, a {@code RuntimeException} is thrown.
-     *
-     * @param username the username of the receptionist
-     * @param password the password of the receptionist
-     * @param nome     the name of the receptionist
-     * @param NIF      the NIF (Tax Identification Number) of the receptionist
-     * @return a {@code JSONObject} containing the receptionist's details
-     * @throws RuntimeException if the current user's type is not "recepcionista"
-     */
-    private static JSONObject retornaJSONRecepcionista(String username, String password, String nome, int NIF) {
-        if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
-            logger.error("Tentativa de utilização do método sem permissões");
-            logger.info("Tentativa de utilização do método sem permissões");
-            throw new RuntimeException();
-        } else {
-            return new JSONObject(Map.of(
-                    "username", username,
-                    "password", password,
-                    "tipo", "recepcionista",
-                    "nome", nome,
-                    "NIF", NIF
-            ));
-        }
+/**
+ * Creates a JSON object representing a receptionist user with the provided properties.
+ * This method can only be invoked if the current user type is "recepcionista".
+ * If the current user lacks the necessary permissions, a {@code RuntimeException} is thrown.
+ *
+ * @param username the username of the receptionist
+ * @param password the password of the receptionist
+ * @param nome     the name of the receptionist
+ * @param NIF      the NIF (Tax Identification Number) of the receptionist
+ * @return a {@code JSONObject} containing the receptionist's details
+ * @throws RuntimeException if the current user's type is not "recepcionista"
+ */
+private static JSONObject retornaJSONRecepcionista(String username, String password, String nome, int NIF) {
+    if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
+        logger.error("Tentativa de utilização do método sem permissões");
+        logger.info("Tentativa de utilização do método sem permissões");
+        throw new RuntimeException();
+    } else {
+        return new JSONObject(Map.of(
+                "username", username,
+                "password", password,
+                "tipo", "recepcionista",
+                "nome", nome,
+                "NIF", NIF
+        ));
     }
+}
 }

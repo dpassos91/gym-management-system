@@ -43,6 +43,8 @@ public class Estatisticas {
                 listarAlunosComMaisPresencas();
             }
             case 5 -> {
+                GestaoGinasio.clearScreen();
+                listarTop5AlunosComMaiorDivida();
             }
             case 6 -> {
                 GestaoGinasio.clearScreen();
@@ -138,7 +140,28 @@ public class Estatisticas {
         }
     }
 
-    // Mét0do para mostrar o top5 alunos com maior dívidagit
+    // Mét0do para mostrar o top5 alunos com maior dívida
+    public void listarTop5AlunosComMaiorDivida() {
+        GestaoGinasio ginasio = Ginasio.getInstance();
+        List<Aluno> todosAlunos = ginasio.getUtilizadores().values().stream()
+                .filter(u -> u instanceof Aluno)
+                .map(u -> (Aluno) u)
+                .sorted(Comparator.comparing(Aluno::getSaldoDivida).reversed())
+                .limit(5)
+                .toList();
+
+        System.out.println("5. Top 5 de Alunos com maior saldo de dívida");
+        if (todosAlunos.isEmpty()) {
+            System.out.println("Não há alunos com dívidas registradas.");
+        } else {
+            for (int i = 0; i < todosAlunos.size(); i++) {
+                Aluno aluno = todosAlunos.get(i);
+                System.out.printf("%d. %s - Dívida: %.2f€%n",
+                        i + 1, aluno.getNome(), aluno.getSaldoDivida());
+            }
+        }
+    }
+
 
     // Mét0do para mostrar professores com mais aulas lecionadas
     public void mostrarTop5ProfessoresMaisHoras() {
