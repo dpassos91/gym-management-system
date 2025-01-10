@@ -1,19 +1,35 @@
 [
     {
-        "password": "8fd1+NlxZEZm/WBiICu9+LHX6Qt0qDIRQUTl7I3djA==",
-        "tipo": "recepcionista",
-        "nome": "Luís",
-        "NIF": 77777,
-        "id": "R004",
-        "username": "lima"
-    },
-    {
         "password": "B5feEIBp9wLhipEeZygxvhR32K23bD2fCQPPm5bFqw==",
         "tipo": "recepcionista",
         "nome": "Diogo",
         "NIF": 9876,
         "id": "R001",
         "username": "baratheon"
+    },
+    {
+        "password": "XDW9MCP5CxIMlaAF9x6FLsUvGlWaazy4ZTHi9efGsA==",
+        "tipo": "recepcionista",
+        "nome": "Laura",
+        "NIF": 40404,
+        "id": "R006",
+        "username": "luz"
+    },
+    {
+        "password": "R44Qn8fMUbZRPbQv0kJsd+LjPappj+BD78eaenk5Zg==",
+        "tipo": "recepcionista",
+        "nome": "Diana",
+        "NIF": 44444,
+        "id": "R003",
+        "username": "dias"
+    },
+    {
+        "password": "8fd1+NlxZEZm/WBiICu9+LHX6Qt0qDIRQUTl7I3djA==",
+        "tipo": "recepcionista",
+        "nome": "Luís",
+        "NIF": 77777,
+        "id": "R004",
+        "username": "lima"
     },
     {
         "password": "E7CyUxTJHVGBJSSmYMfXjjadnXMzMzOvBHMUkNJU8A==",
@@ -32,28 +48,12 @@
         "username": "sousa"
     },
     {
-        "password": "XDW9MCP5CxIMlaAF9x6FLsUvGlWaazy4ZTHi9efGsA==",
-        "tipo": "recepcionista",
-        "nome": "Laura",
-        "NIF": 40404,
-        "id": "R006",
-        "username": "luz"
-    },
-    {
         "password": "Pi5DORK8Iw1rujK+GIdjoFz28fg1D8FU2Mn/q+WwQw==",
         "tipo": "recepcionista",
         "nome": "Nuno",
         "NIF": 10101,
         "id": "R005",
         "username": "nunes"
-    },
-    {
-        "password": "R44Qn8fMUbZRPbQv0kJsd+LjPappj+BD78eaenk5Zg==",
-        "tipo": "recepcionista",
-        "nome": "Diana",
-        "NIF": 44444,
-        "id": "R003",
-        "username": "dias"
     },
     {
         "password": "cf+F4n3yvyeHFO9BXmmdGiVbquNmAwnUn1nlvWY5EA==",

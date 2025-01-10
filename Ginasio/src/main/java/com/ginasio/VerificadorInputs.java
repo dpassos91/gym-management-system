@@ -128,7 +128,7 @@ public class VerificadorInputs {
             matcher = pattern.matcher(password);
 
             if (!matcher.matches()) {
-                System.out.println("Password inválida. Deve ter entre 6 a 12 caracteres, letras de \"a\" a \"z\" minúsculas ou minúsculas e pelo menos um número.");
+                System.out.println("Password inválida. Deve ter entre 6 a 12 caracteres, incluindo pelo menos uma letra minúscula (a-z), uma letra maiúscula (A-Z) e um dígito (0-9).");
             }
         } while(!matcher.matches() && !Ginasio.getInstance().getUtilizadores().containsKey(password));
 

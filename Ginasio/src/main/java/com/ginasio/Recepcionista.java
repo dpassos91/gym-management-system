@@ -1013,9 +1013,6 @@ public class Recepcionista extends Utilizador {
         GestaoGinasio ginasio = Ginasio.getInstance();
         VerificadorInputs verificadorInputs = new VerificadorInputs();
 
-        // Acesso ao hashmap de utilizadores para encontrar o aluno
-        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
-
         Pattern pattern = Pattern.compile("^[a-zA-Záéíóúãâêîôûçãáàâêô\\s]+$");
         String nome;
         do {
@@ -1048,7 +1045,13 @@ public class Recepcionista extends Utilizador {
         // Validação de username
         String username = verificadorInputs.verificaUsername();
 
-        String password = verificadorInputs.verificaPassword();
+        String password;
+        try {
+            password = Encriptacao.encriptaPassword(verificadorInputs.verificaPassword());
+        } catch (Exception e) {
+            logger.info("Problema ao definir e/ou encriptar a password do utilizador.");;
+            throw new RuntimeException(e);
+        }
 
         System.out.println();
         System.out.println("Que tipo de utilizador deseja criar?");
@@ -1074,7 +1077,7 @@ public class Recepcionista extends Utilizador {
                 if (escolha > 0 && escolha <= subs.size()) {
                     Subscricao subEscolhida = subs.get(escolha - 1);
                     LocalDate dataRegisto = LocalDate.now();
-                    double divida = selecionarAluno().getSaldoDivida();
+                    double divida = 0d;
                     JSONObject aluno = Aluno.criarAluno(username, password, nome, nif);
                     novoUtilizador = new Aluno(aluno, subEscolhida, dataRegisto, divida);
                 } else {
