@@ -280,8 +280,6 @@ public abstract class Utilizador {
         } else {
             System.out.println("Subscrição do aluno é nula.");
         }
-
-        System.out.println("Não estou a comparar a subscrição");
         return false;
     }
 
@@ -320,12 +318,7 @@ public abstract class Utilizador {
         // Verifica se o aluno já está inscrito nalguma aula que gere conflitos de horário
         for (Aula aulaInscrita : aluno.getAulas()) {
             if (aulaInscrita.getHorario().conflitoHorarios(novaAula.getHorario())) {
-                System.out.println();
-                System.out.println("Não é possível a inscrição na aula: " + novaAula.getTipoAula().getNome() +
-                        " | ID: " + novaAula.getIDAula() +
-                        " --> Conflito de horário com a aula: " + aulaInscrita.getTipoAula().getNome() +
-                        " | ID: " + aulaInscrita.getIDAula());
-                return false; // Há um conflito de horário
+                return false;
             }
         }
         return true;

@@ -43,6 +43,8 @@ public class Aluno extends Utilizador {
     // Mét0do para consulta Geral de Aulas do ponto de vista do Aluno
     @Override
     public void consultaGeralAulas() {
+        GestaoGinasio.clearScreen();
+        System.out.println("CONSULTA GERAL DE AULAS\n");
         List<Aula> aulas = Ginasio.getInstance().getAulas();
         for (Aula aula : aulas) {
             System.out.println(aula.aulaDetalhes());
@@ -395,15 +397,18 @@ public class Aluno extends Utilizador {
 
         // Adiciona submenus ao menu principal
         menuGestaoFinanceira.adicionarOpcao("Efectuar Pagamentos", this::solicitarPagamento);
-        menuGestaoFinanceira.adicionarOpcao("Alterar Subscrição", this::consultarHistoricoPagamentos);
+        menuGestaoFinanceira.adicionarOpcao("Histórico de Pagamentos", this::consultarHistoricoPagamentos);
         return menuGestaoFinanceira;
     }
 
     // Mét0do para solicitar pagamento
     public void solicitarPagamento() {
+        GestaoGinasio.clearScreen();
+        System.out.println("PAGAMENTOS\n");
         Pagamento novoPagamento = new Pagamento(LocalDate.now(), this.getSubscricao().getCustoMensal());
         pagamentosSolicitados.add(novoPagamento);
-        System.out.println("Solicitação de pagamento registaada: " + novoPagamento);
+        System.out.println("Solicitação de pagamento registada: " + novoPagamento);
+        System.out.println("Aguarda validação dos serviços de Gestão Financeira");
     }
 
     // Mét0do que retorna uma nova lista contendo todos os pagamentos solicitados
@@ -423,7 +428,8 @@ public class Aluno extends Utilizador {
 
     // Mét0do para consultar o histórico de pagamentos
     public void consultarHistoricoPagamentos() {
-        System.out.println("Histórico de Pagamentos:");
+        GestaoGinasio.clearScreen();
+        System.out.println("HISTÓRICO DE PAGAMENTOS:\n");
         for (Pagamento pagamento : historicoPagamentos) {
             System.out.println("Data: " + pagamento.getDataPagamento() + ", Valor: " + pagamento.getValor() + ", Validado: " + pagamento.isValido());
         }
