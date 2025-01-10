@@ -914,7 +914,7 @@ public class Recepcionista extends Utilizador {
      * da classe TipoAula contendo as informações fornecidas.<br>
      *
      * @return uma nova instância da classe TipoAula criada com os atributos
-     * fornecidos pelo utilizador.<br>
+     * fornecidos pelo utilizador.<br><br>
      */
     // Mét0do complementar para criar tipo de aula (parâmetro de aula)
     public TipoAula criarTipoAula() {
