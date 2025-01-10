@@ -692,6 +692,8 @@ public class Recepcionista extends Utilizador {
     }
 
     // Mét0d0 para alterar password de outros utilizadores
+
+    // Mét0do para alterar password de outros utilizadores
     public void alterarPasswordUtilizadores() {
         VerificadorInputs verificadorInputs = new VerificadorInputs();
         GestaoGinasio.clearScreen();
@@ -699,21 +701,30 @@ public class Recepcionista extends Utilizador {
         String tipoUtilizador = "";
 
         List<String> opcoesValidas = Arrays.asList("Aluno", "Professor", "Recepcionista", "Cancelar");
-        boolean contains = false;
+        boolean entradaValida = false;
 
         do {
             System.out.println("1. Aluno");
             System.out.println("2. Professor");
             System.out.println("3. Recepcionista");
+            System.out.println("4. Cancelar");
             System.out.print("Escolha uma opção: ");
             String opcao = verificadorInputs.verificaInputString();
-            if (!opcoesValidas.contains(opcoesValidas.get(Integer.parseInt(opcao) - 1))) {
-                System.out.println("Opção não válida");
-            } else {
-                tipoUtilizador = opcoesValidas.get(Integer.parseInt(opcao) - 1);
-                contains = true;
+
+            // Validação da entrada para garantir que é numérica
+            int escolha = -1;
+            try {
+                escolha = Integer.parseInt(opcao); // Tenta converter para número
+                if (escolha >= 1 && escolha <= 4) { // Opção válida
+                    tipoUtilizador = opcoesValidas.get(escolha - 1);
+                    entradaValida = true;
+                } else {
+                    System.out.println("Opção não válida. Insira uma opção entre 1 e 4.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Entrada inválida! Por favor, insira um número entre 1 e 4.");
             }
-        } while (!contains);
+        } while (!entradaValida);
 
         switch (tipoUtilizador) {
             case "Aluno" -> {
@@ -725,7 +736,7 @@ public class Recepcionista extends Utilizador {
             case "Recepcionista" -> {
                 listarReceps();
             }
-            case "Cancelar" -> { // TODO fazer menu para esta opção
+            case "Cancelar" -> {
                 criarMenuGestaoUtilizadores();
                 return;
             }
@@ -781,6 +792,8 @@ public class Recepcionista extends Utilizador {
             }
         } while (!passwordIgual);
     }
+
+
 
     // Mét0do Menu de Gestão de Aulas
     private Menu criarMenuGestaoAulas() {
@@ -1058,7 +1071,6 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para cancelar aula
     public void cancelarAula() {
-        // todo verificar porque não grava no json a aula que foi apagada ao sair do programa
 
         GestaoGinasio.clearScreen();
         consultaGeralAulas();
