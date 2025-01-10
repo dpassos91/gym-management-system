@@ -11,16 +11,43 @@ import java.util.*;
 import java.util.regex.Pattern;
 
 import static com.ginasio.GestaoGinasio.logger;
-
+/**
+ * Classe Rececionista.<br><br>
+ *
+ * Representa um rececionista num sistema de gestão de ginásio.<br>
+ * Esta classe encapsula funcionalidades específicas de um rececionista,
+ * como consulta de aulas, gestão de utilizadores, gestão financeira e exibição de estatísticas.<br>
+ *
+ * A classe fornece menus organizados e funcionalidades para permitir
+ * que o rececionista desempenhe as suas tarefas no sistema de forma eficiente.<br>
+ */
+// TODO IMPLEMENTAR LOGGING NO PROGRAMA TODO
 public class Recepcionista extends Utilizador {
     @Getter
     double salarioBase;
 
+    /**
+     * Constrói um novo objeto Recepcionista com o objeto JSON fornecido.
+     * Este construtor inicializa o salário base do recepcionista com o valor padrão de 1900.
+     *
+     * @param jsonObject o objeto JSON que contém as propriedades do recepcionista.
+     * Deve incluir campos como username, password, tipo, nome, NIF e, opcionalmente, um ID.
+     */
     public Recepcionista(JSONObject jsonObject) {
         super(jsonObject);
         this.salarioBase = 1900d;
     }
 
+    /**
+     * Met0do para realizar uma consulta geral de todas as aulas disponíveis no sistema do ginásio.
+     *
+     * Este met0do obtém a lista de todas as aulas a partir da instância do ginásio
+     * e exibe informações detalhadas sobre cada aula, incluindo:
+     * - Os detalhes da aula através do seu aulaDetalhes.
+     * - Os nomes de todos os alunos inscritos na aula, obtidos através das suas inscrições.
+     *
+     * As informações de cada aula, juntamente com os seus alunos inscritos, são apresentadas na consola.
+     */
     // Mét0do para consulta de geral de aulas
     public void consultaGeralAulas() {
         System.out.println("CONSULTA GERAL DE AULAS\n");
@@ -35,6 +62,21 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+
+    /**
+     * Exibe o menu principal acessível ao recepcionista, proporcionando opções para a gestão
+     * de utilizadores, aulas, tarefas financeiras e visualização de estatísticas. Este met0do organiza o fluxo
+     * de interação do recepcionista dentro do sistema, criando e executando o menu principal.
+     *
+     * O menu inclui os seguintes componentes:
+     * - Submenus para "Gestão de Utilizadores", "Gestão de Aulas" e "Gestão Financeira".
+     * - Uma opção para visualizar estatísticas através do met0do exibirEstatisticas.
+     * - Uma opção para alterar a password.
+     *
+     * O met0do utiliza a classe Menu para construir menus hierárquicos com submenus
+     * e opções. Após a criação e configuração do menu, este é executado, permitindo que o recepcionista
+     * navegue e execute as funcionalidades desejadas.
+     */
     // Mét0do de Menu de Recepcionista
     public void menuRecepcionista() {
         Menu menuPrincipal = new Menu("Menu Principal");
@@ -50,6 +92,15 @@ public class Recepcionista extends Utilizador {
         menuPrincipal.executar();
     }
 
+    /**
+     * Cria e inicializa o menu "Gestão Utilizadores" com várias opções e submenus.
+     *
+     * O menu inclui opções para listar alunos, professores e recepcionistas,
+     * registar novos utilizadores, atualizar passwords de utilizadores e gerir
+     * funcionalidades específicas de alunos através de submenus para operações de pesquisa e gestão.
+     *
+     * @return Um objeto Menu configurado com o título "Gestão Utilizadores" e com as opções e submenus relevantes.
+     */
     // MENUS PRINCIPAIS
     // Menu Gestão de Utilizadores
     private Menu criarMenuGestaoUtilizadores() {
@@ -64,6 +115,15 @@ public class Recepcionista extends Utilizador {
         return menuGestaoUtilizadores;
     }
 
+    /**
+     * Cria e retorna um menu para gestão de aulas. Este menu inclui opções
+     * e submenus para gerir várias funcionalidades relacionadas com aulas, como
+     * gestão de aulas, gestão de presenças, consultas gerais de aulas
+     * e agendamento de sessões.
+     *
+     * @return uma instância de Menu que representa o menu de gestão de aulas com as
+     * respetivas opções e submenus.
+     */
     // Mét0do Menu de Gestão de Aulas
     private Menu criarMenuGestaoAulas() {
         Menu menuGestaoAulas = new Menu("Gestão Aulas");
@@ -109,6 +169,13 @@ public class Recepcionista extends Utilizador {
         return menuGestaoFinanceira;
     }
 
+    /**
+     * Cria um menu de gestão para operações relacionadas com alunos.
+     * O menu inclui opções para modificar as inscrições de alunos,
+     * alterar os nomes de utilizador dos alunos e cancelar contas de alunos.
+     *
+     * @return uma instância de Menu configurada com opções para gerir alunos.
+     */
     // SUBMENUS
     // Mét0do Menu de Gestão de Alunos
     private Menu criarMenuGerirAlunos() {
@@ -120,6 +187,12 @@ public class Recepcionista extends Utilizador {
         return menuGerirAlunos;
     }
 
+    /**
+     * Cria e retorna um menu para pesquisar alunos por nome ou NIF.
+     * O menu contém opções para procurar um aluno pelo nome ou pelo NIF.
+     *
+     * @return um objeto Menu configurado com opções para pesquisar alunos por nome ou NIF.
+     */
     // Mét0do Menu de Pesquisa de Alunos por nome ou NIF
     public Menu menuPesquisaNomeNIF() {
         Menu menuPesquisa = new Menu("Pesquisa de Alunos");
@@ -131,6 +204,11 @@ public class Recepcionista extends Utilizador {
         return menuPesquisa;
     }
 
+    /**
+     * Cria um menu para gestão de aulas, permitindo aos utilizadores criar ou cancelar aulas.
+     *
+     * @return um objeto Menu contendo as opções para criar e cancelar aulas.
+     */
     // Mét0do Menu Gerir Aulas (Criar + Cancelar Aulas)
     public Menu menuGerirAulas() {
 
@@ -143,6 +221,32 @@ public class Recepcionista extends Utilizador {
         return gerirAulas;
     }
 
+    /**
+     * Atualiza a senha de um utilizador no sistema.
+     *
+     * Este mét0do permite que um administrador modifique a senha de utilizadores com base no seu papel.
+     * Os papéis dos utilizadores incluem "Aluno", "Professor" e "Recepcionista".
+     * O mét0do também fornece uma opção para cancelar a operação. As alterações de senha são validadas
+     * para garantir que a nova senha e a sua confirmação correspondem, e a senha é encriptada antes de ser salva.
+     *
+     * Processo:
+     * - O administrador seleciona o tipo de utilizador cuja senha será atualizada.
+     * - É exibida uma lista de utilizadores com o papel escolhido para facilitar a seleção de um utilizador específico.
+     * - O administrador insere o nome de utilizador do utilizador cuja senha será alterada.
+     * - O sistema recupera e exibe os detalhes do utilizador selecionado.
+     * - O administrador insere e confirma uma nova senha. Se as duas entradas corresponderem, a senha é encriptada e atualizada no sistema.
+     * - O sistema regista o sucesso da atualização da senha e persiste as alterações.
+     *
+     * Funcionalidades principais:
+     * - Validação de entrada para a seleção do papel do utilizador e confirmação da senha.
+     * - Encriptação da nova senha antes de ser salva.
+     * - Atualiza as listas apropriadas de utilizadores (Alunos, Professores, Recepcionistas) após a alteração da senha.
+     *
+     * Se a operação for cancelada, o mét0do redireciona de volta ao menu de gestão de utilizadores.
+     *
+     * Exceções:
+     * - Se ocorrer um erro durante a encriptação da senha, é lançada uma exceção e um erro é registado.
+     */
     // MÉT0DOS
     // Mét0do para alterar password de outros utilizadores
     public void alterarPasswordUtilizadores() {
@@ -244,6 +348,20 @@ public class Recepcionista extends Utilizador {
         } while (!passwordIgual);
     }
 
+    /**
+     * Este mét0do permite ao utilizador alterar uma subscrição de um aluno de ginásio.
+     * Ele realiza vários passos para garantir uma operação precisa:
+     *
+     * 1. Exibe a lista de alunos ao utilizador.
+     * 2. Solicita ao utilizador que insira o ID do aluno cuja subscrição deve ser modificada.
+     * 3. Verifica a validade do ID inserido e verifica se o utilizador é de fato um aluno.
+     * 4. Exibe as informações da subscrição atual do aluno.
+     * 5. Permite ao utilizador selecionar uma nova subscrição das opções disponíveis.
+     * 6. Atualiza a subscrição do aluno para a nova opção selecionada, se aplicável.
+     *
+     * Se o ID inserido for inválido ou não corresponder a um aluno, o mét0do notificará
+     * o utilizador e terminará sem realizar quaisquer alterações.
+     */
     // Mét0do para alterar subscrição
     public void alterarSubscricao() {
         VerificadorInputs verificadorInputs = new VerificadorInputs();
@@ -270,6 +388,26 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    /**
+     * Altera o nome de utilizador de um aluno específico (Aluno) com base no seu ID único.
+     *
+     * Ao ser executado, este mét0do lista todos os alunos e solicita ao utilizador que insira
+     * o ID do aluno cujo nome de utilizador será atualizado. Se o ID fornecido
+     * corresponder a um aluno válido, as suas informações atuais (como nome, NIF e
+     * nome de utilizador atual) são exibidas. O utilizador, então, é solicitado a inserir
+     * um novo nome de utilizador para o aluno.
+     *
+     * O mét0do verifica se o novo nome de utilizador já está em uso no sistema.
+     * Se o nome de utilizador já existir, o utilizador tem a opção de tentar inserir
+     * um nome diferente ou retornar ao menu. Se o nome de utilizador for único, o
+     * nome de utilizador do aluno é atualizado, e a alteração é registada e persistida.
+     *
+     * Se nenhum aluno for encontrado com o ID fornecido, uma mensagem de erro é exibida.
+     *
+     * O uso envolve chamar este mét0do quando for necessário modificar o nome de utilizador
+     * de um aluno no sistema. Este mét0do lida com validação de entrada, verificação de
+     * unicidade e a persistência do nome de utilizador atualizado.
+     */
     // Mét0do para alterar username
     public void alterarUsernameAluno() {
         VerificadorInputs verificadorInputs = new VerificadorInputs();
@@ -331,6 +469,17 @@ public class Recepcionista extends Utilizador {
         ginasio.atualizarAlunos();
     }
 
+    /**
+     * Tenta associar um professor a uma turma com base no horário especificado.
+     * Filtra os professores disponíveis e verifica conflitos de horário com
+     * turmas existentes antes de permitir a associação. Se forem encontrados
+     * professores disponíveis, a lista deles é exibida para seleção.
+     *
+     * @param novoHorario O horário para o qual um professor precisa ser associado.
+     * @return O ID do professor associado caso seja selecionado com sucesso, ou null
+     *         se nenhum professor estiver disponível ou nenhuma associação válida
+     *         puder ser realizada.
+     */
     // Mét0do complementar para associar um professor (parâmetro de aula)
     public String associarProfessor(Horario novoHorario) {
 
@@ -391,6 +540,25 @@ public class Recepcionista extends Utilizador {
         return null;
     }
 
+    /**
+     * Cancela uma aula do sistema, permitindo ao utilizador selecionar uma aula pelo seu ID
+     * e removê-la da lista de aulas do ginásio.
+     *
+     * O mét0do exibe todas as aulas disponíveis, solicita o ID da aula a ser cancelada
+     * e realiza a remoção da mesma. Caso o ID fornecido seja inválido, o utilizador é solicitado
+     * a tentar novamente. Há também a possibilidade de o utilizador cancelar a operação de remoção
+     * ao digitar 'sair'.
+     *
+     * Funcionalidades:
+     * - Limpa a tela antes de iniciar o processo.
+     * - Lista todas as aulas disponíveis para consulta.
+     * - Solicita ao utilizador o ID da aula a ser cancelada.
+     * - Permite cancelar a operação de remoção ao digitar 'sair'.
+     * - Remove a aula identificada pelo ID informado.
+     *
+     * Mensagens informativas são exibidas ao utilizador para orientá-lo durante o processo e
+     * para confirmar o sucesso ou a falha na operação.
+     */
     // Mét0do para cancelar aula
     public void cancelarAula() {
 
@@ -427,6 +595,24 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    /**
+     * Cancela a conta de um aluno no sistema.
+     *
+     * Este mét0do permite ao utilizador cancelar a conta de um aluno existente
+     * no sistema do ginásio. O processo inclui solicitar o nome de utilizador do aluno,
+     * verificar os dados correspondentes no sistema, confirmar a operação,
+     * e efetuar a remoção do aluno, caso a confirmação seja dada.
+     *
+     * O mét0do realiza os seguintes passos:
+     * - Lista todos os alunos registados no sistema.
+     * - Solicita o nome de utilizador do aluno cuja conta será cancelada.
+     * - Verifica se o nome de utilizador corresponde a um aluno existente.
+     * - Mostra os detalhes do aluno encontrado para verificação.
+     * - Solicita confirmação do utilizador para prosseguir com o cancelamento.
+     * - Em caso de confirmação, remove o aluno do sistema e atualiza o registo global.
+     * - Notifica caso nenhum aluno seja encontrado com o nome de utilizador fornecido, ou se
+     *   a operação for anulada.
+     */
     // Mét0do para cancelar conta de aluno
     public void cancelarContaAluno() {
         listarAlunos();
@@ -470,6 +656,27 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    /**
+     * Mét0do para consultar o salário atual do rececionista com base na
+     * quantidade de alunos registados no ginásio e num possível bónus.
+     *
+     * Este mét0do realiza os seguintes passos:
+     * - Obtém a instância do ginásio.
+     * - Acede ao mapa de utilizadores e filtra apenas os utilizadores que
+     *   são instâncias de Aluno, adicionando-os a uma lista.
+     * - Determina se há um bónus baseado no número de alunos no ginásio
+     *   (se houver 50 ou mais alunos, calcula um bónus de 0,50€ por aluno).
+     * - Calcula e apresenta o salário final do rececionista, incluindo o
+     *   salário base e o eventual bónus.
+     *
+     * Requisitos:
+     * - O salário base do rececionista deve estar previamente definido como
+     *   uma variável de classe ou instância.
+     * - O mét0do supõe que a classe `GestaoGinasio` contém os métodos
+     *   necessários para acesso aos utilizadores e manipulação da interface
+     *   (como `getUtilizadores` e `clearScreen`).
+     * - É assumido que a classe `Aluno` é uma subclasse de `Utilizador`.
+     */
     // Mét0do para consulta de salário do Recepcionista
     protected void consultaRecepcionistaSalario() {
         GestaoGinasio ginasio = Ginasio.getInstance();
@@ -510,27 +717,25 @@ public class Recepcionista extends Utilizador {
     }
 
     /**
-     * Mét0do para criar e adicionar um novo utilizador no sistema do ginásio.
-     * Este mét0do realiza a validação dos dados de entrada do utilizador, incluindo nome, NIF, username e password,
-     * e permite selecionar o tipo de utilizador a ser criado: Aluno, Professor ou Recepcionista.
-     * Após uma escolha válida, o utilizador é criado e adicionado ao sistema.
-     * <p>
-     * O comportamento do mét0do inclui:
-     * - Validação do nome, garantindo que tem entre 3 a 15 caracteres e contém apenas letras válidas.
-     * - Verificação do NIF, que deve ser um número inteiro com exatamente 9 dígitos.
-     * - Validação do username e password.
-     * - Associação de um tipo de utilizador, dependendo da escolha:
-     * - "Aluno": É necessário selecionar uma subscrição válida.
-     * - "Professor" ou "Recepcionista": Informações relevantes são armazenadas no formato JSON.
-     * - Adição do novo utilizador ao sistema do ginásio.
-     * - Atualização da lista correspondente à classe do utilizador criado (Alunos, Professores ou Recepcionistas).
-     * <p>
-     * Exceções potenciais:
-     * - {@code RuntimeException}: Caso o tipo do utilizador criado não seja reconhecido ou válido durante o salvamento.
-     * <p>
-     * Processos adicionais:
-     * - Utiliza padrões e verificações regulares para garantir a integridade dos dados inseridos.
-     * - Inclui interações no terminal solicitando as entradas do utilizador.
+     * Mét0do para criar um novo utilizador no sistema.
+     * Este mét0do permite a criação de um utilizador do tipo Aluno, Professor ou Rececionista,
+     * solicitando as informações necessárias para cada tipo e validando os dados inseridos.
+     * As informações recolhidas incluem nome, NIF, nome de utilizador e palavra-passe.
+     *
+     * Regras de validação:
+     * - O nome deve conter entre 3 e 15 caracteres e apenas letras do alfabeto PT-PT.
+     * - O NIF deve ter exatamente 9 dígitos.
+     *
+     * Dependendo do tipo de utilizador selecionado:
+     * - Alunos devem selecionar o tipo de subscrição desejado a partir de uma lista disponível.
+     *
+     * Após a criação, o utilizador é adicionado ao sistema e as alterações são persistidas.
+     *
+     * Em caso de erro durante a validação dos dados ou entrada inválida, são exibidas mensagens de erro
+     * e o utilizador é solicitado a corrigir a entrada.
+     *
+     * Exceção:
+     * - Lança RuntimeException se o tipo de utilizador for inválido ao salvar.
      */
     // Mét0do para criar Utilizador
     public void criarUtilizador() {
@@ -645,6 +850,43 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    /**
+     * Este mét0do é responsável pela criação de uma aula no sistema.<br>
+     * Implementa um fluxo interativo que guia o utilizador pelos diferentes passos necessários<br>
+     * para a definição dos parâmetros de uma nova aula e a sua integração no sistema.<br>
+     *
+     * <b>Funcionalidades principais:</b><br>
+     *
+     * 1. <b>Criação do horário da aula:</b>
+     *    O utilizador define o horário em que a aula será realizada, garantindo que esta esteja
+     *    alinhada com a disponibilidade do ginásio e do professor associado.<br>
+     *
+     * 2. <b>Definição do tipo de aula:</b>
+     *    O sistema oferece uma lista de tipos pré-definidos de aulas, permitindo que o utilizador
+     *    escolha o tipo desejado (e.g., Yoga, Musculação, Pilates, etc.).<br>
+     *
+     * 3. <b>Associação de um professor à aula:</b>
+     *    O utilizador seleciona um professor disponível para ministrar a aula, garantindo que
+     *    a sua disponibilidade seja respeitada.<br>
+     *
+     * 4. <b>Definição do limite de participantes:</b>
+     *    O utilizador é solicitado a definir o número de participantes da aula, respeitando
+     *    os valores mínimos (10) e máximos (30) disponíveis no sistema.<br>
+     *
+     * 5. <b>Configuração da duração da aula:</b>
+     *    É definido que toda aula criada tem a duração fixa de 1 hora, simplificando o processo.<br>
+     *
+     * 6. <b>Registo da periodicidade da aula:</b>
+     *    Todas as aulas criadas são automaticamente registadas como aulas semanais, refletindo
+     *    no agendamento do ginásio.<br>
+     *
+     * As informações fornecidas durante o processo são encapsuladas num objeto JSON,
+     * que é posteriormente utilizado para criar um novo objeto da classe Aula.
+     * Por fim, esta nova aula é adicionada à lista de aulas do sistema.<br>
+     *
+     * <b>Nota:</b> Os limites de participantes válidos para uma aula variam
+     * entre 10 (mínimo) e 30 (máximo).<br>
+     */
     // Mét0do para criar uma aula
     public void criarAula() {
         // Pressupostos a ter em conta na criação de uma aula
@@ -700,6 +942,20 @@ public class Recepcionista extends Utilizador {
         System.out.print("Aula criada com sucesso!");
     }
 
+    /**
+     * Cria um horário de aula com base nas entradas do utilizador.<br>
+     * O utilizador é solicitado a selecionar o dia da semana, especificar
+     * as horas de início e fim, e escolher as datas de início e fim
+     * para o horário. O mét0do valida os valores introduzidos e
+     * garante a consistência lógica, como por exemplo, assegurar
+     * que a data de fim não é anterior à data de início.<br>
+     *
+     * Após a conclusão, o mét0do retorna um novo objeto Horario
+     * contendo os detalhes do horário configurado.<br>
+     *
+     * @return um objeto Horario que representa o horário de aula
+     * criado pelas entradas do utilizador
+     */
     // Mét0do complementar para criar horario (parâmetro de aula)
     public Horario criarHorario() {
         VerificadorInputs verificadorInputs = new VerificadorInputs();
@@ -801,6 +1057,19 @@ public class Recepcionista extends Utilizador {
         return horario; // Retorna o objeto Horario criado
     }
 
+    /**
+     * Cria um novo tipo de aula com os atributos de nome, descrição breve e intensidade.<br><br>
+     *
+     * O mét0do solicita ao utilizador a definição de cada atributo necessário
+     * para a criação de um tipo de aula, garantindo que todos os valores sejam
+     * validados e atribuídos de forma correta.<br>
+     *
+     * Após a recolha e validação dos dados, é retornada uma instância
+     * da classe TipoAula contendo as informações fornecidas.<br>
+     *
+     * @return uma nova instância da classe TipoAula criada com os atributos
+     * fornecidos pelo utilizador.<br>
+     */
     // Mét0do complementar para criar tipo de aula (parâmetro de aula)
     public TipoAula criarTipoAula() {
         VerificadorInputs verificadorInputs = new VerificadorInputs();
@@ -833,6 +1102,16 @@ public class Recepcionista extends Utilizador {
         return new TipoAula(nomeAula, descricaoBreve, intensidade);
     }
 
+    /**
+     * Permite escolher uma nova subscrição para um aluno a partir de uma lista
+     * de subscrições disponíveis.<br><br>
+     *
+     * A nova subscrição deve ser diferente da subscrição atual do aluno.<br>
+     *
+     * @param aluno O aluno que deseja alterar a sua subscrição.
+     * @param subs Lista de subscrições disponíveis para seleção.
+     * @return A nova subscrição escolhida para o aluno.<br>
+     */
     // Mét0do para escolher nova subscrição para um aluno
     private Subscricao escolherNovaSubscricao(Aluno aluno, ArrayList<Subscricao> subs) {
         Subscricao escolha;
@@ -858,6 +1137,19 @@ public class Recepcionista extends Utilizador {
         return escolha;
     }
 
+    /**
+     * Exibe as estatísticas relacionadas às aulas disponíveis no sistema.<br>
+     *
+     * O mét0do realiza as seguintes operações:<br>
+     * - Limpa o ecrã para uma melhor apresentação das informações.<br>
+     * - Obtém a instância atual do ginásio através do mét0do singleton.<br>
+     * - Recupera a lista de aulas disponíveis no ginásio.<br>
+     * - Verifica se a lista de aulas está vazia. Se não houver aulas, informa
+     *   ao utilizador que não há estatísticas para exibir e encerra a execução do mét0do.<br>
+     * - Caso existam aulas disponíveis, inicializa um objeto de Estatisticas com a lista
+     *   de aulas e utiliza esse objeto para exibir as estatísticas das aulas.<br>
+     *
+     */
     // Mét0do para exibir estatísticas
     public void exibirEstatisticas() {
         GestaoGinasio.clearScreen();
@@ -872,6 +1164,12 @@ public class Recepcionista extends Utilizador {
         estatisticas.mostrarEstatisticas(); //TODO Corrigir a forma como imprime as estatisicas e o menu das estatisticas
     }
 
+    /**
+     * Exibe no terminal as informações de um aluno, incluindo o nome,
+     * NIF, username, tipo de subscrição e ID.<br>
+     *
+     * @param aluno O objeto do tipo Aluno contendo as informações a serem exibidas.<br>
+     */
     // Mét0do para exibir infos sobre aluno
     private void exibirInformacoesAluno(Aluno aluno) {
         System.out.println("\nInformações do Aluno:");
@@ -882,6 +1180,14 @@ public class Recepcionista extends Utilizador {
         System.out.println("ID: " + aluno.getId());
     }
 
+
+    /**
+     * Mostra as informações dos alunos em colunas, exibindo os dados de 5 alunos
+     * de cada vez.
+     *
+     * @param alunosInfo Uma lista que contém listas de strings, onde cada lista interna<br>
+     *                   representa as informações de um único aluno.<br>
+     */
     // Mét0do para imprimir as informações em colunas de 5 alunos
     private void imprimirColunas(List<List<String>> alunosInfo) {
         int coluna = 0;
@@ -893,10 +1199,27 @@ public class Recepcionista extends Utilizador {
                 System.out.println();
             }
             coluna += 5;
-            System.out.println(); // Espaço extra entre grupos de alunos
+            System.out.println();
         }
     }
 
+    /**
+     * Lista todos os alunos no sistema, exibindo as suas informações num formato tabular
+     * e o número total de alunos.<br>
+     *
+     * O mét0do recupera todos os utilizadores a partir do sistema de gestão de utilizadores
+     * do ginásio, filtra-os para identificar os utilizadores classificados como alunos e
+     * organiza os seus dados numa lista ordenada alfabeticamente pelo nome. Para cada aluno,
+     * são exibidas informações detalhadas, como ID, nome, NIF (Número de Identificação Fiscal),
+     * username e tipo de subscrição. Por fim, imprime-se o número total de alunos.<br>
+     *
+     * Funcionalidades:<br>
+     * - Limpa o ecrã antes de apresentar os dados.<br>
+     * - Filtra objetos de alunos a partir de uma coleção de utilizadores.<br>
+     * - Ordena os alunos alfabeticamente pelo nome, de forma insensível a maiúsculas/minúsculas.<br>
+     * - Formata os dados dos alunos para exibição em colunas.<br>
+     * - Imprime os dados formatados dos alunos, seguido pelo número total de alunos.<br>
+     */
     // Mét0do para listar todos os alunos
     public void listarAlunos() {
         GestaoGinasio.clearScreen();
@@ -942,6 +1265,15 @@ public class Recepcionista extends Utilizador {
                 .count());
     }
 
+    /**
+     * Lista os detalhes de um aluno com base no nome fornecido.<br>
+     *
+     * Este mét0do solicita ao utilizador que insira o nome de um aluno e pesquisa
+     * nos registos existentes de utilizadores para encontrar um aluno que corresponda
+     * ao nome indicado. Caso seja encontrada uma correspondência, são exibidos os
+     * detalhes do aluno, incluindo nome, NIF, username, palavra-passe, tipo de
+     * subscrição e ID.<br>
+     */
     // Mét0d0 para listar alunos por nome
     public void listarAlunosNome() {
         System.out.print("Digite o nome do aluno: ");
@@ -971,6 +1303,29 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    /**
+     * Lista as informações de um aluno com base no seu NIF (Número de Identificação Fiscal).<br>
+     *
+     * Este mét0do solicita ao utilizador que insira um NIF e, em seguida, pesquisa os
+     * utilizadores registados para encontrar um aluno (Aluno) com o NIF especificado.<br>
+     * Caso um aluno seja encontrado, são exibidos os seus detalhes, como nome,
+     * username, palavra-passe, tipo de subscrição e ID. Se nenhum aluno for encontrado
+     * com o NIF indicado, é exibida uma mensagem a informar isso.<br>
+     *
+     * Funcionalidades:<br>
+     * - Solicita ao utilizador que introduza um NIF.<br>
+     * - Valida a entrada para garantir que é um número inteiro.<br>
+     * - Pesquisa um aluno entre os utilizadores registados utilizando o NIF fornecido.<br>
+     * - Exibe os detalhes do aluno, caso seja encontrado, ou uma mensagem apropriada
+     *   caso contrário.<br>
+     *
+     * Utilizações:<br>
+     * - A classe VerificadorInputs para validar e ler a entrada do utilizador.<br>
+     * - A instância singleton Ginasio para aceder à lista de utilizadores registados.<br>
+     *
+     * Nota:<br>
+     * - Este mét0do procura especificamente por utilizadores do tipo Aluno (aluno).<br>
+     */
     // Mét0do para listar alunos por NIF
     public void listarAlunosNIF() {
         System.out.print("Digite o NIF do aluno: ");
@@ -1002,6 +1357,22 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    /**
+     * Este mét0do lista todos os professores disponíveis no sistema.<br>
+     *
+     * O mét0do realiza os seguintes passos:<br>
+     * 1. Limpa o ecrã para exibir uma nova saída.<br>
+     * 2. Obtém o mapa de utilizadores e filtra apenas as instâncias de Professor.<br>
+     * 3. Organiza os professores recuperados alfabeticamente pelos seus nomes.<br>
+     * 4. Formata as informações de cada professor num formato estruturado para apresentação.<br>
+     * 5. Exibe as informações em formato de colunas.<br>
+     * 6. Imprime o número total de professores no sistema.<br>
+     *
+     * Utiliza a instância Ginasio para aceder aos dados dos utilizadores do sistema e
+     * separa os professores de outros tipos de utilizadores. Além disso, o mét0do garante
+     * uma apresentação clara dos detalhes dos professores ao fornecer o seu nome, NIF,
+     * username e ID.<br>
+     */
     // Mét0do para listar todos os Profs
     private void listarProfs() {
         GestaoGinasio.clearScreen();
@@ -1046,6 +1417,35 @@ public class Recepcionista extends Utilizador {
                 .count());
     }
 
+    /**
+     * Lista todos os rececionistas no sistema.<br><br>
+     *
+     * Este mét0do obtém todos os utilizadores do mapa principal de utilizadores e
+     * filtra aqueles que são identificados como rececionistas. A lista resultante
+     * de rececionistas é ordenada alfabeticamente pelo nome. Detalhes importantes,
+     * como o nome do rececionista, NIF (Número de Identificação Fiscal), username
+     * e ID, são exibidos em formato de colunas. No final, é apresentado o número
+     * total de rececionistas.<br><br>
+     *
+     * O mét0do realiza os seguintes passos:<br>
+     * 1. Limpa o ecrã para melhorar a visibilidade da saída.<br>
+     * 2. Obtém o mapa de utilizadores do sistema de gestão do ginásio.<br>
+     * 3. Filtra e coloca os utilizadores classificados como rececionistas numa nova lista.<br>
+     * 4. Ordena a lista de rececionistas alfabeticamente pelos seus nomes.<br>
+     * 5. Prepara e formata a informação dos rececionistas para apresentação em colunas.<br>
+     * 6. Chama a funcionalidade de impressão para exibir a lista formatada em colunas.<br>
+     * 7. Imprime, no final, o número total de rececionistas.<br><br>
+     *
+     * Dependências:<br>
+     * - A classe Ginasio fornece acesso ao mapa de utilizadores.<br>
+     * - A classe Rececionista representa o tipo de utilizador rececionista.<br>
+     * - O mét0do imprimirColunas é utilizado para a saída formatada.<br><br>
+     *
+     * Nota:<br>
+     * - Este mét0do assenta na premissa de que a lista de utilizadores está populada
+     *   e inclui rececionistas. É necessária a correta instanciação e inicialização
+     *   da classe Ginasio e do respetivo mapa de utilizadores.<br>
+     */
     // Mét0do para listar todos os Recepcionistas
     private void listarReceps() {
         GestaoGinasio.clearScreen();
@@ -1085,6 +1485,18 @@ public class Recepcionista extends Utilizador {
                 .count());
     }
 
+    /**
+     * Seleciona um aluno (Aluno) com base no username fornecido.<br>
+     *
+     * O mét0do solicita ao utilizador que introduza um username e verifica se
+     * corresponde a um utilizador existente do tipo Aluno. Se o username corresponder,
+     * o Aluno selecionado é retornado. Caso contrário, é exibida uma mensagem
+     * apropriada e é retornado null.<br>
+     *
+     * @return o objeto Aluno selecionado, caso seja encontrado um aluno válido,
+     * ou null caso não seja encontrado um aluno válido ou o username
+     * fornecido não corresponda a um aluno.<br>
+     */
     // Mét0d0 para selecionar aluno
     protected Aluno selecionarAluno() {
 
@@ -1103,6 +1515,15 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    /**
+     * Valida o pagamento de um aluno selecionado e atualiza os registos correspondentes.<br>
+     *
+     * Este mét0do exibe os pagamentos pendentes associados a um aluno, permite que o utilizador
+     * escolha qual pagamento deve ser validado e realiza a validação do pagamento escolhido.<br>
+     *
+     * @param aluno O objeto da classe Aluno que contém informações sobre os pagamentos pendentes,
+     * histórico de pagamentos e outros dados necessários para a validação.<br>
+     */
     // Mét0do para validar o pagamento do aluno
     public void validarPagamento(Aluno aluno) {
         VerificadorInputs verificador = new VerificadorInputs();
@@ -1135,6 +1556,15 @@ public class Recepcionista extends Utilizador {
         System.out.println("Pagamento validado com sucesso: " + pagamentoEscolhido);
     }
 
+    /**
+     * Converte o objeto atual numa representação JSONObject.<br>
+     *
+     * Este mét0do serializa os atributos do objeto para um objeto JSON,
+     * incluindo campos como username, palavra-passe, tipo, nome, NIF e ID.<br>
+     * Atributos adicionais podem ser incluídos conforme necessário.<br><
+     *
+     * @return Um JSONObject contendo a representação serializada dos dados do objeto.<br>
+     */
     // toJSONObject para gravação em ficheiro
     public JSONObject toJSONObject() {
         JSONObject jsonObject = new JSONObject();
@@ -1149,16 +1579,18 @@ public class Recepcionista extends Utilizador {
     }
 
     /**
-     * Creates a JSON object representing a receptionist user with the provided properties.
-     * This method can only be invoked if the current user type is "recepcionista".
-     * If the current user lacks the necessary permissions, a {@code RuntimeException} is thrown.
+     * Constrói e retorna um JSONObject contendo informações sobre um rececionista,
+     * incluindo username, palavra-passe, tipo de função, nome e NIF (Número de Identificação Fiscal).<br>
      *
-     * @param username the username of the receptionist
-     * @param password the password of the receptionist
-     * @param nome     the name of the receptionist
-     * @param NIF      the NIF (Tax Identification Number) of the receptionist
-     * @return a {@code JSONObject} containing the receptionist's details
-     * @throws RuntimeException if the current user's type is not "recepcionista"
+     * Este mét0do só pode ser executado por um utilizador com o papel de "rececionista".<br>
+     * Caso o utilizador atual não tenha as permissões adequadas, será lançada uma RuntimeException.<br>
+     *
+     * @param username O username do rececionista.
+     * @param password A palavra-passe do rececionista.
+     * @param nome O nome do rececionista.
+     * @param NIF O Número de Identificação Fiscal (NIF) do rececionista.
+     * @return Um JSONObject contendo o username, palavra-passe, tipo de função, nome e NIF do rececionista.
+     * @throws RuntimeException caso o utilizador atual não tenha o papel de "rececionista".<br>
      */
     private static JSONObject retornaJSONRecepcionista(String username, String password, String nome, int NIF) {
         if (!Objects.equals(Ginasio.getInstance().getUtilizadorActual().getTipo(), "recepcionista")) {
