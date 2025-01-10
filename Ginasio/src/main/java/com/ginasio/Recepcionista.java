@@ -1210,9 +1210,6 @@ public class Recepcionista extends Utilizador {
             }
         }
 
-        //TODO
-        // Só pode assumir o prémio se a quantidade de alunos no ginásio for superior a 50.
-
         GestaoGinasio.clearScreen();
 
         // Verifica se existem pelo menos 50 alunos no ginásio
@@ -1230,21 +1227,11 @@ public class Recepcionista extends Utilizador {
         if (bonusSalarial > 0) {
             System.out.println("Bónus Salarial: " + bonusSalarial + "€ (0.50€ multiplicado por " + alunosList.size() + " alunos).");
         } else {
-            System.out.println("Bonus Salarial: 0.00€ (menos de 50 alunos no ginásio).");
+            System.out.println("Bonus Salarial:  0.00€ (menos de 50 alunos no ginásio).");
         }
-        System.out.println("Salário final: " + salarioFinal + "€\n"); // Exibe o salário final
+        System.out.println("======================================================");
+        System.out.println("SALÁRIO FINAL: " + salarioFinal + "€\n");
 
-
-
-
-        /*
-        double bonusSalarial = (double) ginasio.utilizadores.size() / 2; //Está a dividir por 2 por causa do par hashmap (String, Utilizador)
-        double salarioFinal = salarioBase + bonusSalarial;
-        System.out.println("CONSULTA DE SALÁRIO ACTUAL\n");
-        System.out.println("Salário bruto: " + salarioBase + "€ (base)");
-        System.out.println("Bonus Salarial: " + bonusSalarial + "€ (0.50€ multiplicado por " + alunosList.size() + " alunos.");
-        System.out.println("Salário final: " + salarioFinal + "€\n"); // Met0do de consulta de salário
-*/
     }
 
 

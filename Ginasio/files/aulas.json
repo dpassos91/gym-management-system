@@ -327,12 +327,12 @@
     {
         "presencas": [
             {
-                "alunoId": "A003",
-                "presente": false
-            },
-            {
                 "alunoId": "A001",
                 "presente": true
+            },
+            {
+                "alunoId": "A003",
+                "presente": false
             }
         ],
         "professor": {
