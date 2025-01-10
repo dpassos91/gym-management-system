@@ -327,12 +327,12 @@
     {
         "presencas": [
             {
-                "alunoId": "A001",
-                "presente": true
-            },
-            {
                 "alunoId": "A003",
                 "presente": false
+            },
+            {
+                "alunoId": "A001",
+                "presente": true
             }
         ],
         "professor": {
@@ -352,30 +352,34 @@
         "alunos": [
             {
                 "subscricao": {
-                    "limiteAulas": 0,
-                    "nome": "Off-Peak",
-                    "custoMensal": 49
+                    "limiteAulas": 2,
+                    "nome": "Regular",
+                    "custoMensal": 59.9
                 },
                 "password": "5k4DanrHrvUHdlfTFtqiiemd61g0rNw6Wu2sXaMGoQ==",
                 "tipo": "aluno",
+                "historicoPagamentos": [],
                 "dataInscricao": "2024-09-25",
                 "nome": "Camilo",
                 "NIF": 23456,
                 "id": "A001",
+                "pagamentosSolicitados": [],
                 "username": "camilo"
             },
             {
                 "subscricao": {
-                    "limiteAulas": 0,
-                    "nome": "Off-Peak",
-                    "custoMensal": 49
+                    "limiteAulas": 2,
+                    "nome": "Regular",
+                    "custoMensal": 59.9
                 },
                 "password": "5k4DanrHrvUHdlfTFtqiiemd61g0rNw6Wu2sXaMGoQ==",
                 "tipo": "aluno",
+                "historicoPagamentos": [],
                 "dataInscricao": "2024-09-25",
                 "nome": "Camilo",
                 "NIF": 23456,
                 "id": "A001",
+                "pagamentosSolicitados": [],
                 "username": "camilo"
             },
             {
@@ -386,10 +390,12 @@
                 },
                 "password": "KckDgiKj79OEBwG70rRTcG2+oIFeYJUtaY80waCtWg==",
                 "tipo": "aluno",
+                "historicoPagamentos": [],
                 "dataInscricao": "2024-08-21",
                 "nome": "Mariana",
                 "NIF": 66666,
                 "id": "A003",
+                "pagamentosSolicitados": [],
                 "username": "melo"
             }
         ],
