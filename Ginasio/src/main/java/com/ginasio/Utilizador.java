@@ -335,8 +335,11 @@ public abstract class Utilizador {
 
     // Mét0do que gere o processo de marcação de presenças numa aula específica
     protected void marcarPresencas() {
+        GestaoGinasio.clearScreen();
+        System.out.println("MARCAÇÃO DE PRESENÇAS EM AULAS\n");
         consultaGeralAulas();
-        System.out.print("Digite o ID da aula que deseja marcar presenças: ");
+
+        System.out.print("\n\nDigite o ID da aula que deseja marcar presenças: ");
         String ID = new VerificadorInputs().verificaInputString();
 
         // Verificação de ID de aula fornecido existe
@@ -362,21 +365,6 @@ public abstract class Utilizador {
             System.out.println("Aula escolhida");
             System.out.println(aulaSelecionada.aulaDetalhes());
             System.out.println();
-            System.out.println("Confirma que pretende marcar presenças nesta aula de " + aulaSelecionada.getTipoAula().getNome() + "?");
-            System.out.println("1. Sim");
-            System.out.println("2. Não");
-            System.out.print("Escolha uma opção: ");
-
-            int opcao = leOpcao(2);
-
-            if (opcao == 2) {
-                if (this instanceof Recepcionista) {
-                    ((Recepcionista) this).menuRecepcionista();
-                } else if (this instanceof Professor) {
-                    ((Professor) this).menuProfessor();
-                }
-                return;
-            }
 
             // Mét0do para marcar presença numa aula
             List<Aluno> alunosInscritos = aulaSelecionada.getAlunosInscritos();

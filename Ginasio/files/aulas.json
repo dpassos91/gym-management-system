@@ -1,410 +1,394 @@
 [
-    {
-        "presencas": [],
-        "professor": {
-            "tipo": "prof",
-            "nome": "Ana",
-            "NIF": 12345,
-            "id": "P001",
-            "username": "anocas"
-        },
-        "horario": {
-            "dataFim": "2025-12-31",
-            "inicio": "07:00",
-            "fim": "08:00",
-            "dataInicio": "2024-01-01",
-            "dia": "MONDAY"
-        },
-        "alunos": [],
-        "capacidade": 10,
-        "idAula": "L001",
-        "tipoAula": {
-            "nome": "Yoga",
-            "intensidade": "Acessível",
-            "descricao": "Yoga para iniciantes"
-        }
+  {
+    "presencas": [],
+    "professor": {
+      "tipo": "prof",
+      "nome": "Ana",
+      "NIF": 12345,
+      "id": "P001",
+      "username": "anocas"
     },
-    {
-        "presencas": [],
-        "professor": {
-            "tipo": "prof",
-            "nome": "Miguel",
-            "NIF": 22222,
-            "id": "P002",
-            "username": "matos"
-        },
-        "horario": {
-            "dataFim": "2025-12-31",
-            "inicio": "09:00",
-            "fim": "10:00",
-            "dataInicio": "2024-01-01",
-            "dia": "MONDAY"
-        },
-        "alunos": [],
-        "capacidade": 12,
-        "idAula": "L002",
-        "tipoAula": {
-            "nome": "Pilates",
-            "intensidade": "Acessível",
-            "descricao": "Pilates para iniciantes"
-        }
+    "horario": {
+      "dataFim": "2025-12-31",
+      "inicio": "07:00",
+      "fim": "08:00",
+      "dataInicio": "2024-01-01",
+      "dia": "MONDAY"
     },
-    {
-        "presencas": [],
-        "professor": {
-            "tipo": "prof",
-            "nome": "Simão",
-            "NIF": 55555,
-            "id": "P003",
-            "username": "silva"
-        },
-        "horario": {
-            "dataFim": "2025-12-31",
-            "inicio": "10:30",
-            "fim": "11:30",
-            "dataInicio": "2024-01-01",
-            "dia": "MONDAY"
-        },
-        "alunos": [],
-        "capacidade": 15,
-        "idAula": "L003",
-        "tipoAula": {
-            "nome": "Spinning",
-            "intensidade": "Intenso",
-            "descricao": "Ciclismo indoor intenso"
-        }
-    },
-    {
-        "presencas": [],
-        "professor": {
-            "tipo": "prof",
-            "nome": "Clara",
-            "NIF": 88888,
-            "id": "P004",
-            "username": "costa"
-        },
-        "horario": {
-            "dataFim": "2025-12-31",
-            "inicio": "17:00",
-            "fim": "18:00",
-            "dataInicio": "2024-01-01",
-            "dia": "MONDAY"
-        },
-        "alunos": [],
-        "capacidade": 20,
-        "idAula": "L004",
-        "tipoAula": {
-            "nome": "Zumba",
-            "intensidade": "Moderado",
-            "descricao": "Dança fitness"
-        }
-    },
-    {
-        "presencas": [],
-        "professor": {
-            "tipo": "prof",
-            "nome": "Rita",
-            "NIF": 20202,
-            "id": "P005",
-            "username": "rocha"
-        },
-        "horario": {
-            "dataFim": "2025-12-31",
-            "inicio": "08:00",
-            "fim": "09:00",
-            "dataInicio": "2024-01-01",
-            "dia": "TUESDAY"
-        },
-        "alunos": [],
-        "capacidade": 15,
-        "idAula": "L005",
-        "tipoAula": {
-            "nome": "Boxe",
-            "intensidade": "Intenso",
-            "descricao": "Treino de boxe"
-        }
-    },
-    {
-        "presencas": [],
-        "professor": {
-            "tipo": "prof",
-            "nome": "Marco",
-            "NIF": 50505,
-            "id": "P006",
-            "username": "mendes"
-        },
-        "horario": {
-            "dataFim": "2025-12-31",
-            "inicio": "10:00",
-            "fim": "11:00",
-            "dataInicio": "2024-01-01",
-            "dia": "TUESDAY"
-        },
-        "alunos": [],
-        "capacidade": 20,
-        "idAula": "L006",
-        "tipoAula": {
-            "nome": "Dança",
-            "intensidade": "Moderado",
-            "descricao": "Dança fitness variada"
-        }
-    },
-    {
-        "presencas": [],
-        "professor": {
-            "tipo": "prof",
-            "nome": "Fábio",
-            "NIF": 80808,
-            "id": "P007",
-            "username": "ferreira"
-        },
-        "horario": {
-            "dataFim": "2025-12-31",
-            "inicio": "17:30",
-            "fim": "18:30",
-            "dataInicio": "2024-01-01",
-            "dia": "TUESDAY"
-        },
-        "alunos": [],
-        "capacidade": 15,
-        "idAula": "L007",
-        "tipoAula": {
-            "nome": "Treino Funcional",
-            "intensidade": "Intenso",
-            "descricao": "Exercícios funcionais"
-        }
-    },
-    {
-        "presencas": [],
-        "professor": {
-            "tipo": "prof",
-            "nome": "Carla",
-            "NIF": 21312,
-            "id": "P008",
-            "username": "cardoso"
-        },
-        "horario": {
-            "dataFim": "2025-12-31",
-            "inicio": "07:30",
-            "fim": "08:30",
-            "dataInicio": "2024-01-01",
-            "dia": "WEDNESDAY"
-        },
-        "alunos": [],
-        "capacidade": 10,
-        "idAula": "L008",
-        "tipoAula": {
-            "nome": "Yoga",
-            "intensidade": "Intenso",
-            "descricao": "Yoga avançado"
-        }
-    },
-    {
-        "presencas": [],
-        "professor": {
-            "tipo": "prof",
-            "nome": "Ana",
-            "NIF": 12345,
-            "id": "P001",
-            "username": "anocas"
-        },
-        "horario": {
-            "dataFim": "2025-12-31",
-            "inicio": "10:30",
-            "fim": "11:30",
-            "dataInicio": "2024-01-01",
-            "dia": "WEDNESDAY"
-        },
-        "alunos": [],
-        "capacidade": 12,
-        "idAula": "L009",
-        "tipoAula": {
-            "nome": "Pilates",
-            "intensidade": "Intenso",
-            "descricao": "Pilates avançado"
-        }
-    },
-    {
-        "presencas": [],
-        "professor": {
-            "tipo": "prof",
-            "nome": "Miguel",
-            "NIF": 22222,
-            "id": "P002",
-            "username": "matos"
-        },
-        "horario": {
-            "dataFim": "2025-12-31",
-            "inicio": "08:00",
-            "fim": "09:00",
-            "dataInicio": "2024-01-01",
-            "dia": "THURSDAY"
-        },
-        "alunos": [],
-        "capacidade": 15,
-        "idAula": "L010",
-        "tipoAula": {
-            "nome": "Spinning",
-            "intensidade": "Intenso",
-            "descricao": "Ciclismo indoor intenso"
-        }
-    },
-    {
-        "presencas": [],
-        "professor": {
-            "tipo": "prof",
-            "nome": "Simão",
-            "NIF": 55555,
-            "id": "P003",
-            "username": "silva"
-        },
-        "horario": {
-            "dataFim": "2025-12-31",
-            "inicio": "07:00",
-            "fim": "08:00",
-            "dataInicio": "2024-01-01",
-            "dia": "FRIDAY"
-        },
-        "alunos": [],
-        "capacidade": 20,
-        "idAula": "L011",
-        "tipoAula": {
-            "nome": "Zumba",
-            "intensidade": "Moderado",
-            "descricao": "Dança fitness"
-        }
-    },
-    {
-        "presencas": [],
-        "professor": {
-            "tipo": "prof",
-            "nome": "Clara",
-            "NIF": 88888,
-            "id": "P004",
-            "username": "costa"
-        },
-        "horario": {
-            "dataFim": "2025-12-31",
-            "inicio": "09:00",
-            "fim": "10:00",
-            "dataInicio": "2024-01-01",
-            "dia": "SATURDAY"
-        },
-        "alunos": [],
-        "capacidade": 15,
-        "idAula": "L012",
-        "tipoAula": {
-            "nome": "Yoga Restaurativa",
-            "intensidade": "Leve",
-            "descricao": "Yoga para relaxamento profundo。"
-        }
-    },
-    {
-        "presencas": [],
-        "professor": {
-            "tipo": "prof",
-            "nome": "Rita",
-            "NIF": 20202,
-            "id": "P005",
-            "username": "rocha"
-        },
-        "horario": {
-            "dataFim": "2025-12-31",
-            "inicio": "10:00",
-            "fim": "11:00",
-            "dataInicio": "2024-01-01",
-            "dia": "SUNDAY"
-        },
-        "alunos": [],
-        "capacidade": 12,
-        "idAula": "L013",
-        "tipoAula": {
-            "nome": "Pilates para Crianças",
-            "intensidade": "Leve",
-            "descricao": "Introdução ao Pilates para crianças."
-        }
-    },
-    {
-        "presencas": [
-            {
-                "alunoId": "A003",
-                "presente": false
-            },
-            {
-                "alunoId": "A001",
-                "presente": true
-            }
-        ],
-        "professor": {
-            "tipo": "prof",
-            "nome": "Marco",
-            "NIF": 50505,
-            "id": "P006",
-            "username": "mendes"
-        },
-        "horario": {
-            "dataFim": "2024-12-31",
-            "inicio": "12:00",
-            "fim": "13:00",
-            "dataInicio": "2024-01-01",
-            "dia": "MONDAY"
-        },
-        "alunos": [
-            {
-                "subscricao": {
-                    "limiteAulas": 2,
-                    "nome": "Regular",
-                    "custoMensal": 59.9
-                },
-                "password": "5k4DanrHrvUHdlfTFtqiiemd61g0rNw6Wu2sXaMGoQ==",
-                "tipo": "aluno",
-                "historicoPagamentos": [],
-                "dataInscricao": "2024-09-25",
-                "nome": "Camilo",
-                "NIF": 23456,
-                "id": "A001",
-                "pagamentosSolicitados": [],
-                "username": "camilo"
-            },
-            {
-                "subscricao": {
-                    "limiteAulas": 2,
-                    "nome": "Regular",
-                    "custoMensal": 59.9
-                },
-                "password": "5k4DanrHrvUHdlfTFtqiiemd61g0rNw6Wu2sXaMGoQ==",
-                "tipo": "aluno",
-                "historicoPagamentos": [],
-                "dataInscricao": "2024-09-25",
-                "nome": "Camilo",
-                "NIF": 23456,
-                "id": "A001",
-                "pagamentosSolicitados": [],
-                "username": "camilo"
-            },
-            {
-                "subscricao": {
-                    "limiteAulas": -1,
-                    "nome": "Livre Trânsito",
-                    "custoMensal": 69
-                },
-                "password": "KckDgiKj79OEBwG70rRTcG2+oIFeYJUtaY80waCtWg==",
-                "tipo": "aluno",
-                "historicoPagamentos": [],
-                "dataInscricao": "2024-08-21",
-                "nome": "Mariana",
-                "NIF": 66666,
-                "id": "A003",
-                "pagamentosSolicitados": [],
-                "username": "melo"
-            }
-        ],
-        "capacidade": 10,
-        "idAula": "L014",
-        "tipoAula": {
-            "nome": "Teste",
-            "intensidade": "Intensivo",
-            "descricao": "Aula de teste"
-        }
+    "alunos": [],
+    "capacidade": 10,
+    "idAula": "L001",
+    "tipoAula": {
+      "nome": "Yoga",
+      "intensidade": "Acessível",
+      "descricao": "Yoga para iniciantes"
     }
+  },
+  {
+    "presencas": [],
+    "professor": {
+      "tipo": "prof",
+      "nome": "Miguel",
+      "NIF": 22222,
+      "id": "P002",
+      "username": "matos"
+    },
+    "horario": {
+      "dataFim": "2025-12-31",
+      "inicio": "09:00",
+      "fim": "10:00",
+      "dataInicio": "2024-01-01",
+      "dia": "MONDAY"
+    },
+    "alunos": [],
+    "capacidade": 12,
+    "idAula": "L002",
+    "tipoAula": {
+      "nome": "Pilates",
+      "intensidade": "Acessível",
+      "descricao": "Pilates para iniciantes"
+    }
+  },
+  {
+    "presencas": [],
+    "professor": {
+      "tipo": "prof",
+      "nome": "Simão",
+      "NIF": 55555,
+      "id": "P003",
+      "username": "silva"
+    },
+    "horario": {
+      "dataFim": "2025-12-31",
+      "inicio": "10:30",
+      "fim": "11:30",
+      "dataInicio": "2024-01-01",
+      "dia": "MONDAY"
+    },
+    "alunos": [],
+    "capacidade": 15,
+    "idAula": "L003",
+    "tipoAula": {
+      "nome": "Spinning",
+      "intensidade": "Intenso",
+      "descricao": "Ciclismo indoor intenso"
+    }
+  },
+  {
+    "presencas": [],
+    "professor": {
+      "tipo": "prof",
+      "nome": "Clara",
+      "NIF": 88888,
+      "id": "P004",
+      "username": "costa"
+    },
+    "horario": {
+      "dataFim": "2025-12-31",
+      "inicio": "17:00",
+      "fim": "18:00",
+      "dataInicio": "2024-01-01",
+      "dia": "MONDAY"
+    },
+    "alunos": [],
+    "capacidade": 20,
+    "idAula": "L004",
+    "tipoAula": {
+      "nome": "Zumba",
+      "intensidade": "Moderado",
+      "descricao": "Dança fitness"
+    }
+  },
+  {
+    "presencas": [],
+    "professor": {
+      "tipo": "prof",
+      "nome": "Rita",
+      "NIF": 20202,
+      "id": "P005",
+      "username": "rocha"
+    },
+    "horario": {
+      "dataFim": "2025-12-31",
+      "inicio": "08:00",
+      "fim": "09:00",
+      "dataInicio": "2024-01-01",
+      "dia": "TUESDAY"
+    },
+    "alunos": [],
+    "capacidade": 15,
+    "idAula": "L005",
+    "tipoAula": {
+      "nome": "Boxe",
+      "intensidade": "Intenso",
+      "descricao": "Treino de boxe"
+    }
+  },
+  {
+    "presencas": [],
+    "professor": {
+      "tipo": "prof",
+      "nome": "Marco",
+      "NIF": 50505,
+      "id": "P006",
+      "username": "mendes"
+    },
+    "horario": {
+      "dataFim": "2025-12-31",
+      "inicio": "10:00",
+      "fim": "11:00",
+      "dataInicio": "2024-01-01",
+      "dia": "TUESDAY"
+    },
+    "alunos": [],
+    "capacidade": 20,
+    "idAula": "L006",
+    "tipoAula": {
+      "nome": "Dança",
+      "intensidade": "Moderado",
+      "descricao": "Dança fitness variada"
+    }
+  },
+  {
+    "presencas": [],
+    "professor": {
+      "tipo": "prof",
+      "nome": "Fábio",
+      "NIF": 80808,
+      "id": "P007",
+      "username": "ferreira"
+    },
+    "horario": {
+      "dataFim": "2025-12-31",
+      "inicio": "17:30",
+      "fim": "18:30",
+      "dataInicio": "2024-01-01",
+      "dia": "TUESDAY"
+    },
+    "alunos": [],
+    "capacidade": 15,
+    "idAula": "L007",
+    "tipoAula": {
+      "nome": "Treino Funcional",
+      "intensidade": "Intenso",
+      "descricao": "Exercícios funcionais"
+    }
+  },
+  {
+    "presencas": [],
+    "professor": {
+      "tipo": "prof",
+      "nome": "Carla",
+      "NIF": 21312,
+      "id": "P008",
+      "username": "cardoso"
+    },
+    "horario": {
+      "dataFim": "2025-12-31",
+      "inicio": "07:30",
+      "fim": "08:30",
+      "dataInicio": "2024-01-01",
+      "dia": "WEDNESDAY"
+    },
+    "alunos": [],
+    "capacidade": 10,
+    "idAula": "L008",
+    "tipoAula": {
+      "nome": "Yoga",
+      "intensidade": "Intenso",
+      "descricao": "Yoga avançado"
+    }
+  },
+  {
+    "presencas": [],
+    "professor": {
+      "tipo": "prof",
+      "nome": "Ana",
+      "NIF": 12345,
+      "id": "P001",
+      "username": "anocas"
+    },
+    "horario": {
+      "dataFim": "2025-12-31",
+      "inicio": "10:30",
+      "fim": "11:30",
+      "dataInicio": "2024-01-01",
+      "dia": "WEDNESDAY"
+    },
+    "alunos": [],
+    "capacidade": 12,
+    "idAula": "L009",
+    "tipoAula": {
+      "nome": "Pilates",
+      "intensidade": "Intenso",
+      "descricao": "Pilates avançado"
+    }
+  },
+  {
+    "presencas": [],
+    "professor": {
+      "tipo": "prof",
+      "nome": "Miguel",
+      "NIF": 22222,
+      "id": "P002",
+      "username": "matos"
+    },
+    "horario": {
+      "dataFim": "2025-12-31",
+      "inicio": "08:00",
+      "fim": "09:00",
+      "dataInicio": "2024-01-01",
+      "dia": "THURSDAY"
+    },
+    "alunos": [],
+    "capacidade": 15,
+    "idAula": "L010",
+    "tipoAula": {
+      "nome": "Spinning",
+      "intensidade": "Intenso",
+      "descricao": "Ciclismo indoor intenso"
+    }
+  },
+  {
+    "presencas": [],
+    "professor": {
+      "tipo": "prof",
+      "nome": "Simão",
+      "NIF": 55555,
+      "id": "P003",
+      "username": "silva"
+    },
+    "horario": {
+      "dataFim": "2025-12-31",
+      "inicio": "07:00",
+      "fim": "08:00",
+      "dataInicio": "2024-01-01",
+      "dia": "FRIDAY"
+    },
+    "alunos": [],
+    "capacidade": 20,
+    "idAula": "L011",
+    "tipoAula": {
+      "nome": "Zumba",
+      "intensidade": "Moderado",
+      "descricao": "Dança fitness"
+    }
+  },
+  {
+    "presencas": [],
+    "professor": {
+      "tipo": "prof",
+      "nome": "Clara",
+      "NIF": 88888,
+      "id": "P004",
+      "username": "costa"
+    },
+    "horario": {
+      "dataFim": "2025-12-31",
+      "inicio": "09:00",
+      "fim": "10:00",
+      "dataInicio": "2024-01-01",
+      "dia": "SATURDAY"
+    },
+    "alunos": [],
+    "capacidade": 15,
+    "idAula": "L012",
+    "tipoAula": {
+      "nome": "Yoga Restaurativa",
+      "intensidade": "Leve",
+      "descricao": "Yoga para relaxamento profundo。"
+    }
+  },
+  {
+    "presencas": [],
+    "professor": {
+      "tipo": "prof",
+      "nome": "Rita",
+      "NIF": 20202,
+      "id": "P005",
+      "username": "rocha"
+    },
+    "horario": {
+      "dataFim": "2025-12-31",
+      "inicio": "10:00",
+      "fim": "11:00",
+      "dataInicio": "2024-01-01",
+      "dia": "SUNDAY"
+    },
+    "alunos": [],
+    "capacidade": 12,
+    "idAula": "L013",
+    "tipoAula": {
+      "nome": "Pilates para Crianças",
+      "intensidade": "Leve",
+      "descricao": "Introdução ao Pilates para crianças."
+    }
+  },
+  {
+    "presencas": [
+      {
+        "alunoId": "A003",
+        "presente": false
+      },
+      {
+        "alunoId": "A001",
+        "presente": true
+      }
+    ],
+    "professor": {
+      "tipo": "prof",
+      "nome": "Marco",
+      "NIF": 50505,
+      "id": "P006",
+      "username": "mendes"
+    },
+    "horario": {
+      "dataFim": "2024-12-31",
+      "inicio": "12:00",
+      "fim": "13:00",
+      "dataInicio": "2024-01-01",
+      "dia": "MONDAY"
+    },
+    "alunos": [
+      {
+        "subscricao": {
+          "limiteAulas": 2,
+          "nome": "Regular",
+          "custoMensal": 59.9
+        },
+        "password": "5k4DanrHrvUHdlfTFtqiiemd61g0rNw6Wu2sXaMGoQ==",
+        "tipo": "aluno",
+        "historicoPagamentos": [],
+        "dataInscricao": "2024-09-25",
+        "nome": "Camilo",
+        "NIF": 23456,
+        "id": "A001",
+        "pagamentosSolicitados": [],
+        "username": "camilo"
+      },
+      {
+        "subscricao": {
+          "limiteAulas": -1,
+          "nome": "Livre Trânsito",
+          "custoMensal": 69
+        },
+        "password": "KckDgiKj79OEBwG70rRTcG2+oIFeYJUtaY80waCtWg==",
+        "tipo": "aluno",
+        "historicoPagamentos": [],
+        "dataInscricao": "2024-08-21",
+        "nome": "Mariana",
+        "NIF": 66666,
+        "id": "A003",
+        "pagamentosSolicitados": [],
+        "username": "melo"
+      }
+    ],
+    "capacidade": 10,
+    "idAula": "L014",
+    "tipoAula": {
+      "nome": "Teste",
+      "intensidade": "Intensivo",
+      "descricao": "Aula de teste"
+    }
+  }
 ]

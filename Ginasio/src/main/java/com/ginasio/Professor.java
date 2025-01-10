@@ -29,6 +29,7 @@ public class Professor extends Utilizador {
 
     // Mét0do para consulta de aulas
     public void consultaGeralAulas() {
+        System.out.println("CONSULTA GERAL DE AULAS\n");
         List<Aula> aulas = Ginasio.getInstance().getAulas();
         for (Aula aula : aulas) {
             System.out.println(aula.aulaDetalhes());
@@ -36,7 +37,7 @@ public class Professor extends Utilizador {
             for (Aluno aluno : aula.getInscricoes()) {
                 System.out.print(aluno.getNome() + ", ");
             }
-
+            System.out.println();
         }
     }
 
@@ -129,4 +130,4 @@ public class Professor extends Utilizador {
         return jsonObject;
     }
 }
-}
+
