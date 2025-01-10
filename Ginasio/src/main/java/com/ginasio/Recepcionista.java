@@ -718,6 +718,33 @@ public class Recepcionista extends Utilizador {
     }
 
 
+    /**
+     * Mét0do responsável pela criação de uma nova aula no sistema do ginásio.<br><br>
+     *
+     * Este mét0do orienta o utilizador pelos diferentes passos necessários<br>
+     * para configurar uma aula, incluindo a definição do horário, tipo de aula,<br>
+     * professor responsável e o limite de participantes permitidos.<br><br>
+     *
+     * <b>Funcionalidades principais:</b><br>
+     * - Configuração do horário da aula.<br>
+     * - Definição do tipo de aula.<br>
+     * - Atribuição de um professor disponível à aula.<br>
+     * - Determinação do limite de participantes (mínimo de 10 e máximo de 30).<br>
+     * - Geração de uma nova aula com duração padrão de 1 hora e repetição semanal.<br><br>
+     *
+     * A aula criada é adicionada à lista de aulas disponíveis no sistema do ginásio.<br><br>
+     *
+     * <b>Pré-condições:</b><br>
+     * - Deve ser possível associar um professor ao horário selecionado.<br>
+     * - O sistema deve permitir a configuração de horários e tipos de aula válidos.<br>
+     * - O número de participantes deve respeitar o intervalo definido.<br><br>
+     *
+     * <b>Pós-condições:</b><br>
+     * - A nova aula é registada no sistema com todos os dados fornecidos.<br>
+     * - O professor associado é vinculado à aula e os seus dados (exceto informações<br>
+     *   confidenciais, como NIF e palavra-passe) são incluídos no objeto JSON correspondente.<br>
+     * - O sistema atualiza a sua lista de aulas com a nova entrada.<br>
+     */
     // Mét0do para criar uma aula
     public void criarAula() {
         // Pressupostos a ter em conta na criação de uma aula
@@ -1095,6 +1122,12 @@ public class Recepcionista extends Utilizador {
         }
     }
 
+    /**
+     * Permite escolher uma nova subscrição para um aluno a partir de uma lista de subscrições disponíveis.<br><br>
+     *
+     * O mét0do exibe as opções de subscrição ao utilizador e solicita que seja feita uma escolha.<br>
+     * Certifica-se de que a nova subscrição é válida e compatível com o perfil do aluno.<br>
+     */
     // Mét0do para escolher nova subscrição para um aluno
     private Subscricao escolherNovaSubscricao(Aluno aluno, ArrayList<Subscricao> subs) {
         Subscricao escolha;
@@ -1162,7 +1195,6 @@ public class Recepcionista extends Utilizador {
         System.out.println("Tipo de Subscrição: " + aluno.getSubscricao().getNome());
         System.out.println("ID: " + aluno.getId());
     }
-
 
     /**
      * Mostra as informações dos alunos em colunas, exibindo os dados de 5 alunos
