@@ -16,6 +16,17 @@ public class Professor extends Utilizador {
         this.salarioBase = 2400d;
     }
 
+    // Mét0do de Menu de Professor
+    public void menuProfessor() {
+        Menu menuPrincipal = new Menu("Menu Principal");
+
+        menuPrincipal.adicionarSubmenu("Gestão de Conta", menuProfessorGestaoConta());
+        menuPrincipal.adicionarSubmenu("Gestão de Aulas", menuProfessorGestaoAulas());
+        menuPrincipal.adicionarSubmenu("Gestão Financeira", menuGestaoFinanceira());
+
+        menuPrincipal.executar();
+    }
+
     // Mét0do para consulta de aulas
     public void consultaGeralAulas() {
         List<Aula> aulas = Ginasio.getInstance().getAulas();
@@ -25,8 +36,7 @@ public class Professor extends Utilizador {
             for (Aluno aluno : aula.getInscricoes()) {
                 System.out.print(aluno.getNome() + ", ");
             }
-            System.out.println();  // Nova linha após listar alunos
-            System.out.println();  // Linha extra para separar as aulas
+
         }
     }
 
@@ -35,6 +45,30 @@ public class Professor extends Utilizador {
 
         menuGestaoConta.adicionarOpcao("Alterar Password", this::alterarPassword);
         return menuGestaoConta;
+    }
+
+    /**
+     * Cria e retorna um menu de gestão financeira para o sistema.
+     * Esse menu inclui opções para receber pagamentos e consultar salários,
+     * permitindo que funcionalidades específicas relacionadas à gestão financeira sejam executadas.
+     * <p>
+     * A opção "Receber Pagamentos" permite que o usuário selecione um aluno
+     * e valide o status de pagamento dele. Se nenhum aluno for selecionado,
+     * uma mensagem será exibida.
+     * A opção "Consultar Salário" destina-se a obter informações relacionadas a salários.
+     * Opções adicionais específicas para gestão financeira podem ser incluídas conforme necessário.
+     *
+     * @return um objeto {@code Menu} que representa o menu de gestão financeira
+     * com opções predefinidas e personalizáveis.
+     */
+
+    // Mét0do de Menu para Gestão Financeira
+    private Menu menuGestaoFinanceira() {
+        Menu menuGestaoFinanceira = new Menu("Gestão Financeira");
+
+        menuGestaoFinanceira.adicionarOpcao("Consultar Salário", this::consultaProfessorSalario);
+
+        return menuGestaoFinanceira;
     }
 
     private Menu menuProfessorGestaoAulas() {
@@ -59,6 +93,7 @@ public class Professor extends Utilizador {
                 alunosList.add((Aluno) utilizador);
             }
         }
+
         GestaoGinasio.clearScreen();
 
         // Verifica se existem pelo menos 50 alunos no ginásio
@@ -93,4 +128,5 @@ public class Professor extends Utilizador {
         jsonObject.put("id", this.getId());
         return jsonObject;
     }
+}
 }
