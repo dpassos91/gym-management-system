@@ -1,6 +1,7 @@
 package com.ginasio;
 
 import lombok.Getter;
+import lombok.Setter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.json.JSONArray;
@@ -84,6 +85,7 @@ public class GestaoGinasio {
     private ArrayList<TipoAula> tipoAulas;
     // Getter para utilizadorActual
     @Getter
+    @Setter
     private Utilizador utilizadorActual = null;
     // Getter para scanner
     @Getter
@@ -660,8 +662,7 @@ public class GestaoGinasio {
             logger.info("Programa a terminar, utilizador %s a fazer logout.".formatted(utilizadorActual.getId()));
             atualizarTudo();
             scanner.close();
-            System.exit(0);
-
+            setUtilizadorActual(null);
         }
     }
 

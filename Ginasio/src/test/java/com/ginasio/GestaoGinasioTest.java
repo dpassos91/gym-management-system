@@ -1,26 +1,20 @@
 package com.ginasio;
 
-import static org.junit.jupiter.api.Assertions.*;
-import java.util.Scanner;
-import java.io.StringReader;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 public class GestaoGinasioTest {
     private GestaoGinasio ginasio;
-    private Scanner scanner;
 
     @BeforeEach
     public void setUp() {
-        String input = "anocas\n 456\n não\n";
-        scanner = new Scanner(new StringReader(input));
-        //TODO
-        // Adaptar teste unitário
         ginasio = new GestaoGinasio();
     }
 
     @Test
-    public void encriptaPassword(){
+    public void encriptaPassword() {
         String passwordDesencriptada = "456";
 
         try {
@@ -31,7 +25,7 @@ public class GestaoGinasioTest {
     }
 
     @Test
-    public void desencriptaPassword(){
+    public void desencriptaPassword() {
         String paswordEncriptada = "Sn34S6NTBB+XqB6Sqy4uaP+mixJ9IwuXIoj4W2Wcpw==";
 
         try {
@@ -45,7 +39,6 @@ public class GestaoGinasioTest {
     @Test
     public void testLoginSucesso() {
         String username = "anocas";
-
 
         ginasio.inicializarSubscricoes();
         ginasio.inicializarUtilizadores();
@@ -89,8 +82,14 @@ public class GestaoGinasioTest {
 
     @Test
     public void testLogout() {
-        // Testa se o logout é efetuado corretamente após um login bem-sucedido
-        ginasio.exibirLogin();  // Primeiro realiza o login
+        String username = "anocas";
+
+        ginasio.inicializarSubscricoes();
+        ginasio.inicializarUtilizadores();
+
+        Utilizador utilizador = ginasio.getUtilizadores().get(username);
+
+        ginasio.setUtilizadorActual(utilizador);
         assertNotNull(ginasio.getUtilizadorActual());
 
         ginasio.logout();
