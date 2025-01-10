@@ -1,5 +1,6 @@
 package com.ginasio;
 
+import lombok.Getter;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
