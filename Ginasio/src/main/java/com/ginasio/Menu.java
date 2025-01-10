@@ -33,7 +33,9 @@ public class Menu {
 
     public void executar() {
         int escolha;
+        GestaoGinasio.clearScreen();
         do {
+
             exibir();
             System.out.print("Escolha uma opção: ");
             escolha = scanner.nextInt();
@@ -46,7 +48,6 @@ public class Menu {
     }
 
     private void exibir() {
-        GestaoGinasio.clearScreen();
         System.out.println(ANSI_RED + "\n=== " + titulo + " ===" + ANSI_RESET);
         for (int i = 0; i < opcoes.size(); i++) {
             System.out.println(ANSI_CYAN + (i + 1) + "." + ANSI_RESET + " " + opcoes.get(i).getDescricao());

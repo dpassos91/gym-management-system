@@ -124,7 +124,7 @@ public class Recepcionista extends Utilizador {
     // Menu Gestão de Utilizadores
     private Menu criarMenuGestaoUtilizadores() {
         Menu menuGestaoUtilizadores = new Menu("Gestão Utilizadores");
-        menuGestaoUtilizadores.adicionarOpcao("Listar Alunos",this::listarAlunos);
+        menuGestaoUtilizadores.adicionarOpcao("Listar Alunos", this::listarAlunos);
         menuGestaoUtilizadores.adicionarSubmenu("Pesquisar Alunos", menuPesquisaNomeNIF());
         menuGestaoUtilizadores.adicionarSubmenu("Gerir Alunos", criarMenuGerirAlunos());
         menuGestaoUtilizadores.adicionarOpcao("Registo de Novos Utilizadores", this::criarUtilizador);
@@ -192,6 +192,8 @@ public class Recepcionista extends Utilizador {
 
     // Mét0do para listar todos os alunos
     public void listarAlunos() {
+
+        GestaoGinasio.clearScreen();
         // Cria uma lista para armazenar apenas os objetos Aluno
         List<Aluno> alunosList = new ArrayList<>();
 
@@ -252,7 +254,6 @@ public class Recepcionista extends Utilizador {
     public Menu menuPesquisaNomeNIF() {
         Menu menuPesquisa = new Menu("Pesquisa de Alunos");
 
-        menuPesquisa.adicionarSubmenu("TESTE", this.criarMenuGerirAlunos());
         menuPesquisa.adicionarOpcao("Pesquisar aluno por nome", this::listarAlunosNome);
         menuPesquisa.adicionarOpcao("Pesquisar aluno por NIF", this::listarAlunosNIF);
 
@@ -354,7 +355,7 @@ public class Recepcionista extends Utilizador {
     private Menu criarMenuGerirAlunos() {
         Menu menuGerirAlunos = new Menu("Gerir Alunos");
         menuGerirAlunos.adicionarOpcao("Alterar subscrição de aluno", this::alterarSubscricao);
-        menuGerirAlunos.adicionarOpcao("Alterar username de aluno", this:: alterarUsernameAluno);
+        menuGerirAlunos.adicionarOpcao("Alterar username de aluno", this::alterarUsernameAluno);
         menuGerirAlunos.adicionarOpcao("Cancelar conta de aluno", this::cancelarContaAluno);
 
         return menuGerirAlunos;
