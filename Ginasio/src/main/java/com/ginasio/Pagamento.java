@@ -4,10 +4,6 @@ package com.ginasio;
 // JSON?
 
 import java.time.LocalDate;
-import java.time.format.TextStyle;
-import java.util.Locale;
-
-import static com.ginasio.Horario.formatarDiaSemana;
 
 public class Pagamento {
     private LocalDate dataPagamento;
@@ -17,7 +13,7 @@ public class Pagamento {
     public Pagamento(LocalDate dataPagamento, double valor) {
         this.dataPagamento = dataPagamento;
         this.valor = valor;
-        this.valido = false; // Inicialmente não validado
+        this.valido = false;
     }
 
     // Mét0do que marca o pagamento como validado

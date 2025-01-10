@@ -13,8 +13,6 @@ import java.util.Objects;
 import java.util.stream.IntStream;
 
 public class Aluno extends Utilizador {
-    // Setter para a Subscricao, permite alterar a subscrição do aluno
-    // Getter para a Subscricao
     @Setter
     @Getter
     private Subscricao subscricao;
@@ -70,61 +68,7 @@ public class Aluno extends Utilizador {
         // Executa o menu principal
         menuPrincipal.executar();
     }
-        /*GestaoGinasio ginasio = Ginasio.getInstance();
-        boolean continua = true;
 
-        System.out.println("Bem-vindo(a) " + ginasio.getUtilizadorActual().getNome() + "!");
-        System.out.println(ginasio.getUtilizadorActual().getId());
-
-        while (continua) {
-            System.out.println("O que deseja fazer?");
-            System.out.println("1. Gestão de Conta");
-            System.out.println("2. Gestão Aulas");
-            System.out.println("3. Gestão Financeira");
-            System.out.println("4. Logout\n");
-            System.out.print("Escolha uma opção: ");
-
-            int opcao = leOpcao(4);
-
-            switch (opcao) {
-                case 1 -> {
-                    GestaoGinasio.clearScreen();
-                    menuAlunoGestaoConta();
-                }
-                case 2 -> {
-                    GestaoGinasio.clearScreen();
-                    menuAlunoGestaoAulas();
-                }
-                case 3 -> {
-                    GestaoGinasio.clearScreen();
-                    menuAlunoGestaoFinanceira();
-                }
-                case 4 -> {
-                    GestaoGinasio.clearScreen();
-                    ginasio.logout();
-                    continua = false; // Encerra o loop
-                    continue; // Salta para a verificação final sem perguntar se quer continuar
-                }
-            }
-
-            // Condição para voltar ao início do menu ou para sair do programa
-            System.out.printf("\n%s, deseja efectuar mais alguma operação?%n", ginasio.getUtilizadorActual().getNome());
-            System.out.println("1. Sim");
-            System.out.println("2. Não");
-            System.out.print("Escolha uma opção: ");
-            int resposta = leOpcao(2);
-
-            if (resposta == 2) {
-                ginasio.logout();
-                continua = false;
-                System.out.println("Obrigado por utilizar os nossos serviços :)");
-            }
-
-            if (continua) {
-                GestaoGinasio.clearScreen();
-            }
-        }
-    }*/
 
     private Menu menuAlunoGestaoConta() {
         Menu menuGestaoConta = new Menu("Gestão de Conta");

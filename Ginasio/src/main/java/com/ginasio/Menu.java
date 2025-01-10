@@ -28,7 +28,7 @@ public class Menu {
     }
 
     public void adicionarSubmenu(String descricao, Menu submenu) {
-//        submenu.setMenuPai(this);
+        submenu.setMenuPai(this);
         opcoes.add(new OpcaoMenu(descricao, submenu));
     }
 
@@ -45,7 +45,12 @@ public class Menu {
             } else if (escolha != 0) {
                 System.out.println("Opção inválida!");
             }
+            if(escolha == 0 && menuPai == null){
+                Ginasio.getInstance().logout();
+            }
         } while (escolha != 0);
+
+
     }
 
     private void exibir() {
@@ -53,7 +58,7 @@ public class Menu {
         for (int i = 0; i < opcoes.size(); i++) {
             System.out.println(ANSI_CYAN + (i + 1) + "." + ANSI_RESET + " " + opcoes.get(i).getDescricao());
         }
-        System.out.println(ANSI_CYAN + "0." + ANSI_RESET + " " + (menuPai == null ? "Sair" : "Voltar"));
+        System.out.println(ANSI_CYAN + "0." + ANSI_RESET + " " + (menuPai == null ? "Sair" : "Voltar Atrás"));
     }
 
     private void setMenuPai(Menu menuPai) {
