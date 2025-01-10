@@ -352,9 +352,9 @@
         "alunos": [
             {
                 "subscricao": {
-                    "limiteAulas": 2,
-                    "nome": "Regular",
-                    "custoMensal": 59.9
+                    "limiteAulas": 0,
+                    "nome": "Off-Peak",
+                    "custoMensal": 49
                 },
                 "password": "5k4DanrHrvUHdlfTFtqiiemd61g0rNw6Wu2sXaMGoQ==",
                 "tipo": "aluno",
@@ -366,9 +366,9 @@
             },
             {
                 "subscricao": {
-                    "limiteAulas": 2,
-                    "nome": "Regular",
-                    "custoMensal": 59.9
+                    "limiteAulas": 0,
+                    "nome": "Off-Peak",
+                    "custoMensal": 49
                 },
                 "password": "5k4DanrHrvUHdlfTFtqiiemd61g0rNw6Wu2sXaMGoQ==",
                 "tipo": "aluno",

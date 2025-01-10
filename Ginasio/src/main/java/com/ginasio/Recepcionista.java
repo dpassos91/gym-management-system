@@ -12,9 +12,11 @@ import java.util.regex.Pattern;
 import static com.ginasio.GestaoGinasio.logger;
 
 public class Recepcionista extends Utilizador {
+    double salarioBase;
 
     public Recepcionista(JSONObject jsonObject) {
         super(jsonObject);
+        this.salarioBase = 1900d;
     }
 
     // Mét0do para consulta de aulas mediante a classe
@@ -1114,12 +1116,51 @@ public class Recepcionista extends Utilizador {
         estatisticas.mostrarEstatisticas(); //TODO Corrigir a forma como imprime as estatisicas e o menu das estatisticas
     }
 
+    /*
+    /**
+     * Cria o menu de Gestão Financeira com opções específicas.
+     *
+     * A necessidade de usar uma expressão lambda no mét0do `adicionarOpcao`
+     * deve-se ao fato de que o mét0do `validarPagamento()` é `void` e, portanto,
+     * não pode ser diretamente passado como argumento. O mét0do `adicionarOpcao`
+     * requer um objeto do tipo `Runnable`. Assim, a lambda encapsula a
+     * lógica de seleção e validação de pagamento (usando `selecionarAluno()` e
+     * `validarPagamento(aluno)`) dentro do padrão funcional exigido.
+     *
+     * @return um objeto {@code Menu} representando o menu de Gestão Financeira.
+     */
+
+
+    /**
+     * Cria e retorna um menu de gestão financeira para o sistema.
+     * Esse menu inclui opções para receber pagamentos e consultar salários,
+     * permitindo que funcionalidades específicas relacionadas à gestão financeira sejam executadas.
+     *
+     * A opção "Receber Pagamentos" permite que o usuário selecione um aluno
+     * e valide o status de pagamento dele. Se nenhum aluno for selecionado,
+     * uma mensagem será exibida.
+     * A opção "Consultar Salário" destina-se a obter informações relacionadas a salários.
+     * Opções adicionais específicas para gestão financeira podem ser incluídas conforme necessário.
+     *
+     * @return um objeto {@code Menu} que representa o menu de gestão financeira
+     *         com opções predefinidas e personalizáveis.
+     */
+
     // Mét0do de Menu para Gestão Financeira
     private Menu criarMenuGestaoFinanceira() {
         Menu menuGestaoFinanceira = new Menu("Gestão Financeira");
-        menuGestaoFinanceira.adicionarOpcao("Receber Pagamentos");
-        menuGestaoFinanceira.adicionarOpcao("Consultar Salário");
-        // Adicione opções específicas para gestão financeira aqui
+
+        // o mét0do validarPagamento() é void, não pode ser diretamente passado como argumento. A solução passa por usar uma lambda para criar o Runnable exigido pelo mét0do adicionarOpcao().
+        menuGestaoFinanceira.adicionarOpcao("Receber Pagamentos",  () -> {
+            Aluno aluno = selecionarAluno(); // Seleciona o aluno
+            if (aluno != null) {
+                validarPagamento(aluno); // Valida o pagamento para o aluno
+            } else {
+                System.out.println("Nenhum aluno foi selecionado.");
+            }
+        });
+        menuGestaoFinanceira.adicionarOpcao("Consultar Salário", this::consultaRecepcionistaSalario);
+
         return menuGestaoFinanceira;
     }
 
@@ -1152,6 +1193,36 @@ public class Recepcionista extends Utilizador {
             System.out.println("Valor do pagamento inválido.");
         }
     }
+
+
+    // Mét0do para consulta de salário do Recepcionista
+    protected void consultaRecepcionistaSalario() {
+        GestaoGinasio ginasio = Ginasio.getInstance();
+        List<Aluno> alunosList = new ArrayList<>();
+
+        // Acesso ao hashmap de utilizadores para encontrar o aluno
+        HashMap<String, Utilizador> utilizadores = ginasio.getUtilizadores();
+
+        // Itera sobre todos os utilizadores e filtrar apenas os alunos
+        for (Utilizador utilizador : utilizadores.values()) {
+            if (utilizador instanceof Aluno) {
+                alunosList.add((Aluno) utilizador);
+            }
+        }
+
+        //TODO
+        // Só pode assumir o prémio se a quantidade de alunos no ginásio for superior a 50.
+
+        GestaoGinasio.clearScreen();
+        double bonusSalarial = (double) ginasio.utilizadores.size() / 2; //Está a dividir por 2 por causa do par hashmap (String, Utilizador)
+        double salarioFinal = salarioBase + bonusSalarial;
+        System.out.println("CONSULTA DE SALÁRIO ACTUAL\n");
+        System.out.println("Salário bruto: " + salarioBase + "€ (base)");
+        System.out.println("Bonus Salarial: " + bonusSalarial + "€ (0.50€ multiplicado por " + alunosList.size() + " alunos.");
+        System.out.println("Salário final: " + salarioFinal + "€\n"); // Met0do de consulta de salário
+
+    }
+
 
     // toJSONObject para gravação em ficheiro
     public JSONObject toJSONObject() {
