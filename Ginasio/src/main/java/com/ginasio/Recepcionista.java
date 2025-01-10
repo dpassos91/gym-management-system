@@ -1223,4 +1223,7 @@ public class Recepcionista extends Utilizador {
         // Adicione outros atributos conforme necessário
         return jsonObject;
     }
+
+    //TODO
+    // Retirar depois do merge
 }
