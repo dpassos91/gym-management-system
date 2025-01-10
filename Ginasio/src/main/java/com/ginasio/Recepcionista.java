@@ -1536,7 +1536,7 @@ public class Recepcionista extends Utilizador {
      * Este mét0do exibe os pagamentos pendentes associados a um aluno, permite que o utilizador
      * escolha qual pagamento deve ser validado e realiza a validação do pagamento escolhido.<br>
      *
-     * @param aluno O objeto da classe Aluno que contém informações sobre os pagamentos pendentes,
+     * @param 'aluno' O objeto da classe Aluno que contém informações sobre os pagamentos pendentes,
      * histórico de pagamentos e outros dados necessários para a validação.<br>
      */
     // Mét0do para validar o pagamento do aluno

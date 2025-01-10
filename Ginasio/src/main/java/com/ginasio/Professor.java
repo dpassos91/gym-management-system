@@ -35,7 +35,7 @@ public class Professor extends Utilizador {
 
     // MENUS
     /**
-     * <p><b>Método responsável por configurar e apresentar o menu principal do professor.</b></p>
+     * <p><b>Mét0do responsável por configurar e apresentar o menu principal do professor.</b></p>
      *
      * <p>Este menu principal contém três submenus específicos que oferecem diferentes
      * funcionalidades organizadas em categorias:</p>
@@ -48,11 +48,11 @@ public class Professor extends Utilizador {
      *   <li><b>"Gestão Financeira"</b> - Possibilita a consulta do próprio salário.</li>
      * </ol>
      *
-     * <p>O método utiliza a estrutura de menus fornecida pela classe <code>Menu</code> e se
+     * <p>O mét0do utiliza a estrutura de menus fornecida pela classe <code>Menu</code> e se
      * encarrega de criar e vincular os submenus às respectivas funcionalidades. Após configurar o
-     * menu principal e seus submenus, ele chama o método para exibir e interagir com as opções disponíveis.</p>
+     * menu principal e seus submenus, ele chama o mét0do para exibir e interagir com as opções disponíveis.</p>
      *
-     * <p>Este método melhora a organização das funcionalidades atribuídas ao professor,
+     * <p>Este mét0do melhora a organização das funcionalidades atribuídas ao professor,
      * promovendo uma navegação eficiente e simplificada pelo sistema.</p>
      */
     // Mét0do de Menu de Professor
@@ -71,7 +71,7 @@ public class Professor extends Utilizador {
      *
      * <p><b>O menu inclui a seguinte opção:</b></p>
      * <ul>
-     *   <li><b>"Alterar Password"</b>: direciona para o método responsável pela alteração da password do professor.</li>
+     *   <li><b>"Alterar Password"</b>: direciona para o mét0do responsável pela alteração da password do professor.</li>
      * </ul>
      *
      * <p>Este mét0do organiza funcionalidades relacionadas com a gestão de conta, permitindo
