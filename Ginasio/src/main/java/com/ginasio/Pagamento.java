@@ -36,8 +36,6 @@ public class Pagamento {
         return valido;
     }
 
-    //TODO
-    // Rever formatação
     // Mét0do que converte o objeto Pagamento numa representação textual
     @Override
     public String toString() {
