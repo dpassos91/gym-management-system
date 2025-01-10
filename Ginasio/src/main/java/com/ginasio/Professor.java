@@ -16,6 +16,17 @@ public class Professor extends Utilizador {
         this.salarioBase = 2400d;
     }
 
+    // Mét0do de Menu de Professor
+    public void menuProfessor() {
+        Menu menuPrincipal = new Menu("Menu Principal");
+
+        menuPrincipal.adicionarSubmenu("Gestão de Conta", menuProfessorGestaoConta);
+        menuPrincipal.adicionarSubmenu("Gestão de Aulas", menuProfessorGestaoAulas);
+        menuPrincipal.adicionarSubmenu("Gestão Financeira", menuGestaoFinanceira);
+
+        menuPrincipal.executar();
+    }
+
     // Mét0do para consulta de aulas
     public void consultaGeralAulas() {
         List<Aula> aulas = Ginasio.getInstance().getAulas();
@@ -30,147 +41,37 @@ public class Professor extends Utilizador {
         }
     }
 
-    // Mét0do de menu geral de Professor
-    protected void menuProfessor() {
-        GestaoGinasio ginasio = Ginasio.getInstance();
-        boolean continua = true;
-
-        System.out.printf("Bem-vindo(a) %s!%n", this.getNome());
-        System.out.println(ginasio.getUtilizadorActual().getId());
-
-        while (continua) {
-            System.out.println("O que deseja fazer?");
-            System.out.println("1. Gestão de Conta");
-            System.out.println("2. Gestão Aulas");
-            System.out.println("3. Gestão Financeira");
-            System.out.println("4. Logout");
-            System.out.println();
-            System.out.print("Escolha uma opção: ");
-
-            int opcao = leOpcao(4);
 
 
-            switch (opcao) {
-                case 1 -> {
-                    GestaoGinasio.clearScreen();
-                    menuProfessorGestaoConta();
-                }
-                case 2 -> {
-                    GestaoGinasio.clearScreen();
-                    menuProfessorGestaoAulas();
-                }
-                case 3 -> {
-                    GestaoGinasio.clearScreen();
-                    menuProfessorGestaoFinanceira();
-                }
-                case 4 -> {
-                    GestaoGinasio.clearScreen();
-                    ginasio.logout();
-                    continua = false; // Encerra o loop
-                    continue; // Salta para a verificação final sem perguntar se quer continuar
-                }
-            }
 
-            // Condição para voltar ao início do menu ou para sair do programa
-            System.out.printf("\n%s, deseja efectuar mais alguma operação?%n", this.getNome());
-            System.out.println("1. Sim");
-            System.out.println("2. Não");
-            System.out.print("Escolha uma opção: ");
-            int resposta = leOpcao(2);
 
-            if (resposta == 2) {
-                ginasio.logout();
-                continua = false;
-                System.out.println("Obrigado por utilizar os nossos serviços :)");
-            }
 
-            if (continua) {
-                GestaoGinasio.clearScreen();
-            }
-        }
+
+
+    /**
+     * Cria e retorna um menu de gestão financeira para o sistema.
+     * Esse menu inclui opções para receber pagamentos e consultar salários,
+     * permitindo que funcionalidades específicas relacionadas à gestão financeira sejam executadas.
+     * <p>
+     * A opção "Receber Pagamentos" permite que o usuário selecione um aluno
+     * e valide o status de pagamento dele. Se nenhum aluno for selecionado,
+     * uma mensagem será exibida.
+     * A opção "Consultar Salário" destina-se a obter informações relacionadas a salários.
+     * Opções adicionais específicas para gestão financeira podem ser incluídas conforme necessário.
+     *
+     * @return um objeto {@code Menu} que representa o menu de gestão financeira
+     * com opções predefinidas e personalizáveis.
+     */
+
+    // Mét0do de Menu para Gestão Financeira
+    private Menu criarMenuGestaoFinanceira() {
+        Menu menuGestaoFinanceira = new Menu("Gestão Financeira");
+
+        menuGestaoFinanceira.adicionarOpcao("Consultar Salário", this::consultaProfessorSalario);
+
+        return menuGestaoFinanceira;
     }
 
-    // Mét0do de menu para gestão de conta
-    protected void menuProfessorGestaoConta() {
-        System.out.println("GESTÃO DE CONTA");
-        System.out.println();
-        System.out.println("1. Alterar Password");
-        System.out.println("2. Voltar atrás");
-        System.out.println();
-        System.out.print("Escolha uma opção: ");
-
-        int opcao = leOpcao(2);
-
-        switch (opcao) {
-            case 1:
-                GestaoGinasio.clearScreen();
-                System.out.println("Inserir método alterarPassword() da classe abstrata Utilizador");
-                break;
-            case 2:
-                System.out.println("A voltar atrás...");
-                GestaoGinasio.clearScreen();
-                menuProfessor();
-                break;
-        }
-    }
-
-    // Mét0do de menu para gestão de aulas
-    protected void menuProfessorGestaoAulas() {
-        System.out.println("O que deseja fazer?");
-        System.out.println("1. Marcar presenças em Aulas");
-        System.out.println("2. Consulta Geral de Aulas");
-        System.out.println("3. Voltar atrás");
-        System.out.println();
-        System.out.print("Escolha uma opção: ");
-
-        int opcao = leOpcao(3);
-
-        switch (opcao) {
-            case 1:
-                GestaoGinasio.clearScreen();
-                presencas();
-                break;
-
-            case 2:
-                GestaoGinasio.clearScreen();
-                System.out.println("Consulta Geral de Aulas");
-                System.out.println();
-                consultaGeralAulas();
-                break;
-
-            case 3:
-                GestaoGinasio.clearScreen();
-                System.out.println("A voltar atrás...");
-                menuProfessor();
-                break;
-
-        }
-    }
-
-    // Mét0do de menu para gestão financeira
-    protected void menuProfessorGestaoFinanceira() {
-        GestaoGinasio ginasio = Ginasio.getInstance();
-        System.out.println("GESTÃO FINANCEIRA");
-        System.out.println();
-        System.out.println("1. Consultar salário");
-        System.out.println("2. Voltar atrás");
-        System.out.println();
-        System.out.print("Escolha uma opção: ");
-
-        int opcao = leOpcao(2);
-
-        switch (opcao) {
-            case 1:
-                GestaoGinasio.clearScreen();
-                consultaProfessorSalario();
-                break;
-            case 2:
-                System.out.println("A voltar atrás...");
-                GestaoGinasio.clearScreen();
-                menuProfessor();
-                break;
-        }
-    }
 
     // Mét0do para consulta de salário do Professor
     protected void consultaProfessorSalario() {
@@ -186,9 +87,6 @@ public class Professor extends Utilizador {
                 alunosList.add((Aluno) utilizador);
             }
         }
-
-        //TODO
-        // Só pode assumir o prémio se a quantidade de alunos no ginásio for superior a 50.
 
         GestaoGinasio.clearScreen();
 

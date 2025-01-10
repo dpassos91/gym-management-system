@@ -42,7 +42,7 @@ public class Recepcionista extends Utilizador {
         // Adiciona submenus ao menu principal
         menuPrincipal.adicionarSubmenu("Gestão Utilizadores", criarMenuGestaoUtilizadores());
         menuPrincipal.adicionarSubmenu("Gestão Aulas", criarMenuGestaoAulas());
-        menuPrincipal.adicionarSubmenu("Gestão Financeira", criarMenuGestaoFinanceira()); //TODO FICÁMOS AQUI PARA CONTINUAR
+        menuPrincipal.adicionarSubmenu("Gestão Financeira", criarMenuGestaoFinanceira());
         menuPrincipal.adicionarOpcao("Consultar Estatísticas", this::exibirEstatisticas);
         menuPrincipal.adicionarOpcao("Alterar Password");
 
@@ -1125,20 +1125,6 @@ public class Recepcionista extends Utilizador {
         Estatisticas estatisticas = new Estatisticas(aulas);
         estatisticas.mostrarEstatisticas(); //TODO Corrigir a forma como imprime as estatisicas e o menu das estatisticas
     }
-
-    /*
-    /**
-     * Cria o menu de Gestão Financeira com opções específicas.
-     *
-     * A necessidade de usar uma expressão lambda no mét0do `adicionarOpcao`
-     * deve-se ao fato de que o mét0do `validarPagamento()` é `void` e, portanto,
-     * não pode ser diretamente passado como argumento. O mét0do `adicionarOpcao`
-     * requer um objeto do tipo `Runnable`. Assim, a lambda encapsula a
-     * lógica de seleção e validação de pagamento (usando `selecionarAluno()` e
-     * `validarPagamento(aluno)`) dentro do padrão funcional exigido.
-     *
-     * @return um objeto {@code Menu} representando o menu de Gestão Financeira.
-     */
 
 
     /**
