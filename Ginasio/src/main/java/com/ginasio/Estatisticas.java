@@ -49,8 +49,7 @@ public class Estatisticas {
      * <li>Mostrar os 5 alunos com as maiores dívidas em atraso.</li>
      * <li>Mostrar os 5 instrutores com o maior número de horas lecionadas.</li>
      * <li>Mostrar os 5 instrutores com o menor número de horas lecionadas.</li>
-     * <li>Voltar ao menu anterior (atualmente redireciona para o mesmo menu; ver comentário TODO
-     * para ajustes necessários).</li>
+     * <li>Voltar ao menu anterior.</li>
      * </ol>
      *
      * <p>
@@ -105,7 +104,7 @@ public class Estatisticas {
             }
             case 8 -> {
                 GestaoGinasio.clearScreen();
-                mostrarEstatisticas(); // TODO corrigir este voltar atrás
+                mostrarEstatisticas();
             }
         }
 

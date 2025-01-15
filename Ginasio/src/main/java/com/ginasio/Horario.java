@@ -41,8 +41,7 @@ public class Horario {
     @Setter
     private LocalDate dataFim;
 
-    //TODO
-    // Porque temos dois construtores?
+
 
     /**
      * Constrói um objeto Horario com o dia da semana, hora de início, hora de fim,

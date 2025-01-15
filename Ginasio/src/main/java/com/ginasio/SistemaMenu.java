@@ -90,8 +90,7 @@ public class SistemaMenu {
      */
     public static void main(String[] args) {
 
-        //TODO verificar problema nos construtores dos Utilizadores
-        // inventei aquilo do "new JSONObject abaixo! foi a única maneira do gajo parar de chorar!
+
         Recepcionista recepcionista = new Recepcionista(new JSONObject());
         Professor professor = new Professor(new JSONObject());
         double saldoDivida = aluno.getSaldoDivida();

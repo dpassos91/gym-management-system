@@ -140,8 +140,8 @@ public class Aula {
      *
      * <p>O identificador é gerado no formato <code>"L###"</code>, onde <code>###</code> é um número incremental.</p>
      *
-     * <p>O método utiliza um contador interno para garantir a unicidade dos IDs gerados. O contador
-     * é incrementado automaticamente a cada chamada do método.</p>
+     * <p>O mét0do utiliza um contador interno para garantir a unicidade dos IDs gerados. O contador
+     * é incrementado automaticamente a cada chamada do mét0do.</p>
      *
      * <p><b>Retorna:</b></p>
      * <ul>

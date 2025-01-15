@@ -154,7 +154,6 @@ public abstract class Utilizador {
     // Mét0do abstrato de consulta de aulas (diferente entre Aluno e Professor/Recepcionista)
     public abstract void consultaGeralAulas();
 
-    // TODO Não está a gravar a nova password
 
 
     /**

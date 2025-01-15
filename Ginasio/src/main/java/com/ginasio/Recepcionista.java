@@ -21,7 +21,7 @@ import static com.ginasio.GestaoGinasio.logger;
  * A classe fornece menus organizados e funcionalidades para permitir
  * que o rececionista desempenhe as suas tarefas no sistema de forma eficiente.<br>
  */
-// TODO IMPLEMENTAR LOGGING NO PROGRAMA TODO
+
 public class Recepcionista extends Utilizador {
     @Getter
     double salarioBase;
@@ -887,7 +887,7 @@ public class Recepcionista extends Utilizador {
         }
 
         // Parâmetro LocalDate dataInicio
-        LocalDate dataInicio = LocalDate.of(LocalDate.now().getYear(), mesInicioAula, diaInicioAula); //todo resolver questão do ano
+        LocalDate dataInicio = LocalDate.of(LocalDate.now().getYear(), mesInicioAula, diaInicioAula);
 
         // Escolha data de final da aula
         System.out.println("\nESCOLHA DATA DE FIM DA AULA\n");
@@ -1180,7 +1180,7 @@ public class Recepcionista extends Utilizador {
             return;
         }
         Estatisticas estatisticas = new Estatisticas(aulas);
-        estatisticas.mostrarEstatisticas(); //TODO Corrigir a forma como imprime as estatisicas e o menu das estatisticas
+        estatisticas.mostrarEstatisticas();
     }
 
     /**

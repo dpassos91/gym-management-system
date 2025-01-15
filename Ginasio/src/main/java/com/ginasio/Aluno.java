@@ -453,13 +453,13 @@ public class Aluno extends Utilizador {
     }
 
     /**
-     * <p><b>Método utilizado para verificar as aulas nas quais o aluno está inscrito
+     * <p><b>Mét0do utilizado para verificar as aulas nas quais o aluno está inscrito
      * e possibilitar o cancelamento de uma inscrição, se desejado.</b></p>
      *
      * <p><b>Funcionamento:</b></p>
      * <ul>
      *   <li>Se o aluno estiver inscrito em aulas, serão exibidos os detalhes das aulas.</li>
-     *   <li>O método solicita ao aluno se deseja cancelar alguma inscrição:</li>
+     *   <li>O mét0do solicita ao aluno se deseja cancelar alguma inscrição:</li>
      *   <ol>
      *     <li>Caso o aluno escolha cancelar, será solicitado o ID da aula a ser cancelada.</li>
      *     <li>O sistema verifica a existência da aula com o ID fornecido:
