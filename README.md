@@ -63,27 +63,45 @@ A quick look at the application's console interface.
 ## 🏗 Object-Oriented Design
 
 ```text
-                    Utilizador (abstract)
-                           │
-          ┌────────────────┼────────────────┐
-          │                │                │
-      Aluno           Professor      Recepcionista
-          │                │                │
-          └────────────────┼────────────────┘
-                           │
-                     GestaoGinasio
-                           │
-      ┌──────────────┬──────────────┬──────────────┐
-      │              │              │
-    Aula        Pagamento     Subscricao
-      │
-      ▼
- Estatisticas
+                              Ginasio
+                                │
+                                ▼
+                         GestaoGinasio
+                                │
+        ┌───────────────────────┼───────────────────────┐
+        │                       │                       │
+   User Management        Class Management        File Persistence
+        │                       │                       │
+        ▼                       ▼                       ▼
+  Utilizador (abstract)        Aula              JSON Files
+        │                       │
+        │              ┌────────┼────────┐
+        │              │        │        │
+        │          Horario  TipoAula  Presencas
+        │
+        ├──────────────┬──────────────┬──────────────┐
+        │              │              │              │
+      Aluno        Professor     Recepcionista   Authentication
+        │              │              │
+        │              │              ▼
+        │              │        Admin Operations
+        │              │
+        ▼              ▼
+  Pagamentos      Assigned Classes
+        │
+        ▼
+   Subscricao
+        │
+        ├──────────────┬──────────────┬──────────────┐
+        │              │              │              │
+ SubRegular      SubOffPeak    SubLivreTransito  Statistics
 ```
 
-The project follows an object-oriented design centred around inheritance, encapsulation and clear separation of responsibilities.
+The project is centred around an object-oriented domain model where `Utilizador` defines the common behaviour for all system users.
 
-Different user roles interact with the system through dedicated menus while the business logic remains organised into specialised domain classes.
+`Aluno`, `Professor` and `Recepcionista` extend that base class and provide role-specific responsibilities, while `GestaoGinasio` acts as the central coordinator for users, classes, payments, subscriptions, persistence and statistics.
+
+This structure reinforces core OOP concepts such as inheritance, encapsulation, polymorphism and separation of responsibilities.
 
 ---
 
