@@ -8,8 +8,6 @@
 
 > A console-based gym management application built with **Java**, focused on applying object-oriented programming principles, user role management and clean software design.
 
-![Main Menu](assets/MainMenu.png)
-
 ---
 
 ## 📌 Project Overview
@@ -30,18 +28,6 @@ It supports multiple user roles, class scheduling, subscription management, atte
 - 💾 JSON data persistence
 - 🧪 Unit testing with JUnit
 - 📚 Javadoc documentation
-
----
-
-## 📸 Screenshots
-
-A quick look at the application's console interface.
-
-![Login](assets/Login.png)
-
-![Main Menu](assets/MainMenu.png)
-
-![Statistics](assets/Statistics.png)
 
 ---
 
