@@ -298,7 +298,8 @@ public class Recepcionista extends Utilizador {
             }
         }
 
-        String username = verificadorInputs.verificaUsername();
+        System.out.print("Digite o username do utilizador cuja password deseja alterar: ");
+        String username = verificadorInputs.verificaInputString();
 
         // Acesso ao hashmap de utilizadores para encontrar o aluno
         HashMap<String, Utilizador> utilizadores = Ginasio.getInstance().getUtilizadores();
@@ -716,7 +717,6 @@ public class Recepcionista extends Utilizador {
         System.out.println("SALÁRIO FINAL: " + salarioFinal + "€\n");
 
     }
-
 
     /**
      * Mét0do responsável pela criação de uma nova aula no sistema do ginásio.<br><br>
@@ -1573,8 +1573,6 @@ public class Recepcionista extends Utilizador {
             System.out.println("Aluno não encontrado.");
         }
     }
-
-
 
     /**
      * Converte o objeto atual numa representação JSONObject.<br>

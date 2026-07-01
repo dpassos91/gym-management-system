@@ -154,8 +154,6 @@ public abstract class Utilizador {
     // Mét0do abstrato de consulta de aulas (diferente entre Aluno e Professor/Recepcionista)
     public abstract void consultaGeralAulas();
 
-
-
     /**
      * Mét0do para permitir que o utilizador altere a sua palavra-passe atual.<br><br>
      * <p>

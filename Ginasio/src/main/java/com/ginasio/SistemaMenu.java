@@ -106,6 +106,7 @@ public class SistemaMenu {
         Menu menuPrincipal = criarMenuPrincipal();
         menuPrincipal.executar();
     }
+
     /**
      * Cria o menu principal da aplicação, que inclui submenus e opções para gerir estudantes,
      * turmas, operações financeiras e disponibiliza a consulta de dados estatísticos.
@@ -136,6 +137,7 @@ public class SistemaMenu {
         menuPrincipal.adicionarOpcao("Alterar Password111111");
         return menuPrincipal;
     }
+
     /**
      * Cria o menu de gestão "Gestão Utilizadores" com várias opções e submenus para tratar
      * funcionalidades relacionadas com utilizadores no sistema.

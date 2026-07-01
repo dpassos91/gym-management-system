@@ -323,20 +323,6 @@ public class Aluno extends Utilizador {
             System.out.println("Ainda não está inscrito em nenhuma aula!");
             System.out.println("Está uma boa hora para se inscrever :)");
             System.out.println();
-            /*System.out.println("Deseja inscrever-se numa aula?");
-            System.out.println("1. Sim");
-            System.out.println("2. Não");
-            System.out.println();
-            System.out.print("Escolha uma opção: ");
-
-            int opcao = leOpcao(2);
-
-            if (opcao == 1) {
-                agendar();
-            } else {
-                System.out.println("A voltar ao menu principal...");
-                menuAluno();
-            }*/
         } else {
             verificarAulasInscritas();
             System.out.println();
